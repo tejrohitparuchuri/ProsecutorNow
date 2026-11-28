@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recruit Prosecutor - eCourts</title>
+    <title>Prosecutor Now - Recruit Prosecutor</title>
+    <link rel="icon" type="image/svg+xml" href="svgs/favicon.svg">
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -15,10 +16,12 @@
         }
 
         .prosecutor-card {
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px) saturate(160%);
+            -webkit-backdrop-filter: blur(20px) saturate(160%);
             border: 1px solid var(--glass-border);
-            padding: 20px;
-            border-radius: 8px;
+            padding: 20px 24px;
+            border-radius: 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -66,9 +69,15 @@
 <body>
     <div class="background-animation"></div>
     <div class="glass-container header">
-        <h1>⚖️ eCourts - Legal Representation</h1>
+        <h1>eCourts &middot; Legal Representation</h1>
         <div class="user-controls">
-            <button class="btn btn-outline" onclick="window.location.href='index.html'">Back Home</button>
+            <button class="btn-back" onclick="window.location.href='index.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+                <span>Back Home</span>
+            </button>
         </div>
     </div>
 
@@ -136,12 +145,26 @@
                 if (prosData.success) {
                     prosList.innerHTML = '';
                     prosData.prosecutors.forEach(p => {
+                        const spec = (p.specialty || '').toLowerCase();
+                        let tagClass = '';
+                        let cardTint = '';
+                        if (spec.includes('domestic') || spec.includes('family') || spec.includes('civil')) {
+                            tagClass = 'tag-domestic';
+                            cardTint = 'case-tint-domestic';
+                        } else if (spec.includes('corporate') || spec.includes('business')) {
+                            tagClass = 'tag-corporate';
+                            cardTint = 'case-tint-corporate';
+                        } else if (spec.includes('crim')) {
+                            tagClass = 'tag-criminal';
+                            cardTint = 'case-tint-criminal';
+                        }
+
                         prosList.innerHTML += `
-                            <div class="prosecutor-card">
+                            <div class="prosecutor-card ${cardTint}">
                                 <div class="prosecutor-info">
                                     <h3>${p.name}</h3>
                                     <p>Experience: <strong>${p.experience}</strong></p>
-                                    <span class="specialty-badge">${p.specialty}</span>
+                                    <span class="specialty-badge ${tagClass}">${p.specialty}</span>
                                 </div>
                                 <button class="btn btn-primary" onclick="recruitProsecutor('${p.id}')">Recruit for Case</button>
                             </div>

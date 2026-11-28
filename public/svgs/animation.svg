@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <!-- Soft Ambient Glow Behind Scales -->
+    <radialGradient id="auraGrad" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Sleek Silver-White Metallic Gradient -->
+    <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+
+    <!-- Translucent Glass Bowl Fill -->
+    <linearGradient id="glassBowl" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+
+    <!-- Soft Drop Glow -->
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Breathing Ambient Aura -->
+  <circle cx="60" cy="54" r="52" fill="url(#auraGrad)">
+    <animate attributeName="r" values="46; 54; 46" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.75; 1; 0.75" dur="4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Subtle Orbital Equilibrium Ring -->
+  <circle cx="60" cy="30" r="14" stroke="#ffffff" stroke-opacity="0.14" stroke-width="0.75" stroke-dasharray="3 4">
+    <animateTransform attributeName="transform" type="rotate" from="0 60 30" to="360 60 30" dur="18s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Stationary Pillar & Tiered Pedestal Base -->
+  <g filter="url(#softGlow)">
+    <!-- Top Spire -->
+    <path d="M60 11 L62.8 18.5 L60 22 L57.2 18.5 Z" fill="url(#silverGrad)"/>
+    <!-- Vertical Column -->
+    <rect x="58.2" y="34" width="3.6" height="60" rx="1.8" fill="url(#silverGrad)"/>
+    <!-- Collar Accent -->
+    <rect x="55" y="42" width="10" height="2.4" rx="1.2" fill="#ffffff" fill-opacity="0.85"/>
+    <!-- Tiered Base -->
+    <path d="M44 98 C44 94.5 50 93 60 93 C70 93 76 94.5 76 98 Z" fill="url(#silverGrad)"/>
+    <rect x="36" y="98.5" width="48" height="4.2" rx="2.1" fill="#ffffff"/>
+    <rect x="30" y="104" width="60" height="3.2" rx="1.6" fill="#ffffff" fill-opacity="0.75"/>
+  </g>
+
+  <!-- See-Saw Balance Beam + Gravity-Stabilized Pans (Pivot: 60, 30) -->
+  <g>
+    <animateTransform
+      attributeName="transform"
+      type="rotate"
+      values="-11 60 30; 11 60 30; -11 60 30"
+      keyTimes="0; 0.5; 1"
+      calcMode="spline"
+      keySplines="0.45 0.05 0.55 0.95; 0.45 0.05 0.55 0.95"
+      dur="3.8s"
+      repeatCount="indefinite"/>
+
+    <!-- Ornate Curved Balance Beam -->
+    <path d="M22 30 C33 24, 46 25, 60 30 C74 25, 87 24, 98 30"
+          stroke="url(#silverGrad)" stroke-width="3.2" stroke-linecap="round" filter="url(#softGlow)"/>
+    <path d="M22 30 C34 27, 47 28, 60 30 C73 28, 86 27, 98 30"
+          stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round"/>
+
+    <!-- End Pivot Knobs -->
+    <circle cx="22" cy="30" r="3" fill="#ffffff" filter="url(#softGlow)"/>
+    <circle cx="98" cy="30" r="3" fill="#ffffff" filter="url(#softGlow)"/>
+
+    <!-- Left Hanging Pan (Counter-rotates around 22, 30) -->
+    <g>
+      <animateTransform
+        attributeName="transform"
+        type="rotate"
+        values="11 22 30; -11 22 30; 11 22 30"
+        keyTimes="0; 0.5; 1"
+        calcMode="spline"
+        keySplines="0.45 0.05 0.55 0.95; 0.45 0.05 0.55 0.95"
+        dur="3.8s"
+        repeatCount="indefinite"/>
+      <!-- Suspension Chains -->
+      <line x1="22" y1="30" x2="8.5" y2="66" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="22" y1="30" x2="35.5" y2="66" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="22" y1="30" x2="22" y2="66" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.9" stroke-dasharray="2 2"/>
+      <!-- Glass Pan Bowl -->
+      <path d="M7 66 H37 C35 74.5, 29 78.5, 22 78.5 C15 78.5, 9 74.5, 7 66 Z"
+            fill="url(#glassBowl)" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" filter="url(#softGlow)"/>
+      <line x1="10" y1="68.5" x2="34" y2="68.5" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round"/>
+    </g>
+
+    <!-- Right Hanging Pan (Counter-rotates around 98, 30) -->
+    <g>
+      <animateTransform
+        attributeName="transform"
+        type="rotate"
+        values="11 98 30; -11 98 30; 11 98 30"
+        keyTimes="0; 0.5; 1"
+        calcMode="spline"
+        keySplines="0.45 0.05 0.55 0.95; 0.45 0.05 0.55 0.95"
+        dur="3.8s"
+        repeatCount="indefinite"/>
+      <!-- Suspension Chains -->
+      <line x1="98" y1="30" x2="84.5" y2="66" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="98" y1="30" x2="111.5" y2="66" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1.2" stroke-linecap="round"/>
+      <line x1="98" y1="30" x2="98" y2="66" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.9" stroke-dasharray="2 2"/>
+      <!-- Glass Pan Bowl -->
+      <path d="M83 66 H113 C111 74.5, 105 78.5, 98 78.5 C91 78.5, 85 74.5, 83 66 Z"
+            fill="url(#glassBowl)" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" filter="url(#softGlow)"/>
+      <line x1="86" y1="68.5" x2="110" y2="68.5" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Center Fulcrum Hub (Layered on top with subtle pulse) -->
+  <circle cx="60" cy="30" r="5.2" fill="#0d0d0d" stroke="#ffffff" stroke-width="2" filter="url(#softGlow)"/>
+  <circle cx="60" cy="30" r="2.2" fill="#ffffff">
+    <animate attributeName="r" values="1.8; 2.6; 1.8" dur="1.9s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.8; 1; 0.8" dur="1.9s" repeatCount="indefinite"/>
+  </circle>
+</svg>

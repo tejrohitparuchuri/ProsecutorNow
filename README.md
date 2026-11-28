@@ -1,62 +1,64 @@
 <div align="center">
-  <h1 style="color: #ffffff;">🏛️ eCourts: Indian Judicial Case Tracker</h1>
+  <h1 style="color: #ffffff;">⚖️ Prosecutor Now</h1>
 
   <p style="color: #a3a3a3; font-size: 1.1rem; line-height: 1.6;">
-    <strong>Empowering individuals against false allegations and connecting emerging lawyers.</strong>
+    <strong>Empowering individuals against false allegations, making legal access effortless, and connecting emerging prosecutors.</strong>
   </p>
 
   <p>
-    <a href="#mission-aspect-1"><img src="https://img.shields.io/badge/Mission-Public_Support-8B0000?style=for-the-badge&logo=compass" alt="Mission"></a>
-    <a href="#mission-aspect-2"><img src="https://img.shields.io/badge/Mission-Lawyer_Growth-8B0000?style=for-the-badge&logo=rocket" alt="Lawyer Growth"></a>
-    <a href="#design-philosophy"><img src="https://img.shields.io/badge/Design-Prosecutor_Livery-8B0000?style=for-the-badge&logo=structure" alt="Design"></a>
+    <a href="https://ptr-prosecutor-now.web.app"><img src="https://img.shields.io/badge/Live_Site-ptr--prosecutor--now.web.app-111111?style=for-the-badge&logo=firebase" alt="Live Site"></a>
+    <a href="#why-this-project"><img src="https://img.shields.io/badge/Mission-Public_Support-8B0000?style=for-the-badge&logo=compass" alt="Mission"></a>
+    <a href="#design-philosophy"><img src="https://img.shields.io/badge/Design-Glassmorphic_Livery-222222?style=for-the-badge&logo=structure" alt="Design"></a>
   </p>
 </div>
 
 <br/>
 
-## ✨ Empowering and Connecting
+## 🌐 Live Deployment
 
-Our platform acts as a critical resource ensuring justice and professional growth.
-
-<details open>
-<summary id="mission-aspect-1"><b>🛡️ Aspect 1: Public Support & Empowerment</b></summary>
-<br/>
-
-A substantial number of individuals throughout India frequently find themselves entangled in situations involving false allegations. This circumstance can be deeply distressing, leaving them feeling overwhelmed, uncertain, and without a clear understanding of the necessary actions to take—particularly concerning the process of obtaining appropriate legal guidance and representation. 
-
-Responding to this critical need within the community, this website has been meticulously developed to deliver a comprehensive suite of educational materials and provide steadfast support to those affected. Ultimately, it empowers them to confidently navigate these complex legal hurdles and assert their legitimate rights to justice, ensuring they have the tools and resources needed for a successful resolution.
-
-</details>
-
-<br/>
-
-<details open>
-<summary id="mission-aspect-2"><b>⚖️ Aspect 2: Lawyer Growth & Connection</b></summary>
-<br/>
-
-Many lawyers who have recently entered the legal profession encounter significant hurdles in accessing opportunities for professional development and career progression within the competitive legal landscape. 
-
-This specifically designed platform functions as a critical resource, offering a novel and effective pathway for these emerging legal professionals. It allows them to prominently showcase their specialized knowledge, skills, and experience, while simultaneously facilitating meaningful connections with members of the public who are actively seeking the expertise and assistance of qualified legal representatives—thereby creating a win-win situation for both parties involved.
-
-</details>
+- **Hosted App:** [https://ptr-prosecutor-now.web.app](https://ptr-prosecutor-now.web.app)
+- **Backend & Persistence:** Powered by **Cloud Firestore** (`ptr-prosecutor-now`) with Firebase Hosting & Analytics.
 
 ---
 
-## 🎨 Design Philosophy ✨
+## 🎯 Why This Project
 
-<div align="center" style="background-color: #000; padding: 20px; border-radius: 8px; border: 1px solid #333;">
+1. **Support for Bereaved Families:** Helping a helpless woman whose head of the household has passed away and who has no idea whom to meet.
+2. **Accessibility for All:** Assisting handicapped individuals who cannot go out to courts or legal offices in person.
+3. **Reduced Court Crowding:** Decreasing congestion in public service areas where justice is served.
+4. **Empowering Young Prosecutors:** Encouraging young prosecutors who are often overshadowed or dominated by senior lawyers under the name of experience.
+5. **Affordable Legal Representation:** Enabling everyone to find a lawyer within their budget through cost filtering and negotiation.
+6. **Know Your Rights:** Educating citizens on their fundamental legal rights and boundaries directly on the home page.
+
+---
+
+## ✨ Key Features
+
+- **Single-Page Unified Portal:** All services (*Know Your Rights*, *Track Public Status*, *Secure Descriptions*, *My Filed Cases*, *File New Case*, *Recruit Prosecutor*, and *Admin Dashboard*) open inline beside the navigation rail.
+- **Category & Lawyer Color Coding:**
+  - **Neem Green** — Domestic Law (Individual) & Family/Civil specialists
+  - **White** — Corporate & Business Law
+  - **Red** — Criminal Law
+- **Glassmorphic Pill Navbar:** Minimises into a floating left-side pill with custom SVG icons, cursor-proximity white light refraction, a separate tricolor **Jai Hind** toggle pill, and a standalone logout pill.
+- **Animated Scales Loader:** Custom see-saw *Scales of Justice* SVG buffer animation during data fetches, searches, and filters.
+- **Responsive Across All Aspect Ratios:** Adapts cleanly to ultra-wide monitors, tablets, mobile portrait, and short landscape screens with hidden scrollbars.
+
+---
+
+## 🎨 Design Philosophy
+
+<div align="center" style="background-color: #000; padding: 20px; border-radius: 16px; border: 1px solid #333;">
   <h3 style="color: #fff; border-bottom: 2px solid #fff; display: inline-block; padding-bottom: 5px;">The Prosecutor's Livery</h3>
   <br/>
-  <p style="color: #ddd; max-width: 600px; margin: 0 auto; text-align: left; line-height: 1.7;">
-    The user interface (UI) design is meticulously and thoughtfully crafted to project an atmosphere of professionalism, authority, and unwavering trustworthiness. 
-    <br/><br/>
-    The design draws direct and intentional inspiration from the distinctive and readily recognizable visual characteristics of an Indian Court Prosecutor's formal attire, specifically their traditional livery. 
-    <br/><br/>
-    The central aesthetic features a predominantly <strong>full black backdrop</strong>, artfully contrasted and enhanced by elegantly positioned and precisely rendered <strong>white lining details</strong>. 
-    <br/><br/>
-    This carefully considered design choice is intended to produce a sophisticated, impactful, and memorable visual experience for all users, reinforcing the platform's commitment to providing a trustworthy and reliable legal resource.
+  <p style="color: #ddd; max-width: 640px; margin: 0 auto; text-align: left; line-height: 1.7;">
+    The user interface draws direct inspiration from an Indian Court Prosecutor's formal attire—featuring a <strong>pitch-black backdrop</strong> contrasted by <strong>frosted glassmorphism</strong> and crisp <strong>white light reflections</strong> along exposed edges, projecting professionalism, clarity, and trust.
   </p>
 </div>
 
 ---
 
+<div align="center">
+  Built with ❤️ and dedication to accessible justice · <a href="https://tej-rohit-paruchuri.web.app">by PTR</a>
+  <br/>
+  &copy; 2026 Prosecutor Now
+</div>

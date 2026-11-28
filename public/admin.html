@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Judicial System</title>
+    <title>Prosecutor Now - Admin Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="svgs/favicon.svg">
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -71,9 +72,15 @@
 <body>
     <div class="background-animation"></div>
     <div class="glass-container header">
-        <h1>eCourts - Department Dashboard</h1>
+        <h1>eCourts &middot; Department Dashboard</h1>
         <div class="user-controls">
-            <button class="btn btn-outline" onclick="window.location.href='index.html'">Back Home</button>
+            <button class="btn-back" onclick="window.location.href='index.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 12H5"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+                <span>Back Home</span>
+            </button>
         </div>
     </div>
 
@@ -157,8 +164,9 @@
             let htmlString = '';
             filtered.forEach(c => {
                 const formattedDate = c.date_filed ? new Date(c.date_filed).toLocaleString() : 'N/A';
+                const tintClass = typeof getCaseTintClass === 'function' ? getCaseTintClass(c.category) : '';
                 htmlString += `
-                    <div class="case-card">
+                    <div class="case-card ${tintClass}">
                         <div class="case-header">
                             <div>
                                 <h3 style="margin:0 0 5px 0; color: var(--primary-color);">Case ID: ${c.case_id}</h3>
