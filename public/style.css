@@ -60,6 +60,16 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+select {
+    user-select: text;
+    -webkit-user-select: text;
 }
 
 .background-animation {
@@ -182,6 +192,12 @@ h2 {
 
 .main-content-area.sidebar-expanded {
     padding-left: 312px;
+}
+
+/* Keep Recruit Prosecutor section fixed in place even when navbar expands */
+.main-content-area.sidebar-expanded.no-shift-on-expand,
+.main-content-area.sidebar-expanded:has(#prosecutors-section:not(.hidden)) {
+    padding-left: 104px;
 }
 
 .welcome-hero {
@@ -415,7 +431,10 @@ h2 {
 }
 
 input[type="text"],
-input[type="password"] {
+input[type="password"],
+input[type="email"],
+input[type="tel"],
+input[type="number"] {
     flex-grow: 1;
     padding: 14px 18px;
     border-radius: 18px;
@@ -425,10 +444,15 @@ input[type="password"] {
     font-size: 1rem;
     outline: none;
     transition: all 0.3s ease;
+    box-sizing: border-box;
+    width: 100%;
 }
 
 input[type="text"]:focus,
-input[type="password"]:focus {
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="number"]:focus {
     border-color: rgba(255, 255, 255, 0.45);
     background: rgba(255, 255, 255, 0.11);
 }
@@ -558,12 +582,301 @@ select.custom-select {
     border: 1px solid rgba(239, 68, 68, 0.45);
 }
 
-/* Embedded Sections Styles (Rights, Prosecutors, Admin) */
-.rights-container,
-.recruitment-container {
+/* Embedded Sections Styles (Rights, Prosecutors E-Cart, Admin) */
+.rights-container {
     display: flex;
     flex-direction: column;
     gap: 18px;
+}
+
+.prosecutors-ecart {
+    padding: 20px 22px !important;
+}
+
+.ecart-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ecart-case-picker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 280px;
+    flex: 0 1 480px;
+}
+
+.ecart-select {
+    padding: 10px 38px 10px 14px !important;
+    font-size: 0.88rem !important;
+    border-radius: 14px !important;
+}
+
+.btn-filter-popup {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-filter-popup svg {
+    width: 15px;
+    height: 15px;
+}
+
+.btn-filter-popup:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.32);
+}
+
+/* Black Frosted Backdrop Behind Sort & Filter Popup (All Screen Sizes) */
+.pros-filter-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2050;
+    background: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(18px) saturate(110%);
+    -webkit-backdrop-filter: blur(18px) saturate(110%);
+}
+
+/* Filter & Sort Popup (Black Frosted Matte, anchored below Sort button on PC) */
+.pros-filter-popup {
+    position: fixed;
+    top: 160px;
+    right: 40px;
+    z-index: 2100;
+    width: min(520px, calc(100vw - 32px));
+    max-height: 76dvh;
+    overflow-y: auto;
+    padding: 20px 22px;
+    border-radius: 22px;
+    background: rgba(8, 8, 10, 0.86);
+    backdrop-filter: blur(40px) saturate(120%);
+    -webkit-backdrop-filter: blur(40px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.9),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.pros-popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.pros-popup-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #ffffff;
+}
+
+.pros-popup-close {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+.pros-popup-close:hover {
+    color: #ffffff;
+}
+
+/* Register Modal Grid */
+.glass-modal.reg-modal {
+    max-width: 520px;
+    max-height: 88dvh;
+    overflow-y: auto;
+    padding: 28px 30px;
+}
+
+.reg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 14px;
+}
+
+.reg-grid .input-group {
+    margin-bottom: 4px;
+}
+
+.reg-grid .reg-full {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 520px) {
+    .reg-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Compact Filter & Sort Bar inside Popup */
+.ecart-filter-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: center;
+}
+
+.ecart-filter-bar #pros-search,
+.ecart-cost-slider,
+.ecart-filter-meta {
+    grid-column: 1 / -1;
+}
+
+.ecart-input {
+    padding: 10px 14px !important;
+    font-size: 0.86rem !important;
+    border-radius: 14px !important;
+    min-width: 0;
+}
+
+.ecart-cost-slider {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ecart-cost-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.76rem;
+    color: #94a3b8;
+}
+
+.ecart-cost-header strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.ecart-cost-slider input[type="range"] {
+    width: 100%;
+    accent-color: #ffffff;
+    cursor: pointer;
+    height: 4px;
+    margin: 2px 0;
+}
+
+.ecart-filter-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.ecart-count {
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.btn-reset-filter {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btn-reset-filter:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.recruitment-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 1080px) {
+    .recruitment-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 780px) {
+    .recruitment-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .recruitment-container {
+        grid-template-columns: 1fr;
+    }
+
+    .ecart-filter-bar {
+        grid-template-columns: 1fr;
+    }
+
+    .prosecutor-card .btn {
+        min-height: 40px;
+    }
+}
+
+@media (max-width: 380px) {
+    .sidebar,
+    .sidebar.collapsed {
+        height: 40px;
+        max-height: 40px;
+        padding: 3px 8px;
+    }
+
+    .sidebar .menu-item,
+    .sidebar.collapsed .menu-item {
+        width: 30px;
+        height: 30px;
+    }
+
+    .sidebar .nav-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .why-project-pill,
+    .why-header-row,
+    .why-project-trigger,
+    .logout-pill-btn,
+    .sidebar-stack.collapsed-stack .logout-pill-btn {
+        width: 34px;
+        height: 34px;
+        max-height: 34px;
+    }
+
+    .logout-pill-btn,
+    .sidebar-stack.collapsed-stack .logout-pill-btn {
+        right: 52px;
+    }
 }
 
 .rights-card,
@@ -625,28 +938,41 @@ select.custom-select {
 
 .prosecutor-card {
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
-    align-items: center;
-    gap: 16px;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px 16px !important;
+    border-radius: 18px !important;
 }
 
 .prosecutor-info h3 {
-    margin: 0 0 5px 0;
+    margin: 0 0 4px 0;
     color: var(--primary-color);
+    font-size: 0.98rem;
+    line-height: 1.25;
 }
 
 .prosecutor-info p {
     margin: 0;
     color: #cbd5e1;
-    font-size: 0.95rem;
+    font-size: 0.82rem;
+    line-height: 1.35;
+}
+
+.prosecutor-card .btn {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    margin-top: 2px;
 }
 
 .specialty-badge {
     display: inline-block;
-    padding: 4px 12px;
+    padding: 3px 10px;
     border-radius: 999px;
-    font-size: 0.8rem;
-    margin-top: 8px;
+    font-size: 0.74rem;
+    margin-top: 7px;
     font-weight: 600;
 }
 
@@ -707,145 +1033,6 @@ select.custom-select {
 .content-section {
     width: 100%;
     box-sizing: border-box;
-}
-
-@media (max-width: 900px) {
-    .main-content-area {
-        padding: 28px 20px 28px 96px;
-    }
-
-    /* Overlay expanded navbar on narrower tablets/phones so content is never crushed */
-    .main-content-area.sidebar-expanded {
-        padding-left: 96px;
-    }
-
-    .sidebar-stack {
-        left: 14px;
-        z-index: 120;
-    }
-}
-
-@media (max-width: 640px) {
-    .main-content-area,
-    .main-content-area.sidebar-expanded {
-        padding: 20px 14px 20px 80px;
-    }
-
-    .sidebar-stack {
-        left: 10px;
-        gap: 8px;
-    }
-
-    .sidebar.collapsed {
-        width: 58px;
-        padding: 12px 8px;
-    }
-
-    .sidebar.collapsed .menu-item {
-        width: 40px;
-        height: 40px;
-    }
-
-    .sidebar-stack.collapsed-stack .sidebar-toggle-btn,
-    .sidebar-stack.collapsed-stack .logout-pill-btn {
-        width: 46px;
-        height: 46px;
-    }
-
-    .sidebar {
-        width: min(260px, calc(100vw - 24px));
-        padding: 18px 14px;
-    }
-
-    .glass-container {
-        padding: 20px 18px;
-        border-radius: 22px;
-    }
-
-    .glass-modal {
-        padding: 26px 20px;
-        width: calc(100% - 28px);
-    }
-
-    .search-box {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .prosecutor-card {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .prosecutor-card .btn {
-        width: 100%;
-    }
-
-    .case-header {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .update-bar select,
-    .update-bar input[type="date"],
-    .update-bar .btn {
-        max-width: none !important;
-        width: 100%;
-    }
-
-    .header {
-        padding: 12px 14px 12px 20px;
-        margin-top: 18px;
-        gap: 10px;
-    }
-
-    .header h1 {
-        font-size: 1.05rem;
-    }
-}
-
-@media (max-height: 580px) {
-    .sidebar-stack {
-        gap: 6px;
-    }
-
-    .sidebar {
-        max-height: calc(100dvh - 120px);
-    }
-
-    .sidebar.collapsed {
-        width: 56px;
-        padding: 10px 6px;
-    }
-
-    .sidebar.collapsed .menu-item {
-        width: 36px;
-        height: 36px;
-    }
-
-    .sidebar .nav-icon {
-        width: 18px;
-        height: 18px;
-    }
-
-    .sidebar-stack.collapsed-stack .sidebar-toggle-btn,
-    .sidebar-stack.collapsed-stack .logout-pill-btn {
-        width: 42px;
-        height: 42px;
-    }
-
-    .main-content-area {
-        justify-content: flex-start;
-        padding-top: 20px;
-        padding-bottom: 20px;
-    }
-}
-
-@media (hover: none) {
-    .sidebar.collapsed .menu-item[data-tooltip]::after,
-    .sidebar-stack.collapsed-stack .logout-pill-btn[data-tooltip]::after {
-        display: none;
-    }
 }
 
 /* =========================================================
@@ -1370,16 +1557,23 @@ select.custom-select {
 .nav-divider {
     width: 100%;
     height: 1px;
-    background: rgba(255, 255, 255, 0.22);
+    min-height: 1px;
+    max-height: 1px;
+    background: rgba(255, 255, 255, 0.2);
     margin: 10px 0;
-    border-radius: 1px;
+    border: none;
+    border-radius: 999px;
     flex-shrink: 0;
 }
 
 .sidebar.collapsed .nav-divider {
-    width: 28px;
+    width: 26px;
+    min-width: 26px;
+    height: 1px;
+    min-height: 1px;
+    max-height: 1px;
     margin: 6px auto;
-    background: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.25);
 }
 
 .sidebar .menu-item {
@@ -1567,4 +1761,469 @@ select.custom-select {
     margin-right: 20px;
     color: #0f172a;
     font-size: 1.1rem;
+}
+
+/* =========================================================
+   Rebuilt Responsive & Mobile View (End-of-file Cascade)
+   ========================================================= */
+@media (max-width: 900px) {
+    .main-content-area {
+        padding: 28px 20px 28px 96px;
+    }
+
+    .main-content-area.sidebar-expanded {
+        padding-left: 96px;
+    }
+
+    .sidebar-stack {
+        left: 14px;
+        z-index: 120;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content-area,
+    .main-content-area.sidebar-expanded,
+    .main-content-area.sidebar-expanded.no-shift-on-expand,
+    .main-content-area.sidebar-expanded:has(#prosecutors-section:not(.hidden)) {
+        padding: 60px 12px 92px 12px;
+    }
+
+    /* 1. Bring navbar down horizontally at bottom center (no transform so fixed children use viewport) */
+    #sidebar-stack,
+    .sidebar-stack,
+    .sidebar-stack:not(.collapsed-stack),
+    .sidebar-stack.collapsed-stack {
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        bottom: 14px !important;
+        transform: none !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        pointer-events: none;
+        z-index: 120;
+    }
+
+    /* 2. Remove three-color toggle icon in mobile view */
+    #sidebar-toggle-btn,
+    .sidebar-toggle-btn,
+    .sidebar-stack.collapsed-stack .sidebar-toggle-btn {
+        display: none !important;
+    }
+
+    /* 3. Put logout pill right next to the top-right About ("i") pill */
+    #logout-pill-btn,
+    .logout-pill-btn,
+    .sidebar-stack.collapsed-stack .logout-pill-btn {
+        position: fixed;
+        top: 12px;
+        right: 58px;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border-radius: 50%;
+        z-index: 130;
+        pointer-events: auto;
+    }
+
+    #logout-pill-btn .nav-label,
+    .logout-pill-btn .nav-label {
+        display: none !important;
+    }
+
+    #logout-pill-btn .nav-icon,
+    .logout-pill-btn .nav-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* Top-right About ("i") pill sized for mobile */
+    .why-project-pill {
+        top: 12px;
+        right: 12px;
+        width: 38px;
+        max-height: 38px;
+        z-index: 135;
+    }
+
+    .why-header-row,
+    .why-project-trigger {
+        width: 38px;
+        height: 38px;
+    }
+
+    .why-info-icon {
+        width: 17px;
+        height: 17px;
+    }
+
+    .why-project-pill.open {
+        width: calc(100vw - 24px);
+        max-height: calc(100dvh - 80px);
+    }
+
+    .why-project-pill.open .why-header-row {
+        width: 100%;
+        height: 44px;
+    }
+
+    /* 4. Uiverse Liquid Glass Horizontal Bottom Tab Bar */
+    #sidebar,
+    .sidebar,
+    .sidebar.collapsed {
+        pointer-events: auto;
+        position: relative;
+        width: calc(100% - 20px) !important;
+        max-width: 520px !important;
+        height: auto !important;
+        max-height: none !important;
+        padding: 8px !important;
+        border-radius: 99rem !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: visible !important;
+        backdrop-filter: blur(12px) saturate(180%) contrast(200%);
+        -webkit-backdrop-filter: blur(12px) saturate(180%) contrast(200%);
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    #sidebar::after,
+    .sidebar::after,
+    .sidebar.collapsed::after {
+        display: block !important;
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: 0;
+        border-radius: inherit;
+        background: transparent;
+        -webkit-mask: none;
+        mask: none;
+        box-shadow:
+            inset 2px 2px 5px -2px rgba(255, 255, 255, 0.4),
+            inset -2px -2px 5px 2px rgba(255, 255, 255, 0.4),
+            inset 0 -2px 0 rgba(255, 255, 255, 0.2);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .sidebar .sidebar-welcome,
+    .sidebar .menu-label,
+    .sidebar .nav-label,
+    .sidebar.collapsed .nav-label,
+    .sidebar #sidebar-title,
+    .sidebar .jai-hind-label {
+        display: none !important;
+        visibility: hidden !important;
+        width: 0 !important;
+        height: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .sidebar .menu-item::before,
+    .sidebar .menu-item::after,
+    .sidebar.collapsed .menu-item::before,
+    .sidebar.collapsed .menu-item::after {
+        display: none !important;
+        content: none !important;
+    }
+
+    .sidebar .sidebar-menu {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        gap: 6px;
+    }
+
+    .sidebar .nav-divider,
+    .sidebar.collapsed .nav-divider {
+        display: block !important;
+        width: 1px !important;
+        min-width: 1px !important;
+        max-width: 1px !important;
+        height: 22px !important;
+        min-height: 22px !important;
+        max-height: 22px !important;
+        margin: 0 4px !important;
+        padding: 0 !important;
+        background: rgba(255, 255, 255, 0.28) !important;
+        border: none !important;
+        border-radius: 999px !important;
+        flex: 0 0 1px !important;
+        align-self: center !important;
+    }
+
+    .sidebar .menu-item,
+    .sidebar.collapsed .menu-item {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        width: auto !important;
+        height: 46px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 0 !important;
+        line-height: 0 !important;
+        border-radius: 999rem !important;
+        border: none !important;
+        color: rgba(255, 255, 255, 0.6);
+        gap: 0 !important;
+        -webkit-tap-highlight-color: transparent;
+        transition:
+            background 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+            color 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+            transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+            box-shadow 0.3s ease-in-out;
+    }
+
+    .sidebar .menu-item:hover,
+    .sidebar.collapsed .menu-item:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+        box-shadow:
+            inset 2px 2px 5px -2px rgba(255, 255, 255, 0.4),
+            inset -2px -1px 5px 0 rgba(255, 255, 255, 0.4),
+            inset 0 -2px 0 rgba(255, 255, 255, 0.2);
+        color: rgba(0, 122, 255, 0.85);
+    }
+
+    .sidebar .menu-item.active,
+    .sidebar.collapsed .menu-item.active {
+        background: rgba(237, 237, 237, 0.6);
+        color: rgba(0, 122, 255, 0.95);
+        border: none !important;
+        box-shadow: none;
+    }
+
+    .sidebar .menu-item:active,
+    .sidebar.collapsed .menu-item:active {
+        transform: scale(0.96);
+    }
+
+    .sidebar .nav-icon,
+    .sidebar.collapsed .nav-icon {
+        width: 1.35rem;
+        height: 1.35rem;
+        opacity: 0.75;
+    }
+
+    .sidebar .menu-item.active .nav-icon,
+    .sidebar.collapsed .menu-item.active .nav-icon,
+    .sidebar .menu-item:hover .nav-icon,
+    .sidebar.collapsed .menu-item:hover .nav-icon {
+        opacity: 1;
+        filter: brightness(0) saturate(100%) invert(32%) sepia(98%) saturate(2600%) hue-rotate(202deg) brightness(102%) contrast(105%);
+    }
+
+    .sidebar .nav-label,
+    .sidebar.collapsed .nav-label {
+        display: none !important;
+    }
+
+    /* 5. Disable desktop cursor glow & background glow on mobile (keep .sidebar::after liquid rim) */
+    .sidebar::before,
+    .sidebar .navbar-glow,
+    .sidebar.collapsed::before,
+    .sidebar.collapsed .navbar-glow,
+    .background-animation::before {
+        display: none !important;
+    }
+
+    .sidebar.collapsed .menu-item[data-tooltip]::after,
+    .sidebar-stack.collapsed-stack .logout-pill-btn[data-tooltip]::after {
+        display: none !important;
+    }
+
+    .prosecutors-ecart {
+        padding: 14px !important;
+        max-height: calc(100dvh - 140px) !important;
+    }
+
+    .ecart-topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .ecart-case-picker {
+        min-width: 0;
+        width: 100%;
+        flex: none;
+    }
+
+    .ecart-filter-bar {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 4px 0;
+    }
+
+    .pros-filter-popup {
+        position: fixed !important;
+        inset: 0 !important;
+        top: 0 !important;
+        left: 0 !important;
+        transform: none !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        border-radius: 0 !important;
+        padding: 22px 18px 28px 18px !important;
+        z-index: 2100 !important;
+        box-sizing: border-box !important;
+    }
+
+    .ecart-filter-bar #pros-search,
+    .ecart-filter-bar #pros-sort,
+    .ecart-cost-slider,
+    .ecart-filter-meta {
+        grid-column: 1 / -1;
+    }
+
+    .glass-container {
+        padding: 18px 16px;
+        border-radius: 22px;
+    }
+
+    .glass-modal {
+        padding: 24px 18px;
+        width: calc(100% - 28px);
+    }
+
+    .search-box {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .prosecutor-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .prosecutor-card .btn {
+        width: 100%;
+    }
+
+    .case-header {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .update-bar select,
+    .update-bar input[type="date"],
+    .update-bar .btn {
+        max-width: none !important;
+        width: 100%;
+    }
+
+    .header {
+        padding: 12px 14px 12px 20px;
+        margin-top: 18px;
+        gap: 10px;
+    }
+
+    .header h1 {
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 380px) {
+    #sidebar,
+    .sidebar,
+    .sidebar.collapsed {
+        padding: 6px;
+    }
+
+    .sidebar .menu-item,
+    .sidebar.collapsed .menu-item {
+        padding: 6px 2px !important;
+    }
+
+    .sidebar .nav-icon,
+    .sidebar.collapsed .nav-icon {
+        width: 1.15rem;
+        height: 1.15rem;
+    }
+
+    .sidebar .nav-label,
+    .sidebar.collapsed .nav-label {
+        font-size: 0.56rem;
+    }
+
+    .why-project-pill,
+    .why-header-row,
+    .why-project-trigger,
+    #logout-pill-btn,
+    .logout-pill-btn,
+    .sidebar-stack.collapsed-stack .logout-pill-btn {
+        width: 34px;
+        height: 34px;
+        max-height: 34px;
+    }
+
+    #logout-pill-btn,
+    .logout-pill-btn,
+    .sidebar-stack.collapsed-stack .logout-pill-btn {
+        right: 52px;
+    }
+}
+
+@media (max-height: 580px) and (min-width: 769px) {
+    .sidebar-stack {
+        gap: 6px;
+    }
+
+    .sidebar {
+        max-height: calc(100dvh - 120px);
+    }
+
+    .sidebar.collapsed {
+        width: 56px;
+        padding: 10px 6px;
+    }
+
+    .sidebar.collapsed .menu-item {
+        width: 36px;
+        height: 36px;
+    }
+
+    .sidebar .nav-icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .sidebar-stack.collapsed-stack .sidebar-toggle-btn,
+    .sidebar-stack.collapsed-stack .logout-pill-btn {
+        width: 42px;
+        height: 42px;
+    }
+
+    .main-content-area {
+        justify-content: flex-start;
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+}
+
+@media (hover: none) {
+    .sidebar.collapsed .menu-item[data-tooltip]::after,
+    .sidebar-stack.collapsed-stack .logout-pill-btn[data-tooltip]::after {
+        display: none;
+    }
 }

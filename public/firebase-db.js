@@ -142,7 +142,7 @@ async function handleApiRequest(urlPath, options = {}) {
 
     // POST /api/register
     if (method === "POST" && urlPath === "/api/register") {
-        const { userid, aadhar_number, password } = body;
+        const { userid, aadhar_number, email, phone, gender, age, location, password } = body;
         const userSnap = await getDoc(doc(db, "users", userid));
         const aadharQ = query(collection(db, "users"), where("aadhar_number", "==", aadhar_number));
         const aadharSnap = await getDocs(aadharQ);
@@ -152,6 +152,11 @@ async function handleApiRequest(urlPath, options = {}) {
         await setDoc(doc(db, "users", userid), {
             userid,
             aadhar_number,
+            email: email || "",
+            phone: phone || "",
+            gender: gender || "",
+            age: age || null,
+            location: location || "",
             password,
             is_admin: false
         });

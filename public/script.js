@@ -1,3 +1,22 @@
+// Disable copy, cut, paste, and right-click context menu across the site
+document.addEventListener('copy', (e) => e.preventDefault());
+document.addEventListener('cut', (e) => e.preventDefault());
+document.addEventListener('paste', (e) => e.preventDefault());
+document.addEventListener('contextmenu', (e) => {
+    if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
+        e.preventDefault();
+    }
+});
+
+// Highlight active navbar item (iOS 26 Liquid Glass active pill)
+document.addEventListener('click', (e) => {
+    const item = e.target.closest('.sidebar .menu-item');
+    if (item) {
+        document.querySelectorAll('.sidebar .menu-item').forEach(btn => btn.classList.remove('active'));
+        item.classList.add('active');
+    }
+});
+
 let currentUser = localStorage.getItem('currentUser');
 let isAdmin = localStorage.getItem('isAdmin') === 'true';
 
@@ -95,6 +114,11 @@ function showSection(sectionId) {
     const target = document.getElementById(sectionId);
     if (target) {
         target.classList.remove('hidden');
+    }
+
+    const mainContent = document.querySelector('.main-content-area');
+    if (mainContent) {
+        mainContent.classList.toggle('no-shift-on-expand', sectionId === 'prosecutors-section');
     }
 
     if (sectionId === 'my-cases-section') {
@@ -224,13 +248,18 @@ async function handleRegister(e) {
     e.preventDefault();
     const userid = document.getElementById('reg-userid').value.trim();
     const aadhar_number = document.getElementById('reg-aadhar').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const phone = document.getElementById('reg-phone').value.trim();
+    const gender = document.getElementById('reg-gender').value;
+    const age = Number(document.getElementById('reg-age').value);
+    const location = document.getElementById('reg-location').value.trim();
     const password = document.getElementById('reg-password').value;
 
     try {
         const response = await fetch('/api/register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ userid, aadhar_number, password })
+            body: JSON.stringify({ userid, aadhar_number, email, phone, gender, age, location, password })
         });
         const data = await response.json();
 
@@ -391,6 +420,51 @@ function toggleWhyProject() {
     if (content) content.setAttribute('aria-hidden', String(!isOpen));
 }
 
+function toggleFilterPopup(e) {
+    if (e) e.stopPropagation();
+    const popup = document.getElementById('pros-filter-popup');
+    const backdrop = document.getElementById('pros-filter-backdrop');
+    const toggleBtn = document.getElementById('pros-filter-toggle');
+    if (!popup) return;
+
+    const isHidden = popup.classList.toggle('hidden');
+    if (backdrop) {
+        backdrop.classList.toggle('hidden', isHidden);
+    }
+    if (!isHidden && toggleBtn && window.innerWidth > 768) {
+        const rect = toggleBtn.getBoundingClientRect();
+        popup.style.top = `${Math.round(rect.bottom + 10)}px`;
+        popup.style.right = `${Math.max(16, Math.round(window.innerWidth - rect.right))}px`;
+        popup.style.left = 'auto';
+    } else if (window.innerWidth <= 768) {
+        popup.style.top = '';
+        popup.style.right = '';
+        popup.style.left = '';
+    }
+}
+
+// Tap/click outside any expanded element (navbar, info pill, or filter popup) to minimise it back
+document.addEventListener('click', (e) => {
+    const sidebar = document.getElementById('sidebar');
+    const sidebarStack = document.getElementById('sidebar-stack');
+    if (sidebar && !sidebar.classList.contains('collapsed') && sidebarStack && !sidebarStack.contains(e.target)) {
+        toggleSidebar();
+    }
+
+    const whyPill = document.getElementById('why-project-pill');
+    if (whyPill && whyPill.classList.contains('open') && !whyPill.contains(e.target)) {
+        toggleWhyProject();
+    }
+
+    const filterPopup = document.getElementById('pros-filter-popup');
+    const filterBackdrop = document.getElementById('pros-filter-backdrop');
+    const filterToggle = document.getElementById('pros-filter-toggle');
+    if (filterPopup && !filterPopup.classList.contains('hidden') && !filterPopup.contains(e.target) && (!filterToggle || !filterToggle.contains(e.target))) {
+        filterPopup.classList.add('hidden');
+        if (filterBackdrop) filterBackdrop.classList.add('hidden');
+    }
+});
+
 function toggleSidebar() {
     const sidebar = document.getElementById('sidebar');
     const stack = document.getElementById('sidebar-stack');
@@ -424,6 +498,7 @@ function toggleSidebar() {
 
     function updateLight() {
         rafId = null;
+        if (window.innerWidth <= 768) return;
         const sidebar = document.getElementById('sidebar');
         const bgAnim = document.querySelector('.background-animation');
         if (!sidebar || !sidebar.classList.contains('collapsed')) return;
@@ -480,6 +555,132 @@ function toggleSidebar() {
 // =========================================================
 // Embedded Prosecutor Recruitment & Admin Dashboard Logic
 // =========================================================
+let allProsecutorsData = [];
+
+function updateCostLabel() {
+    const slider = document.getElementById('pros-cost-range');
+    const label = document.getElementById('pros-cost-label');
+    if (slider && label) {
+        label.innerText = `₹${Number(slider.value).toLocaleString('en-IN')}`;
+    }
+}
+
+function resetProsecutorFilters() {
+    const searchEl = document.getElementById('pros-search');
+    const typeEl = document.getElementById('pros-type');
+    const genderEl = document.getElementById('pros-gender');
+    const placeEl = document.getElementById('pros-place');
+    const expEl = document.getElementById('pros-exp');
+    const ratingEl = document.getElementById('pros-rating');
+    const sortEl = document.getElementById('pros-sort');
+    const costEl = document.getElementById('pros-cost-range');
+
+    if (searchEl) searchEl.value = '';
+    if (typeEl) typeEl.value = 'all';
+    if (genderEl) genderEl.value = 'all';
+    if (placeEl) placeEl.value = 'all';
+    if (expEl) expEl.value = '0';
+    if (ratingEl) ratingEl.value = '0';
+    if (sortEl) sortEl.value = 'default';
+    if (costEl) {
+        costEl.value = costEl.max;
+        updateCostLabel();
+    }
+    filterAndRenderProsecutors(true);
+}
+
+async function filterAndRenderProsecutors(withBuffer = false) {
+    const prosList = document.getElementById('prosecutors-list');
+    if (!prosList) return;
+
+    if (withBuffer) {
+        await waitRandomBuffer();
+    }
+
+    const search = (document.getElementById('pros-search')?.value || '').trim().toLowerCase();
+    const typeFilter = document.getElementById('pros-type')?.value || 'all';
+    const genderFilter = document.getElementById('pros-gender')?.value || 'all';
+    const placeFilter = document.getElementById('pros-place')?.value || 'all';
+    const minExp = Number(document.getElementById('pros-exp')?.value || 0);
+    const minRating = Number(document.getElementById('pros-rating')?.value || 0);
+    const maxCost = Number(document.getElementById('pros-cost-range')?.value || 9999999);
+    const sortBy = document.getElementById('pros-sort')?.value || 'default';
+
+    let filtered = allProsecutorsData.filter(p => {
+        if (search && !(p.name || '').toLowerCase().includes(search)) return false;
+        if (typeFilter !== 'all' && p.specialty !== typeFilter) return false;
+        if (genderFilter !== 'all' && (p.gender || '').toLowerCase() !== genderFilter.toLowerCase()) return false;
+        if (placeFilter !== 'all') {
+            const place = p.state ? `${p.city}, ${p.state}` : (p.city || '');
+            if (place !== placeFilter && p.state !== placeFilter) return false;
+        }
+        const expNum = p.experience_years !== undefined ? Number(p.experience_years) : parseInt(p.experience || '0', 10);
+        if (expNum < minExp) return false;
+        if ((p.rating || 0) < minRating) return false;
+        if (p.typical_case_cost_inr !== undefined && Number(p.typical_case_cost_inr) > maxCost) return false;
+        return true;
+    });
+
+    if (sortBy === 'cost-asc') {
+        filtered.sort((a, b) => (a.typical_case_cost_inr || 0) - (b.typical_case_cost_inr || 0));
+    } else if (sortBy === 'cost-desc') {
+        filtered.sort((a, b) => (b.typical_case_cost_inr || 0) - (a.typical_case_cost_inr || 0));
+    } else if (sortBy === 'rating-desc') {
+        filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+    } else if (sortBy === 'exp-desc') {
+        filtered.sort((a, b) => (b.experience_years || 0) - (a.experience_years || 0));
+    } else if (sortBy === 'name-asc') {
+        filtered.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+    }
+
+    const countBadge = document.getElementById('pros-count-badge');
+    if (countBadge) {
+        countBadge.innerText = `${filtered.length} found`;
+    }
+
+    if (filtered.length === 0) {
+        prosList.innerHTML = '<div class="result-box" style="grid-column: 1 / -1;">No prosecutors match your filters.</div>';
+        return;
+    }
+
+    let html = '';
+    filtered.forEach(p => {
+        const spec = (p.specialty || '').toLowerCase();
+        let tagClass = '';
+        let cardTint = '';
+        if (spec.includes('domestic') || spec.includes('family') || spec.includes('civil')) {
+            tagClass = 'tag-domestic';
+            cardTint = 'case-tint-domestic';
+        } else if (spec.includes('corporate') || spec.includes('business')) {
+            tagClass = 'tag-corporate';
+            cardTint = 'case-tint-corporate';
+        } else if (spec.includes('crim')) {
+            tagClass = 'tag-criminal';
+            cardTint = 'case-tint-criminal';
+        }
+
+        const metaParts = [];
+        if (p.gender) metaParts.push(p.gender);
+        if (p.city && p.state) metaParts.push(`${p.city}, ${p.state}`);
+        if (p.rating) metaParts.push(`★ ${p.rating}/5`);
+        if (p.typical_case_cost_inr) metaParts.push(`₹${Number(p.typical_case_cost_inr).toLocaleString('en-IN')}`);
+        const metaLine = metaParts.length ? `<p style="font-size: 0.78rem; color: #94a3b8; margin-top: 4px;">${metaParts.join(' &middot; ')}</p>` : '';
+
+        html += `
+            <div class="prosecutor-card ${cardTint}">
+                <div class="prosecutor-info">
+                    <h3>${p.name}</h3>
+                    <p>Experience: <strong>${p.experience}</strong></p>
+                    ${metaLine}
+                    <span class="specialty-badge ${tagClass}">${p.specialty}</span>
+                </div>
+                <button class="btn btn-primary" onclick="recruitProsecutor('${p.id}')">Recruit for Case</button>
+            </div>
+        `;
+    });
+    prosList.innerHTML = html;
+}
+
 async function loadUserCasesAndProsecutors() {
     if (!currentUser) return;
     try {
@@ -507,36 +708,37 @@ async function loadUserCasesAndProsecutors() {
 
         const prosRes = await fetch('/api/prosecutors');
         const prosData = await prosRes.json();
-        const prosList = document.getElementById('prosecutors-list');
 
-        if (prosList && prosData.success) {
-            prosList.innerHTML = '';
-            prosData.prosecutors.forEach(p => {
-                const spec = (p.specialty || '').toLowerCase();
-                let tagClass = '';
-                let cardTint = '';
-                if (spec.includes('domestic') || spec.includes('family') || spec.includes('civil')) {
-                    tagClass = 'tag-domestic';
-                    cardTint = 'case-tint-domestic';
-                } else if (spec.includes('corporate') || spec.includes('business')) {
-                    tagClass = 'tag-corporate';
-                    cardTint = 'case-tint-corporate';
-                } else if (spec.includes('crim')) {
-                    tagClass = 'tag-criminal';
-                    cardTint = 'case-tint-criminal';
+        if (prosData.success) {
+            allProsecutorsData = prosData.prosecutors || [];
+
+            // Populate unique places dropdown
+            const placeSelect = document.getElementById('pros-place');
+            if (placeSelect) {
+                const places = Array.from(new Set(
+                    allProsecutorsData
+                        .map(p => (p.city && p.state ? `${p.city}, ${p.state}` : p.city || ''))
+                        .filter(Boolean)
+                )).sort();
+                placeSelect.innerHTML = '<option value="all">All Places</option>' +
+                    places.map(pl => `<option value="${pl}">${pl}</option>`).join('');
+            }
+
+            // Configure cost slider bounds from dataset
+            const costSlider = document.getElementById('pros-cost-range');
+            if (costSlider && allProsecutorsData.length > 0) {
+                const costs = allProsecutorsData.map(p => Number(p.typical_case_cost_inr || 0)).filter(c => c > 0);
+                if (costs.length > 0) {
+                    const minC = Math.min(...costs);
+                    const maxC = Math.max(...costs);
+                    costSlider.min = minC;
+                    costSlider.max = maxC;
+                    costSlider.value = maxC;
+                    updateCostLabel();
                 }
+            }
 
-                prosList.innerHTML += `
-                    <div class="prosecutor-card ${cardTint}">
-                        <div class="prosecutor-info">
-                            <h3>${p.name}</h3>
-                            <p>Experience: <strong>${p.experience}</strong></p>
-                            <span class="specialty-badge ${tagClass}">${p.specialty}</span>
-                        </div>
-                        <button class="btn btn-primary" onclick="recruitProsecutor('${p.id}')">Recruit for Case</button>
-                    </div>
-                `;
-            });
+            filterAndRenderProsecutors(false);
         }
     } catch (e) {
         console.error(e);

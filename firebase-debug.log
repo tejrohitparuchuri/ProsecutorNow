@@ -1,0 +1,1252 @@
+[debug] [2026-11-29T04:03:03.849Z] ----------------------------------------------------------------------
+[debug] [2026-11-29T04:03:03.856Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Acer\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project ptr-prosecutor-now
+[debug] [2026-11-29T04:03:03.856Z] CLI Version:   15.26.0
+[debug] [2026-11-29T04:03:03.857Z] Platform:      win32
+[debug] [2026-11-29T04:03:03.857Z] Node Version:  v24.11.0
+[debug] [2026-11-29T04:03:03.858Z] Detected Agent: antigravity
+[debug] [2026-11-29T04:03:03.858Z] Time:          Sun Nov 29 2026 09:33:03 GMT+0530 (India Standard Time)
+[debug] [2026-11-29T04:03:03.858Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-11-29T04:03:15.703Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-11-29T04:03:15.704Z] > authorizing via signed-in user (tejrohitparuchuri@gmail.com)
+[debug] [2026-11-29T04:03:15.704Z] [iam] checking project ptr-prosecutor-now for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-11-29T04:03:15.735Z] Checked if tokens are valid: false, expires at: 1795885388754
+[debug] [2026-11-29T04:03:15.736Z] Checked if tokens are valid: false, expires at: 1795885388754
+[debug] [2026-11-29T04:03:15.736Z] > refreshing access token with scopes: []
+[debug] [2026-11-29T04:03:15.740Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-11-29T04:03:15.740Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-11-29T04:03:16.003Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-11-29T04:03:16.004Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-11-29T04:03:16.023Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions [none]
+[debug] [2026-11-29T04:03:16.023Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions  x-goog-user-project=ptr-prosecutor-now
+[debug] [2026-11-29T04:03:16.023Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:03:17.858Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions 200
+[debug] [2026-11-29T04:03:17.858Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:03:17.859Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:03:17.859Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:03:17.860Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:03:18.518Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:03:18.518Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now {"projectId":"ptr-prosecutor-now","projectNumber":"149859763076","displayName":"Prosecutor-Now","name":"projects/ptr-prosecutor-now","resources":{"hostingSite":"ptr-prosecutor-now"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_ad88b3e6-2a1d-41a8-8328-e2a8ffdeab56"}
+[info] 
+[info] === Deploying to 'ptr-prosecutor-now'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-11-29T04:03:18.522Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:03:18.522Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:03:18.523Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:03:19.605Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:03:19.606Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now {"name":"projects/ptr-prosecutor-now/sites/ptr-prosecutor-now","defaultUrl":"https://ptr-prosecutor-now.web.app","appId":"1:149859763076:web:d7d4ebcb55975914fe53d1","type":"DEFAULT_SITE"}
+[debug] [2026-11-29T04:03:19.613Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:03:19.613Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:03:19.615Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions [none]
+[debug] [2026-11-29T04:03:19.615Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-11-29T04:03:20.828Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions 200
+[debug] [2026-11-29T04:03:20.828Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/3545d62432a086d0","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[ptr-prosecutor-now]: beginning deploy... 
+[info] i  hosting[ptr-prosecutor-now]: found 14 files in public 
+[debug] [2026-11-29T04:03:20.845Z] [hosting] uploading with 200 concurrency
+[debug] [2026-11-29T04:03:20.856Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:03:20.856Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:03:20.857Z] [hosting] hash cache [cHVibGlj] stored for 14 files
+[debug] [2026-11-29T04:03:20.858Z] [hosting][hash queue][FINAL] {"max":8,"min":1,"avg":1.5,"active":0,"complete":14,"success":14,"errored":0,"retried":0,"total":14,"elapsed":10}
+[debug] [2026-11-29T04:03:20.858Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/3545d62432a086d0:populateFiles [none]
+[debug] [2026-11-29T04:03:20.858Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/3545d62432a086d0:populateFiles {"files":{"/script.js":"5086f857fde29cfa949208445cb63c865a0cba123becb037279db852ee59db70","/rights.html":"7cc81b7a35f82f7f9406d8dca7767be6657d3f634b0d3d185b83d3ae2bd6adcc","/prosecutors.html":"bd89fce2db25750ab5cd3d8bb1b75b32d4a54b61b015af33f91932f934e87abd","/index.html":"f88373eb0772a7ccbd60b5037ce36277e7012a4971897a132af0fd24acc53829","/firebase-db.js":"1017b47b502c81328d4444d62536eed22bd8706c590fafa99efadf5d3777860e","/file-case.html":"8a9bf454dd361851260c89563bf2bbc21074dc138fabb307571d4524af586adf","/admin.html":"0d5e8ac81867a5183b62d86ba117701d9f48460d74d706d42eb7ca99f0a1027b","/svgs/trackpublicstatus.svg":"115b2d4d8c09f92f553f8ded05ac1abe980c71bd85201a90bd45e9bb9548a5f5","/svgs/securedescription.svg":"f546d2e733b1adfc2baf6c3e93b9e48abd30a42dda18c707988b9887e9fb0650","/svgs/myfiledcases.svg":"e5959942bbd7b8b7d7c10d1c3598dad9800fb30a6765686f62756ea9fb249d0a","/svgs/knowyourrights.svg":"c7b45e1c8fa93cc5a930e484a9900d477e781e7b0327877e963d176575a87314","/svgs/favicon.svg":"4d3a971836a9fcb600fc9d42956b1e4b77c28319a71da1caa8a72f968524f4eb","/svgs/animation.svg":"07a34d8cf630d5a280f1bb2cc756148bc36c4e36fbe9018b36ce02e44d29e660","/style.css":"41a1e8d3de173bb56b57ed96e300da1c2d64f214cc9a81886ffaf608d85ec290"}}
+[debug] [2026-11-29T04:03:21.534Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/3545d62432a086d0:populateFiles 200
+[debug] [2026-11-29T04:03:21.534Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/3545d62432a086d0:populateFiles {"uploadRequiredHashes":["41a1e8d3de173bb56b57ed96e300da1c2d64f214cc9a81886ffaf608d85ec290"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/3545d62432a086d0/files"}
+[debug] [2026-11-29T04:03:21.535Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:03:21.535Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:03:21.535Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/3545d62432a086d0/files/41a1e8d3de173bb56b57ed96e300da1c2d64f214cc9a81886ffaf608d85ec290 [none]
+[debug] [2026-11-29T04:03:21.535Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/3545d62432a086d0/files/41a1e8d3de173bb56b57ed96e300da1c2d64f214cc9a81886ffaf608d85ec290 [stream]
+[debug] [2026-11-29T04:03:21.537Z] [hosting][populate queue][FINAL] {"max":679,"min":679,"avg":679,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":681}
+[debug] [2026-11-29T04:03:21.538Z] [hosting] uploads queued: 1
+[info] i  hosting: uploading new files [0/1] (0%) 
+[debug] [2026-11-29T04:03:23.220Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/3545d62432a086d0/files/41a1e8d3de173bb56b57ed96e300da1c2d64f214cc9a81886ffaf608d85ec290 200
+[debug] [2026-11-29T04:03:23.220Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/3545d62432a086d0/files/41a1e8d3de173bb56b57ed96e300da1c2d64f214cc9a81886ffaf608d85ec290 [stream]
+[debug] [2026-11-29T04:03:23.220Z] [hosting][upload queue][FINAL] {"max":1686,"min":1686,"avg":1686,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":1686}
+[info] i  hosting: upload complete 
+[info] +  hosting[ptr-prosecutor-now]: file upload complete 
+[debug] [2026-11-29T04:03:23.221Z] [hosting] deploy completed after 2389ms
+[debug] [2026-11-29T04:03:23.221Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "site": "ptr-prosecutor-now"
+    },
+    "version": "projects/149859763076/sites/ptr-prosecutor-now/versions/3545d62432a086d0"
+  }
+]
+[info] i  hosting[ptr-prosecutor-now]: finalizing version... 
+[debug] [2026-11-29T04:03:23.223Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:03:23.223Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:03:23.224Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/3545d62432a086d0 updateMask=status%2Cconfig
+[debug] [2026-11-29T04:03:23.224Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/3545d62432a086d0 {"status":"FINALIZED","config":{}}
+[debug] [2026-11-29T04:03:24.148Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/3545d62432a086d0 200
+[debug] [2026-11-29T04:03:24.149Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/3545d62432a086d0 {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/3545d62432a086d0","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:03:18.588771Z","createUser":{"email":"tejrohitparuchuri@gmail.com"},"finalizeTime":"2026-11-29T04:03:22.566832Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com"}}
+[debug] [2026-11-29T04:03:24.149Z] [hosting] finalized version for ptr-prosecutor-now:[object Object]
+[info] +  hosting[ptr-prosecutor-now]: version finalized 
+[info] i  hosting[ptr-prosecutor-now]: releasing new version... 
+[debug] [2026-11-29T04:03:24.149Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:03:24.149Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:03:24.149Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases versionName=projects%2F149859763076%2Fsites%2Fptr-prosecutor-now%2Fversions%2F3545d62432a086d0
+[debug] [2026-11-29T04:03:24.149Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {}
+[debug] [2026-11-29T04:03:25.051Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases 200
+[debug] [2026-11-29T04:03:25.051Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795925002744000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/3545d62432a086d0","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:03:18.588771Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:03:22.566832Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:03:22.744Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[debug] [2026-11-29T04:03:25.051Z] [hosting] release: {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795925002744000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/3545d62432a086d0","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:03:18.588771Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:03:22.566832Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:03:22.744Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[info] +  hosting[ptr-prosecutor-now]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/ptr-prosecutor-now/overview
+[info] Hosting URL: https://ptr-prosecutor-now.web.app
+[debug] [2026-11-29T04:05:30.365Z] ----------------------------------------------------------------------
+[debug] [2026-11-29T04:05:30.369Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Acer\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project ptr-prosecutor-now
+[debug] [2026-11-29T04:05:30.370Z] CLI Version:   15.26.0
+[debug] [2026-11-29T04:05:30.370Z] Platform:      win32
+[debug] [2026-11-29T04:05:30.370Z] Node Version:  v24.11.0
+[debug] [2026-11-29T04:05:30.371Z] Detected Agent: antigravity
+[debug] [2026-11-29T04:05:30.371Z] Time:          Sun Nov 29 2026 09:35:30 GMT+0530 (India Standard Time)
+[debug] [2026-11-29T04:05:30.371Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-11-29T04:05:32.838Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-11-29T04:05:32.839Z] > authorizing via signed-in user (tejrohitparuchuri@gmail.com)
+[debug] [2026-11-29T04:05:32.839Z] [iam] checking project ptr-prosecutor-now for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-11-29T04:05:32.855Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:32.855Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:32.857Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions [none]
+[debug] [2026-11-29T04:05:32.857Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions  x-goog-user-project=ptr-prosecutor-now
+[debug] [2026-11-29T04:05:32.857Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:05:34.749Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions 200
+[debug] [2026-11-29T04:05:34.749Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:05:34.750Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:34.750Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:34.750Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:05:35.403Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:05:35.404Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now {"projectId":"ptr-prosecutor-now","projectNumber":"149859763076","displayName":"Prosecutor-Now","name":"projects/ptr-prosecutor-now","resources":{"hostingSite":"ptr-prosecutor-now"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_ad88b3e6-2a1d-41a8-8328-e2a8ffdeab56"}
+[info] 
+[info] === Deploying to 'ptr-prosecutor-now'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-11-29T04:05:35.408Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:35.408Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:35.408Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:05:36.501Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:05:36.501Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now {"name":"projects/ptr-prosecutor-now/sites/ptr-prosecutor-now","defaultUrl":"https://ptr-prosecutor-now.web.app","appId":"1:149859763076:web:d7d4ebcb55975914fe53d1","type":"DEFAULT_SITE"}
+[debug] [2026-11-29T04:05:36.508Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:36.508Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:36.509Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions [none]
+[debug] [2026-11-29T04:05:36.509Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-11-29T04:05:37.666Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions 200
+[debug] [2026-11-29T04:05:37.667Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/56e051f60a9962d4","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[ptr-prosecutor-now]: beginning deploy... 
+[info] i  hosting[ptr-prosecutor-now]: found 14 files in public 
+[debug] [2026-11-29T04:05:37.692Z] [hosting] uploading with 200 concurrency
+[debug] [2026-11-29T04:05:37.720Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:37.720Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:37.722Z] [hosting] hash cache [cHVibGlj] stored for 14 files
+[debug] [2026-11-29T04:05:37.722Z] [hosting][hash queue][FINAL] {"max":25,"min":0,"avg":1.7857142857142858,"active":0,"complete":14,"success":14,"errored":0,"retried":0,"total":14,"elapsed":27}
+[debug] [2026-11-29T04:05:37.723Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/56e051f60a9962d4:populateFiles [none]
+[debug] [2026-11-29T04:05:37.723Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/56e051f60a9962d4:populateFiles {"files":{"/script.js":"5086f857fde29cfa949208445cb63c865a0cba123becb037279db852ee59db70","/rights.html":"7cc81b7a35f82f7f9406d8dca7767be6657d3f634b0d3d185b83d3ae2bd6adcc","/prosecutors.html":"bd89fce2db25750ab5cd3d8bb1b75b32d4a54b61b015af33f91932f934e87abd","/index.html":"f88373eb0772a7ccbd60b5037ce36277e7012a4971897a132af0fd24acc53829","/firebase-db.js":"1017b47b502c81328d4444d62536eed22bd8706c590fafa99efadf5d3777860e","/file-case.html":"8a9bf454dd361851260c89563bf2bbc21074dc138fabb307571d4524af586adf","/admin.html":"0d5e8ac81867a5183b62d86ba117701d9f48460d74d706d42eb7ca99f0a1027b","/svgs/trackpublicstatus.svg":"115b2d4d8c09f92f553f8ded05ac1abe980c71bd85201a90bd45e9bb9548a5f5","/svgs/securedescription.svg":"f546d2e733b1adfc2baf6c3e93b9e48abd30a42dda18c707988b9887e9fb0650","/svgs/myfiledcases.svg":"e5959942bbd7b8b7d7c10d1c3598dad9800fb30a6765686f62756ea9fb249d0a","/svgs/knowyourrights.svg":"c7b45e1c8fa93cc5a930e484a9900d477e781e7b0327877e963d176575a87314","/svgs/favicon.svg":"4d3a971836a9fcb600fc9d42956b1e4b77c28319a71da1caa8a72f968524f4eb","/svgs/animation.svg":"07a34d8cf630d5a280f1bb2cc756148bc36c4e36fbe9018b36ce02e44d29e660","/style.css":"e10257887a1d3f0933bfc26da239bd480a016980f2c08ea5f27f5f9a8266b382"}}
+[debug] [2026-11-29T04:05:38.710Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/56e051f60a9962d4:populateFiles 200
+[debug] [2026-11-29T04:05:38.711Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/56e051f60a9962d4:populateFiles {"uploadRequiredHashes":["e10257887a1d3f0933bfc26da239bd480a016980f2c08ea5f27f5f9a8266b382"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/56e051f60a9962d4/files"}
+[debug] [2026-11-29T04:05:38.712Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:38.712Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:38.712Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/56e051f60a9962d4/files/e10257887a1d3f0933bfc26da239bd480a016980f2c08ea5f27f5f9a8266b382 [none]
+[debug] [2026-11-29T04:05:38.713Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/56e051f60a9962d4/files/e10257887a1d3f0933bfc26da239bd480a016980f2c08ea5f27f5f9a8266b382 [stream]
+[debug] [2026-11-29T04:05:38.716Z] [hosting][populate queue][FINAL] {"max":992,"min":992,"avg":992,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":996}
+[debug] [2026-11-29T04:05:38.716Z] [hosting] uploads queued: 1
+[info] i  hosting: uploading new files [0/1] (0%) 
+[debug] [2026-11-29T04:05:40.702Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/56e051f60a9962d4/files/e10257887a1d3f0933bfc26da239bd480a016980f2c08ea5f27f5f9a8266b382 200
+[debug] [2026-11-29T04:05:40.702Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/56e051f60a9962d4/files/e10257887a1d3f0933bfc26da239bd480a016980f2c08ea5f27f5f9a8266b382 [stream]
+[debug] [2026-11-29T04:05:40.703Z] [hosting][upload queue][FINAL] {"max":1992,"min":1992,"avg":1992,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":1992}
+[info] i  hosting: upload complete 
+[info] +  hosting[ptr-prosecutor-now]: file upload complete 
+[debug] [2026-11-29T04:05:40.704Z] [hosting] deploy completed after 3033ms
+[debug] [2026-11-29T04:05:40.705Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "site": "ptr-prosecutor-now"
+    },
+    "version": "projects/149859763076/sites/ptr-prosecutor-now/versions/56e051f60a9962d4"
+  }
+]
+[info] i  hosting[ptr-prosecutor-now]: finalizing version... 
+[debug] [2026-11-29T04:05:40.708Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:40.709Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:40.709Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/56e051f60a9962d4 updateMask=status%2Cconfig
+[debug] [2026-11-29T04:05:40.710Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/56e051f60a9962d4 {"status":"FINALIZED","config":{}}
+[debug] [2026-11-29T04:05:41.595Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/56e051f60a9962d4 200
+[debug] [2026-11-29T04:05:41.595Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/56e051f60a9962d4 {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/56e051f60a9962d4","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:05:35.504636Z","createUser":{"email":"tejrohitparuchuri@gmail.com"},"finalizeTime":"2026-11-29T04:05:40.018216Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com"}}
+[debug] [2026-11-29T04:05:41.595Z] [hosting] finalized version for ptr-prosecutor-now:[object Object]
+[info] +  hosting[ptr-prosecutor-now]: version finalized 
+[info] i  hosting[ptr-prosecutor-now]: releasing new version... 
+[debug] [2026-11-29T04:05:41.596Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:41.596Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:05:41.596Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases versionName=projects%2F149859763076%2Fsites%2Fptr-prosecutor-now%2Fversions%2F56e051f60a9962d4
+[debug] [2026-11-29T04:05:41.596Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {}
+[debug] [2026-11-29T04:05:42.413Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases 200
+[debug] [2026-11-29T04:05:42.413Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795925140148000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/56e051f60a9962d4","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:05:35.504636Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:05:40.018216Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:05:40.148Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[debug] [2026-11-29T04:05:42.414Z] [hosting] release: {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795925140148000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/56e051f60a9962d4","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:05:35.504636Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:05:40.018216Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:05:40.148Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[info] +  hosting[ptr-prosecutor-now]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/ptr-prosecutor-now/overview
+[info] Hosting URL: https://ptr-prosecutor-now.web.app
+[debug] [2026-11-29T04:08:19.496Z] ----------------------------------------------------------------------
+[debug] [2026-11-29T04:08:19.507Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Acer\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project ptr-prosecutor-now
+[debug] [2026-11-29T04:08:19.508Z] CLI Version:   15.26.0
+[debug] [2026-11-29T04:08:19.509Z] Platform:      win32
+[debug] [2026-11-29T04:08:19.509Z] Node Version:  v24.11.0
+[debug] [2026-11-29T04:08:19.509Z] Detected Agent: antigravity
+[debug] [2026-11-29T04:08:19.510Z] Time:          Sun Nov 29 2026 09:38:19 GMT+0530 (India Standard Time)
+[debug] [2026-11-29T04:08:19.510Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-11-29T04:08:32.702Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-11-29T04:08:32.703Z] > authorizing via signed-in user (tejrohitparuchuri@gmail.com)
+[debug] [2026-11-29T04:08:32.703Z] [iam] checking project ptr-prosecutor-now for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-11-29T04:08:32.724Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:32.725Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:32.726Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions [none]
+[debug] [2026-11-29T04:08:32.727Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions  x-goog-user-project=ptr-prosecutor-now
+[debug] [2026-11-29T04:08:32.728Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:08:34.521Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions 200
+[debug] [2026-11-29T04:08:34.521Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:08:34.522Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:34.522Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:34.523Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:08:35.444Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:08:35.444Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now {"projectId":"ptr-prosecutor-now","projectNumber":"149859763076","displayName":"Prosecutor-Now","name":"projects/ptr-prosecutor-now","resources":{"hostingSite":"ptr-prosecutor-now"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_ad88b3e6-2a1d-41a8-8328-e2a8ffdeab56"}
+[info] 
+[info] === Deploying to 'ptr-prosecutor-now'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-11-29T04:08:35.449Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:35.450Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:35.450Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:08:36.886Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:08:36.886Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now {"name":"projects/ptr-prosecutor-now/sites/ptr-prosecutor-now","defaultUrl":"https://ptr-prosecutor-now.web.app","appId":"1:149859763076:web:d7d4ebcb55975914fe53d1","type":"DEFAULT_SITE"}
+[debug] [2026-11-29T04:08:36.894Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:36.894Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:36.896Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions [none]
+[debug] [2026-11-29T04:08:36.897Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-11-29T04:08:38.133Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions 200
+[debug] [2026-11-29T04:08:38.133Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[ptr-prosecutor-now]: beginning deploy... 
+[info] i  hosting[ptr-prosecutor-now]: found 14 files in public 
+[debug] [2026-11-29T04:08:38.155Z] [hosting] uploading with 200 concurrency
+[debug] [2026-11-29T04:08:38.205Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:38.205Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:38.207Z] [hosting] hash cache [cHVibGlj] stored for 14 files
+[debug] [2026-11-29T04:08:38.207Z] [hosting][hash queue][FINAL] {"max":24,"min":1,"avg":3.7142857142857144,"active":0,"complete":14,"success":14,"errored":0,"retried":0,"total":14,"elapsed":33}
+[debug] [2026-11-29T04:08:38.208Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc:populateFiles [none]
+[debug] [2026-11-29T04:08:38.208Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc:populateFiles {"files":{"/rights.html":"7cc81b7a35f82f7f9406d8dca7767be6657d3f634b0d3d185b83d3ae2bd6adcc","/prosecutors.html":"bd89fce2db25750ab5cd3d8bb1b75b32d4a54b61b015af33f91932f934e87abd","/index.html":"f88373eb0772a7ccbd60b5037ce36277e7012a4971897a132af0fd24acc53829","/firebase-db.js":"1017b47b502c81328d4444d62536eed22bd8706c590fafa99efadf5d3777860e","/file-case.html":"8a9bf454dd361851260c89563bf2bbc21074dc138fabb307571d4524af586adf","/admin.html":"0d5e8ac81867a5183b62d86ba117701d9f48460d74d706d42eb7ca99f0a1027b","/svgs/trackpublicstatus.svg":"115b2d4d8c09f92f553f8ded05ac1abe980c71bd85201a90bd45e9bb9548a5f5","/svgs/securedescription.svg":"f546d2e733b1adfc2baf6c3e93b9e48abd30a42dda18c707988b9887e9fb0650","/svgs/myfiledcases.svg":"e5959942bbd7b8b7d7c10d1c3598dad9800fb30a6765686f62756ea9fb249d0a","/svgs/knowyourrights.svg":"c7b45e1c8fa93cc5a930e484a9900d477e781e7b0327877e963d176575a87314","/svgs/favicon.svg":"4d3a971836a9fcb600fc9d42956b1e4b77c28319a71da1caa8a72f968524f4eb","/svgs/animation.svg":"07a34d8cf630d5a280f1bb2cc756148bc36c4e36fbe9018b36ce02e44d29e660","/script.js":"8edc9feb62c4a2dce4fa465e62862b2e7ce172ec092b5ef5520f7aa504df2983","/style.css":"083f125fd057940b4a38d25681498ef7a183406f3b934ca9f50788a9ffe276d7"}}
+[debug] [2026-11-29T04:08:39.113Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc:populateFiles 200
+[debug] [2026-11-29T04:08:39.113Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc:populateFiles {"uploadRequiredHashes":["8edc9feb62c4a2dce4fa465e62862b2e7ce172ec092b5ef5520f7aa504df2983","083f125fd057940b4a38d25681498ef7a183406f3b934ca9f50788a9ffe276d7"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc/files"}
+[debug] [2026-11-29T04:08:39.114Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:39.115Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:39.116Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:39.116Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:39.116Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc/files/8edc9feb62c4a2dce4fa465e62862b2e7ce172ec092b5ef5520f7aa504df2983 [none]
+[debug] [2026-11-29T04:08:39.116Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc/files/8edc9feb62c4a2dce4fa465e62862b2e7ce172ec092b5ef5520f7aa504df2983 [stream]
+[debug] [2026-11-29T04:08:39.118Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc/files/083f125fd057940b4a38d25681498ef7a183406f3b934ca9f50788a9ffe276d7 [none]
+[debug] [2026-11-29T04:08:39.119Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc/files/083f125fd057940b4a38d25681498ef7a183406f3b934ca9f50788a9ffe276d7 [stream]
+[debug] [2026-11-29T04:08:39.122Z] [hosting][populate queue][FINAL] {"max":912,"min":912,"avg":912,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":918}
+[debug] [2026-11-29T04:08:39.122Z] [hosting] uploads queued: 2
+[info] i  hosting: uploading new files [0/2] (0%) 
+[debug] [2026-11-29T04:08:40.923Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc/files/8edc9feb62c4a2dce4fa465e62862b2e7ce172ec092b5ef5520f7aa504df2983 200
+[debug] [2026-11-29T04:08:40.923Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc/files/8edc9feb62c4a2dce4fa465e62862b2e7ce172ec092b5ef5520f7aa504df2983 [stream]
+[debug] [2026-11-29T04:08:40.935Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc/files/083f125fd057940b4a38d25681498ef7a183406f3b934ca9f50788a9ffe276d7 200
+[debug] [2026-11-29T04:08:40.936Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc/files/083f125fd057940b4a38d25681498ef7a183406f3b934ca9f50788a9ffe276d7 [stream]
+[debug] [2026-11-29T04:08:40.936Z] [hosting][upload queue][FINAL] {"max":1821,"min":1811,"avg":1816,"active":0,"complete":2,"success":2,"errored":0,"retried":0,"total":2,"elapsed":1823}
+[info] i  hosting: upload complete 
+[info] +  hosting[ptr-prosecutor-now]: file upload complete 
+[debug] [2026-11-29T04:08:40.937Z] [hosting] deploy completed after 2800ms
+[debug] [2026-11-29T04:08:40.937Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "site": "ptr-prosecutor-now"
+    },
+    "version": "projects/149859763076/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc"
+  }
+]
+[info] i  hosting[ptr-prosecutor-now]: finalizing version... 
+[debug] [2026-11-29T04:08:40.939Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:40.939Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:40.940Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc updateMask=status%2Cconfig
+[debug] [2026-11-29T04:08:40.940Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc {"status":"FINALIZED","config":{}}
+[debug] [2026-11-29T04:08:41.671Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc 200
+[debug] [2026-11-29T04:08:41.671Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:08:35.867964Z","createUser":{"email":"tejrohitparuchuri@gmail.com"},"finalizeTime":"2026-11-29T04:08:40.058402Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com"}}
+[debug] [2026-11-29T04:08:41.671Z] [hosting] finalized version for ptr-prosecutor-now:[object Object]
+[info] +  hosting[ptr-prosecutor-now]: version finalized 
+[info] i  hosting[ptr-prosecutor-now]: releasing new version... 
+[debug] [2026-11-29T04:08:41.672Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:41.672Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:08:41.672Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases versionName=projects%2F149859763076%2Fsites%2Fptr-prosecutor-now%2Fversions%2Fa9fac5c05af3e3bc
+[debug] [2026-11-29T04:08:41.673Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {}
+[debug] [2026-11-29T04:08:42.535Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases 200
+[debug] [2026-11-29T04:08:42.535Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795925320206000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:08:35.867964Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:08:40.058402Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:08:40.206Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[debug] [2026-11-29T04:08:42.535Z] [hosting] release: {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795925320206000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/a9fac5c05af3e3bc","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:08:35.867964Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:08:40.058402Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:08:40.206Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[info] +  hosting[ptr-prosecutor-now]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/ptr-prosecutor-now/overview
+[info] Hosting URL: https://ptr-prosecutor-now.web.app
+[debug] [2026-11-29T04:16:27.538Z] ----------------------------------------------------------------------
+[debug] [2026-11-29T04:16:27.543Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Acer\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project ptr-prosecutor-now
+[debug] [2026-11-29T04:16:27.544Z] CLI Version:   15.26.0
+[debug] [2026-11-29T04:16:27.544Z] Platform:      win32
+[debug] [2026-11-29T04:16:27.544Z] Node Version:  v24.11.0
+[debug] [2026-11-29T04:16:27.545Z] Detected Agent: antigravity
+[debug] [2026-11-29T04:16:27.545Z] Time:          Sun Nov 29 2026 09:46:27 GMT+0530 (India Standard Time)
+[debug] [2026-11-29T04:16:27.545Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-11-29T04:16:29.931Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-11-29T04:16:29.932Z] > authorizing via signed-in user (tejrohitparuchuri@gmail.com)
+[debug] [2026-11-29T04:16:29.932Z] [iam] checking project ptr-prosecutor-now for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-11-29T04:16:29.948Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:29.948Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:29.950Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions [none]
+[debug] [2026-11-29T04:16:29.951Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions  x-goog-user-project=ptr-prosecutor-now
+[debug] [2026-11-29T04:16:29.951Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:16:31.383Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions 200
+[debug] [2026-11-29T04:16:31.383Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:16:31.384Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:31.384Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:31.385Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:16:31.848Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:16:31.848Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now {"projectId":"ptr-prosecutor-now","projectNumber":"149859763076","displayName":"Prosecutor-Now","name":"projects/ptr-prosecutor-now","resources":{"hostingSite":"ptr-prosecutor-now"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_ad88b3e6-2a1d-41a8-8328-e2a8ffdeab56"}
+[info] 
+[info] === Deploying to 'ptr-prosecutor-now'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-11-29T04:16:31.852Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:31.852Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:31.852Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:16:32.916Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:16:32.916Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now {"name":"projects/ptr-prosecutor-now/sites/ptr-prosecutor-now","defaultUrl":"https://ptr-prosecutor-now.web.app","appId":"1:149859763076:web:d7d4ebcb55975914fe53d1","type":"DEFAULT_SITE"}
+[debug] [2026-11-29T04:16:32.923Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:32.923Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:32.924Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions [none]
+[debug] [2026-11-29T04:16:32.925Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-11-29T04:16:33.985Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions 200
+[debug] [2026-11-29T04:16:33.985Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/fd457e42c70bd267","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[ptr-prosecutor-now]: beginning deploy... 
+[info] i  hosting[ptr-prosecutor-now]: found 14 files in public 
+[debug] [2026-11-29T04:16:34.025Z] [hosting] uploading with 200 concurrency
+[debug] [2026-11-29T04:16:34.043Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:34.043Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:34.044Z] [hosting] hash cache [cHVibGlj] stored for 14 files
+[debug] [2026-11-29T04:16:34.045Z] [hosting][hash queue][FINAL] {"max":12,"min":1,"avg":2.357142857142857,"active":0,"complete":14,"success":14,"errored":0,"retried":0,"total":14,"elapsed":14}
+[debug] [2026-11-29T04:16:34.045Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/fd457e42c70bd267:populateFiles [none]
+[debug] [2026-11-29T04:16:34.045Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/fd457e42c70bd267:populateFiles {"files":{"/rights.html":"7cc81b7a35f82f7f9406d8dca7767be6657d3f634b0d3d185b83d3ae2bd6adcc","/prosecutors.html":"bd89fce2db25750ab5cd3d8bb1b75b32d4a54b61b015af33f91932f934e87abd","/index.html":"f88373eb0772a7ccbd60b5037ce36277e7012a4971897a132af0fd24acc53829","/firebase-db.js":"1017b47b502c81328d4444d62536eed22bd8706c590fafa99efadf5d3777860e","/file-case.html":"8a9bf454dd361851260c89563bf2bbc21074dc138fabb307571d4524af586adf","/admin.html":"0d5e8ac81867a5183b62d86ba117701d9f48460d74d706d42eb7ca99f0a1027b","/svgs/trackpublicstatus.svg":"115b2d4d8c09f92f553f8ded05ac1abe980c71bd85201a90bd45e9bb9548a5f5","/svgs/securedescription.svg":"f546d2e733b1adfc2baf6c3e93b9e48abd30a42dda18c707988b9887e9fb0650","/svgs/myfiledcases.svg":"e5959942bbd7b8b7d7c10d1c3598dad9800fb30a6765686f62756ea9fb249d0a","/svgs/knowyourrights.svg":"c7b45e1c8fa93cc5a930e484a9900d477e781e7b0327877e963d176575a87314","/svgs/favicon.svg":"4d3a971836a9fcb600fc9d42956b1e4b77c28319a71da1caa8a72f968524f4eb","/svgs/animation.svg":"07a34d8cf630d5a280f1bb2cc756148bc36c4e36fbe9018b36ce02e44d29e660","/script.js":"da6aab296252da4fcfcf3df3e759301384d523357a8aa8c88fbad2fe7bef3c06","/style.css":"37b50ac126610e5ba9c3f0c37bb30791479adabc334257968aba96b3e9d8fd93"}}
+[debug] [2026-11-29T04:16:34.832Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/fd457e42c70bd267:populateFiles 200
+[debug] [2026-11-29T04:16:34.833Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/fd457e42c70bd267:populateFiles {"uploadRequiredHashes":["37b50ac126610e5ba9c3f0c37bb30791479adabc334257968aba96b3e9d8fd93","da6aab296252da4fcfcf3df3e759301384d523357a8aa8c88fbad2fe7bef3c06"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/fd457e42c70bd267/files"}
+[debug] [2026-11-29T04:16:34.834Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:34.834Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:34.835Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:34.835Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:34.835Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/fd457e42c70bd267/files/37b50ac126610e5ba9c3f0c37bb30791479adabc334257968aba96b3e9d8fd93 [none]
+[debug] [2026-11-29T04:16:34.836Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/fd457e42c70bd267/files/37b50ac126610e5ba9c3f0c37bb30791479adabc334257968aba96b3e9d8fd93 [stream]
+[debug] [2026-11-29T04:16:34.838Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/fd457e42c70bd267/files/da6aab296252da4fcfcf3df3e759301384d523357a8aa8c88fbad2fe7bef3c06 [none]
+[debug] [2026-11-29T04:16:34.839Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/fd457e42c70bd267/files/da6aab296252da4fcfcf3df3e759301384d523357a8aa8c88fbad2fe7bef3c06 [stream]
+[debug] [2026-11-29T04:16:34.843Z] [hosting][populate queue][FINAL] {"max":792,"min":792,"avg":792,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":800}
+[debug] [2026-11-29T04:16:34.843Z] [hosting] uploads queued: 2
+[info] i  hosting: uploading new files [0/2] (0%) 
+[debug] [2026-11-29T04:16:36.695Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/fd457e42c70bd267/files/da6aab296252da4fcfcf3df3e759301384d523357a8aa8c88fbad2fe7bef3c06 200
+[debug] [2026-11-29T04:16:36.695Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/fd457e42c70bd267/files/da6aab296252da4fcfcf3df3e759301384d523357a8aa8c88fbad2fe7bef3c06 [stream]
+[debug] [2026-11-29T04:16:36.725Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/fd457e42c70bd267/files/37b50ac126610e5ba9c3f0c37bb30791479adabc334257968aba96b3e9d8fd93 200
+[debug] [2026-11-29T04:16:36.725Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/fd457e42c70bd267/files/37b50ac126610e5ba9c3f0c37bb30791479adabc334257968aba96b3e9d8fd93 [stream]
+[debug] [2026-11-29T04:16:36.726Z] [hosting][upload queue][FINAL] {"max":1892,"min":1861,"avg":1876.5,"active":0,"complete":2,"success":2,"errored":0,"retried":0,"total":2,"elapsed":1893}
+[info] i  hosting: upload complete 
+[info] +  hosting[ptr-prosecutor-now]: file upload complete 
+[debug] [2026-11-29T04:16:36.726Z] [hosting] deploy completed after 2738ms
+[debug] [2026-11-29T04:16:36.727Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "site": "ptr-prosecutor-now"
+    },
+    "version": "projects/149859763076/sites/ptr-prosecutor-now/versions/fd457e42c70bd267"
+  }
+]
+[info] i  hosting[ptr-prosecutor-now]: finalizing version... 
+[debug] [2026-11-29T04:16:36.728Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:36.729Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:36.729Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/fd457e42c70bd267 updateMask=status%2Cconfig
+[debug] [2026-11-29T04:16:36.729Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/fd457e42c70bd267 {"status":"FINALIZED","config":{}}
+[debug] [2026-11-29T04:16:37.543Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/fd457e42c70bd267 200
+[debug] [2026-11-29T04:16:37.544Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/fd457e42c70bd267 {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/fd457e42c70bd267","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:16:31.777321Z","createUser":{"email":"tejrohitparuchuri@gmail.com"},"finalizeTime":"2026-11-29T04:16:35.884004Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com"}}
+[debug] [2026-11-29T04:16:37.544Z] [hosting] finalized version for ptr-prosecutor-now:[object Object]
+[info] +  hosting[ptr-prosecutor-now]: version finalized 
+[info] i  hosting[ptr-prosecutor-now]: releasing new version... 
+[debug] [2026-11-29T04:16:37.544Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:37.545Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:16:37.545Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases versionName=projects%2F149859763076%2Fsites%2Fptr-prosecutor-now%2Fversions%2Ffd457e42c70bd267
+[debug] [2026-11-29T04:16:37.545Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {}
+[debug] [2026-11-29T04:16:38.341Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases 200
+[debug] [2026-11-29T04:16:38.342Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795925795994000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/fd457e42c70bd267","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:16:31.777321Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:16:35.884004Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:16:35.994Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[debug] [2026-11-29T04:16:38.342Z] [hosting] release: {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795925795994000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/fd457e42c70bd267","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:16:31.777321Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:16:35.884004Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:16:35.994Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[info] +  hosting[ptr-prosecutor-now]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/ptr-prosecutor-now/overview
+[info] Hosting URL: https://ptr-prosecutor-now.web.app
+[debug] [2026-11-29T04:39:10.421Z] ----------------------------------------------------------------------
+[debug] [2026-11-29T04:39:10.425Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Acer\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project ptr-prosecutor-now
+[debug] [2026-11-29T04:39:10.425Z] CLI Version:   15.26.0
+[debug] [2026-11-29T04:39:10.426Z] Platform:      win32
+[debug] [2026-11-29T04:39:10.426Z] Node Version:  v24.11.0
+[debug] [2026-11-29T04:39:10.426Z] Detected Agent: antigravity
+[debug] [2026-11-29T04:39:10.426Z] Time:          Sun Nov 29 2026 10:09:10 GMT+0530 (India Standard Time)
+[debug] [2026-11-29T04:39:10.426Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-11-29T04:39:13.089Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-11-29T04:39:13.090Z] > authorizing via signed-in user (tejrohitparuchuri@gmail.com)
+[debug] [2026-11-29T04:39:13.090Z] [iam] checking project ptr-prosecutor-now for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-11-29T04:39:13.111Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:13.111Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:13.113Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions [none]
+[debug] [2026-11-29T04:39:13.113Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions  x-goog-user-project=ptr-prosecutor-now
+[debug] [2026-11-29T04:39:13.113Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:39:14.756Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions 200
+[debug] [2026-11-29T04:39:14.756Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:39:14.758Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:14.758Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:14.758Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:39:15.415Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:39:15.416Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now {"projectId":"ptr-prosecutor-now","projectNumber":"149859763076","displayName":"Prosecutor-Now","name":"projects/ptr-prosecutor-now","resources":{"hostingSite":"ptr-prosecutor-now"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_ad88b3e6-2a1d-41a8-8328-e2a8ffdeab56"}
+[info] 
+[info] === Deploying to 'ptr-prosecutor-now'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-11-29T04:39:15.432Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:15.433Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:15.434Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:39:16.553Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:39:16.554Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now {"name":"projects/ptr-prosecutor-now/sites/ptr-prosecutor-now","defaultUrl":"https://ptr-prosecutor-now.web.app","appId":"1:149859763076:web:d7d4ebcb55975914fe53d1","type":"DEFAULT_SITE"}
+[debug] [2026-11-29T04:39:16.571Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:16.571Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:16.574Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions [none]
+[debug] [2026-11-29T04:39:16.574Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-11-29T04:39:17.897Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions 200
+[debug] [2026-11-29T04:39:17.897Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/3b31eab501931d3b","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[ptr-prosecutor-now]: beginning deploy... 
+[info] i  hosting[ptr-prosecutor-now]: found 14 files in public 
+[debug] [2026-11-29T04:39:17.923Z] [hosting] uploading with 200 concurrency
+[debug] [2026-11-29T04:39:17.939Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:17.939Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:17.940Z] [hosting] hash cache [cHVibGlj] stored for 14 files
+[debug] [2026-11-29T04:39:17.941Z] [hosting][hash queue][FINAL] {"max":11,"min":1,"avg":1.7142857142857142,"active":0,"complete":14,"success":14,"errored":0,"retried":0,"total":14,"elapsed":14}
+[debug] [2026-11-29T04:39:17.941Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/3b31eab501931d3b:populateFiles [none]
+[debug] [2026-11-29T04:39:17.941Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/3b31eab501931d3b:populateFiles {"files":{"/script.js":"da6aab296252da4fcfcf3df3e759301384d523357a8aa8c88fbad2fe7bef3c06","/rights.html":"7cc81b7a35f82f7f9406d8dca7767be6657d3f634b0d3d185b83d3ae2bd6adcc","/prosecutors.html":"bd89fce2db25750ab5cd3d8bb1b75b32d4a54b61b015af33f91932f934e87abd","/index.html":"f88373eb0772a7ccbd60b5037ce36277e7012a4971897a132af0fd24acc53829","/firebase-db.js":"1017b47b502c81328d4444d62536eed22bd8706c590fafa99efadf5d3777860e","/file-case.html":"8a9bf454dd361851260c89563bf2bbc21074dc138fabb307571d4524af586adf","/admin.html":"0d5e8ac81867a5183b62d86ba117701d9f48460d74d706d42eb7ca99f0a1027b","/svgs/trackpublicstatus.svg":"115b2d4d8c09f92f553f8ded05ac1abe980c71bd85201a90bd45e9bb9548a5f5","/svgs/securedescription.svg":"f546d2e733b1adfc2baf6c3e93b9e48abd30a42dda18c707988b9887e9fb0650","/svgs/myfiledcases.svg":"e5959942bbd7b8b7d7c10d1c3598dad9800fb30a6765686f62756ea9fb249d0a","/svgs/knowyourrights.svg":"c7b45e1c8fa93cc5a930e484a9900d477e781e7b0327877e963d176575a87314","/svgs/favicon.svg":"4d3a971836a9fcb600fc9d42956b1e4b77c28319a71da1caa8a72f968524f4eb","/svgs/animation.svg":"07a34d8cf630d5a280f1bb2cc756148bc36c4e36fbe9018b36ce02e44d29e660","/style.css":"ad25155c763956328d0f9c1918c8b320f30d71e3d0be7600ee12ae11683ed447"}}
+[debug] [2026-11-29T04:39:18.520Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/3b31eab501931d3b:populateFiles 200
+[debug] [2026-11-29T04:39:18.521Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/3b31eab501931d3b:populateFiles {"uploadRequiredHashes":["ad25155c763956328d0f9c1918c8b320f30d71e3d0be7600ee12ae11683ed447"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/3b31eab501931d3b/files"}
+[debug] [2026-11-29T04:39:18.524Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:18.525Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:18.526Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/3b31eab501931d3b/files/ad25155c763956328d0f9c1918c8b320f30d71e3d0be7600ee12ae11683ed447 [none]
+[debug] [2026-11-29T04:39:18.527Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/3b31eab501931d3b/files/ad25155c763956328d0f9c1918c8b320f30d71e3d0be7600ee12ae11683ed447 [stream]
+[debug] [2026-11-29T04:39:18.536Z] [hosting][populate queue][FINAL] {"max":588,"min":588,"avg":588,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":598}
+[debug] [2026-11-29T04:39:18.537Z] [hosting] uploads queued: 1
+[info] i  hosting: uploading new files [0/1] (0%) 
+[debug] [2026-11-29T04:39:20.445Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/3b31eab501931d3b/files/ad25155c763956328d0f9c1918c8b320f30d71e3d0be7600ee12ae11683ed447 200
+[debug] [2026-11-29T04:39:20.447Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/3b31eab501931d3b/files/ad25155c763956328d0f9c1918c8b320f30d71e3d0be7600ee12ae11683ed447 [stream]
+[debug] [2026-11-29T04:39:20.448Z] [hosting][upload queue][FINAL] {"max":1926,"min":1926,"avg":1926,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":1926}
+[info] i  hosting: upload complete 
+[info] +  hosting[ptr-prosecutor-now]: file upload complete 
+[debug] [2026-11-29T04:39:20.451Z] [hosting] deploy completed after 2549ms
+[debug] [2026-11-29T04:39:20.452Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "site": "ptr-prosecutor-now"
+    },
+    "version": "projects/149859763076/sites/ptr-prosecutor-now/versions/3b31eab501931d3b"
+  }
+]
+[info] i  hosting[ptr-prosecutor-now]: finalizing version... 
+[debug] [2026-11-29T04:39:20.458Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:20.458Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:20.459Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/3b31eab501931d3b updateMask=status%2Cconfig
+[debug] [2026-11-29T04:39:20.460Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/3b31eab501931d3b {"status":"FINALIZED","config":{}}
+[debug] [2026-11-29T04:39:21.489Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/3b31eab501931d3b 200
+[debug] [2026-11-29T04:39:21.490Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/3b31eab501931d3b {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/3b31eab501931d3b","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:39:15.360686Z","createUser":{"email":"tejrohitparuchuri@gmail.com"},"finalizeTime":"2026-11-29T04:39:19.662616Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com"}}
+[debug] [2026-11-29T04:39:21.490Z] [hosting] finalized version for ptr-prosecutor-now:[object Object]
+[info] +  hosting[ptr-prosecutor-now]: version finalized 
+[info] i  hosting[ptr-prosecutor-now]: releasing new version... 
+[debug] [2026-11-29T04:39:21.491Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:21.492Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:39:21.492Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases versionName=projects%2F149859763076%2Fsites%2Fptr-prosecutor-now%2Fversions%2F3b31eab501931d3b
+[debug] [2026-11-29T04:39:21.492Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {}
+[debug] [2026-11-29T04:39:22.358Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases 200
+[debug] [2026-11-29T04:39:22.358Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795927159848000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/3b31eab501931d3b","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:39:15.360686Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:39:19.662616Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:39:19.848Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[debug] [2026-11-29T04:39:22.359Z] [hosting] release: {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795927159848000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/3b31eab501931d3b","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:39:15.360686Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:39:19.662616Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:39:19.848Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[info] +  hosting[ptr-prosecutor-now]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/ptr-prosecutor-now/overview
+[info] Hosting URL: https://ptr-prosecutor-now.web.app
+[debug] [2026-11-29T04:40:06.881Z] ----------------------------------------------------------------------
+[debug] [2026-11-29T04:40:06.884Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Acer\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project ptr-prosecutor-now
+[debug] [2026-11-29T04:40:06.884Z] CLI Version:   15.26.0
+[debug] [2026-11-29T04:40:06.884Z] Platform:      win32
+[debug] [2026-11-29T04:40:06.885Z] Node Version:  v24.11.0
+[debug] [2026-11-29T04:40:06.885Z] Detected Agent: antigravity
+[debug] [2026-11-29T04:40:06.885Z] Time:          Sun Nov 29 2026 10:10:06 GMT+0530 (India Standard Time)
+[debug] [2026-11-29T04:40:06.885Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-11-29T04:40:09.251Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-11-29T04:40:09.252Z] > authorizing via signed-in user (tejrohitparuchuri@gmail.com)
+[debug] [2026-11-29T04:40:09.252Z] [iam] checking project ptr-prosecutor-now for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-11-29T04:40:09.274Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:09.275Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:09.277Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions [none]
+[debug] [2026-11-29T04:40:09.277Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions  x-goog-user-project=ptr-prosecutor-now
+[debug] [2026-11-29T04:40:09.277Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:40:10.915Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions 200
+[debug] [2026-11-29T04:40:10.916Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:40:10.917Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:10.917Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:10.918Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:40:11.599Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:40:11.600Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now {"projectId":"ptr-prosecutor-now","projectNumber":"149859763076","displayName":"Prosecutor-Now","name":"projects/ptr-prosecutor-now","resources":{"hostingSite":"ptr-prosecutor-now"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_ad88b3e6-2a1d-41a8-8328-e2a8ffdeab56"}
+[info] 
+[info] === Deploying to 'ptr-prosecutor-now'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-11-29T04:40:11.614Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:11.615Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:11.615Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:40:12.756Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:40:12.756Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now {"name":"projects/ptr-prosecutor-now/sites/ptr-prosecutor-now","defaultUrl":"https://ptr-prosecutor-now.web.app","appId":"1:149859763076:web:d7d4ebcb55975914fe53d1","type":"DEFAULT_SITE"}
+[debug] [2026-11-29T04:40:12.765Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:12.765Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:12.767Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions [none]
+[debug] [2026-11-29T04:40:12.767Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-11-29T04:40:13.805Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions 200
+[debug] [2026-11-29T04:40:13.806Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/2dad264687ad6245","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[ptr-prosecutor-now]: beginning deploy... 
+[info] i  hosting[ptr-prosecutor-now]: found 14 files in public 
+[debug] [2026-11-29T04:40:13.847Z] [hosting] uploading with 200 concurrency
+[debug] [2026-11-29T04:40:13.860Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:13.861Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:13.862Z] [hosting] hash cache [cHVibGlj] stored for 14 files
+[debug] [2026-11-29T04:40:13.863Z] [hosting][hash queue][FINAL] {"max":10,"min":0,"avg":0.7142857142857143,"active":0,"complete":14,"success":14,"errored":0,"retried":0,"total":14,"elapsed":13}
+[debug] [2026-11-29T04:40:13.863Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/2dad264687ad6245:populateFiles [none]
+[debug] [2026-11-29T04:40:13.863Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/2dad264687ad6245:populateFiles {"files":{"/script.js":"da6aab296252da4fcfcf3df3e759301384d523357a8aa8c88fbad2fe7bef3c06","/rights.html":"7cc81b7a35f82f7f9406d8dca7767be6657d3f634b0d3d185b83d3ae2bd6adcc","/prosecutors.html":"bd89fce2db25750ab5cd3d8bb1b75b32d4a54b61b015af33f91932f934e87abd","/index.html":"f88373eb0772a7ccbd60b5037ce36277e7012a4971897a132af0fd24acc53829","/firebase-db.js":"1017b47b502c81328d4444d62536eed22bd8706c590fafa99efadf5d3777860e","/file-case.html":"8a9bf454dd361851260c89563bf2bbc21074dc138fabb307571d4524af586adf","/admin.html":"0d5e8ac81867a5183b62d86ba117701d9f48460d74d706d42eb7ca99f0a1027b","/svgs/trackpublicstatus.svg":"115b2d4d8c09f92f553f8ded05ac1abe980c71bd85201a90bd45e9bb9548a5f5","/svgs/securedescription.svg":"f546d2e733b1adfc2baf6c3e93b9e48abd30a42dda18c707988b9887e9fb0650","/svgs/myfiledcases.svg":"e5959942bbd7b8b7d7c10d1c3598dad9800fb30a6765686f62756ea9fb249d0a","/svgs/knowyourrights.svg":"c7b45e1c8fa93cc5a930e484a9900d477e781e7b0327877e963d176575a87314","/svgs/favicon.svg":"4d3a971836a9fcb600fc9d42956b1e4b77c28319a71da1caa8a72f968524f4eb","/svgs/animation.svg":"07a34d8cf630d5a280f1bb2cc756148bc36c4e36fbe9018b36ce02e44d29e660","/style.css":"23d7a7de85dc9fb56221c68bf7346d940892060ec4cc70db9184d15e71c29dc1"}}
+[debug] [2026-11-29T04:40:14.661Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/2dad264687ad6245:populateFiles 200
+[debug] [2026-11-29T04:40:14.661Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/2dad264687ad6245:populateFiles {"uploadRequiredHashes":["23d7a7de85dc9fb56221c68bf7346d940892060ec4cc70db9184d15e71c29dc1"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/2dad264687ad6245/files"}
+[debug] [2026-11-29T04:40:14.663Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:14.663Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:14.663Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/2dad264687ad6245/files/23d7a7de85dc9fb56221c68bf7346d940892060ec4cc70db9184d15e71c29dc1 [none]
+[debug] [2026-11-29T04:40:14.663Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/2dad264687ad6245/files/23d7a7de85dc9fb56221c68bf7346d940892060ec4cc70db9184d15e71c29dc1 [stream]
+[debug] [2026-11-29T04:40:14.668Z] [hosting][populate queue][FINAL] {"max":803,"min":803,"avg":803,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":808}
+[debug] [2026-11-29T04:40:14.668Z] [hosting] uploads queued: 1
+[info] i  hosting: uploading new files [0/1] (0%) 
+[debug] [2026-11-29T04:40:16.258Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/2dad264687ad6245/files/23d7a7de85dc9fb56221c68bf7346d940892060ec4cc70db9184d15e71c29dc1 200
+[debug] [2026-11-29T04:40:16.258Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/2dad264687ad6245/files/23d7a7de85dc9fb56221c68bf7346d940892060ec4cc70db9184d15e71c29dc1 [stream]
+[debug] [2026-11-29T04:40:16.258Z] [hosting][upload queue][FINAL] {"max":1597,"min":1597,"avg":1597,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":1597}
+[info] i  hosting: upload complete 
+[info] +  hosting[ptr-prosecutor-now]: file upload complete 
+[debug] [2026-11-29T04:40:16.259Z] [hosting] deploy completed after 2442ms
+[debug] [2026-11-29T04:40:16.259Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "site": "ptr-prosecutor-now"
+    },
+    "version": "projects/149859763076/sites/ptr-prosecutor-now/versions/2dad264687ad6245"
+  }
+]
+[info] i  hosting[ptr-prosecutor-now]: finalizing version... 
+[debug] [2026-11-29T04:40:16.261Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:16.262Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:16.262Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/2dad264687ad6245 updateMask=status%2Cconfig
+[debug] [2026-11-29T04:40:16.262Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/2dad264687ad6245 {"status":"FINALIZED","config":{}}
+[debug] [2026-11-29T04:40:17.163Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/2dad264687ad6245 200
+[debug] [2026-11-29T04:40:17.164Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/2dad264687ad6245 {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/2dad264687ad6245","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:40:11.542433Z","createUser":{"email":"tejrohitparuchuri@gmail.com"},"finalizeTime":"2026-11-29T04:40:15.321982Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com"}}
+[debug] [2026-11-29T04:40:17.164Z] [hosting] finalized version for ptr-prosecutor-now:[object Object]
+[info] +  hosting[ptr-prosecutor-now]: version finalized 
+[info] i  hosting[ptr-prosecutor-now]: releasing new version... 
+[debug] [2026-11-29T04:40:17.167Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:17.167Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:40:17.168Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases versionName=projects%2F149859763076%2Fsites%2Fptr-prosecutor-now%2Fversions%2F2dad264687ad6245
+[debug] [2026-11-29T04:40:17.169Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {}
+[debug] [2026-11-29T04:40:18.034Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases 200
+[debug] [2026-11-29T04:40:18.035Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795927215544000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/2dad264687ad6245","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:40:11.542433Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:40:15.321982Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:40:15.544Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[debug] [2026-11-29T04:40:18.036Z] [hosting] release: {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795927215544000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/2dad264687ad6245","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:40:11.542433Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:40:15.321982Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:40:15.544Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[info] +  hosting[ptr-prosecutor-now]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/ptr-prosecutor-now/overview
+[info] Hosting URL: https://ptr-prosecutor-now.web.app
+[debug] [2026-11-29T04:45:08.065Z] ----------------------------------------------------------------------
+[debug] [2026-11-29T04:45:08.069Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Acer\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project ptr-prosecutor-now
+[debug] [2026-11-29T04:45:08.069Z] CLI Version:   15.26.0
+[debug] [2026-11-29T04:45:08.070Z] Platform:      win32
+[debug] [2026-11-29T04:45:08.070Z] Node Version:  v24.11.0
+[debug] [2026-11-29T04:45:08.070Z] Detected Agent: antigravity
+[debug] [2026-11-29T04:45:08.070Z] Time:          Sun Nov 29 2026 10:15:08 GMT+0530 (India Standard Time)
+[debug] [2026-11-29T04:45:08.070Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-11-29T04:45:10.506Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-11-29T04:45:10.506Z] > authorizing via signed-in user (tejrohitparuchuri@gmail.com)
+[debug] [2026-11-29T04:45:10.506Z] [iam] checking project ptr-prosecutor-now for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-11-29T04:45:10.521Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:10.521Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:10.523Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions [none]
+[debug] [2026-11-29T04:45:10.523Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions  x-goog-user-project=ptr-prosecutor-now
+[debug] [2026-11-29T04:45:10.523Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:45:12.208Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions 200
+[debug] [2026-11-29T04:45:12.208Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:45:12.209Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:12.210Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:12.210Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:45:12.972Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:45:12.973Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now {"projectId":"ptr-prosecutor-now","projectNumber":"149859763076","displayName":"Prosecutor-Now","name":"projects/ptr-prosecutor-now","resources":{"hostingSite":"ptr-prosecutor-now"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_ad88b3e6-2a1d-41a8-8328-e2a8ffdeab56"}
+[info] 
+[info] === Deploying to 'ptr-prosecutor-now'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-11-29T04:45:12.983Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:12.983Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:12.984Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:45:14.243Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:45:14.243Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now {"name":"projects/ptr-prosecutor-now/sites/ptr-prosecutor-now","defaultUrl":"https://ptr-prosecutor-now.web.app","appId":"1:149859763076:web:d7d4ebcb55975914fe53d1","type":"DEFAULT_SITE"}
+[debug] [2026-11-29T04:45:14.254Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:14.254Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:14.256Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions [none]
+[debug] [2026-11-29T04:45:14.257Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-11-29T04:45:15.539Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions 200
+[debug] [2026-11-29T04:45:15.540Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[ptr-prosecutor-now]: beginning deploy... 
+[info] i  hosting[ptr-prosecutor-now]: found 14 files in public 
+[debug] [2026-11-29T04:45:15.573Z] [hosting] uploading with 200 concurrency
+[debug] [2026-11-29T04:45:15.585Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:15.585Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:15.586Z] [hosting] hash cache [cHVibGlj] stored for 14 files
+[debug] [2026-11-29T04:45:15.586Z] [hosting][hash queue][FINAL] {"max":8,"min":0,"avg":1,"active":0,"complete":14,"success":14,"errored":0,"retried":0,"total":14,"elapsed":10}
+[debug] [2026-11-29T04:45:15.587Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774:populateFiles [none]
+[debug] [2026-11-29T04:45:15.587Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774:populateFiles {"files":{"/script.js":"da6aab296252da4fcfcf3df3e759301384d523357a8aa8c88fbad2fe7bef3c06","/rights.html":"7cc81b7a35f82f7f9406d8dca7767be6657d3f634b0d3d185b83d3ae2bd6adcc","/prosecutors.html":"bd89fce2db25750ab5cd3d8bb1b75b32d4a54b61b015af33f91932f934e87abd","/firebase-db.js":"1017b47b502c81328d4444d62536eed22bd8706c590fafa99efadf5d3777860e","/file-case.html":"8a9bf454dd361851260c89563bf2bbc21074dc138fabb307571d4524af586adf","/admin.html":"0d5e8ac81867a5183b62d86ba117701d9f48460d74d706d42eb7ca99f0a1027b","/svgs/trackpublicstatus.svg":"115b2d4d8c09f92f553f8ded05ac1abe980c71bd85201a90bd45e9bb9548a5f5","/svgs/securedescription.svg":"f546d2e733b1adfc2baf6c3e93b9e48abd30a42dda18c707988b9887e9fb0650","/svgs/myfiledcases.svg":"e5959942bbd7b8b7d7c10d1c3598dad9800fb30a6765686f62756ea9fb249d0a","/svgs/knowyourrights.svg":"c7b45e1c8fa93cc5a930e484a9900d477e781e7b0327877e963d176575a87314","/svgs/favicon.svg":"4d3a971836a9fcb600fc9d42956b1e4b77c28319a71da1caa8a72f968524f4eb","/svgs/animation.svg":"07a34d8cf630d5a280f1bb2cc756148bc36c4e36fbe9018b36ce02e44d29e660","/index.html":"75fbc0aa6839370a6b76c088289d32e10d591bca1f7bdb06152813671d9345a3","/style.css":"303c11ffaed1c8b4625daedf5a169e8e5686408f1b411f4df6b5b8f573e79b7d"}}
+[debug] [2026-11-29T04:45:16.247Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774:populateFiles 200
+[debug] [2026-11-29T04:45:16.247Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774:populateFiles {"uploadRequiredHashes":["75fbc0aa6839370a6b76c088289d32e10d591bca1f7bdb06152813671d9345a3","303c11ffaed1c8b4625daedf5a169e8e5686408f1b411f4df6b5b8f573e79b7d"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774/files"}
+[debug] [2026-11-29T04:45:16.249Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:16.249Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:16.250Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:16.250Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:16.251Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774/files/75fbc0aa6839370a6b76c088289d32e10d591bca1f7bdb06152813671d9345a3 [none]
+[debug] [2026-11-29T04:45:16.251Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774/files/75fbc0aa6839370a6b76c088289d32e10d591bca1f7bdb06152813671d9345a3 [stream]
+[debug] [2026-11-29T04:45:16.253Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774/files/303c11ffaed1c8b4625daedf5a169e8e5686408f1b411f4df6b5b8f573e79b7d [none]
+[debug] [2026-11-29T04:45:16.254Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774/files/303c11ffaed1c8b4625daedf5a169e8e5686408f1b411f4df6b5b8f573e79b7d [stream]
+[debug] [2026-11-29T04:45:16.258Z] [hosting][populate queue][FINAL] {"max":666,"min":666,"avg":666,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":674}
+[debug] [2026-11-29T04:45:16.259Z] [hosting] uploads queued: 2
+[info] i  hosting: uploading new files [0/2] (0%) 
+[debug] [2026-11-29T04:45:17.956Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774/files/303c11ffaed1c8b4625daedf5a169e8e5686408f1b411f4df6b5b8f573e79b7d 200
+[debug] [2026-11-29T04:45:17.957Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774/files/303c11ffaed1c8b4625daedf5a169e8e5686408f1b411f4df6b5b8f573e79b7d [stream]
+[debug] [2026-11-29T04:45:18.074Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774/files/75fbc0aa6839370a6b76c088289d32e10d591bca1f7bdb06152813671d9345a3 200
+[debug] [2026-11-29T04:45:18.075Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774/files/75fbc0aa6839370a6b76c088289d32e10d591bca1f7bdb06152813671d9345a3 [stream]
+[debug] [2026-11-29T04:45:18.075Z] [hosting][upload queue][FINAL] {"max":1827,"min":1708,"avg":1767.5,"active":0,"complete":2,"success":2,"errored":0,"retried":0,"total":2,"elapsed":1827}
+[info] i  hosting: upload complete 
+[info] +  hosting[ptr-prosecutor-now]: file upload complete 
+[debug] [2026-11-29T04:45:18.077Z] [hosting] deploy completed after 2527ms
+[debug] [2026-11-29T04:45:18.078Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "site": "ptr-prosecutor-now"
+    },
+    "version": "projects/149859763076/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774"
+  }
+]
+[info] i  hosting[ptr-prosecutor-now]: finalizing version... 
+[debug] [2026-11-29T04:45:18.081Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:18.081Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:18.082Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774 updateMask=status%2Cconfig
+[debug] [2026-11-29T04:45:18.082Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774 {"status":"FINALIZED","config":{}}
+[debug] [2026-11-29T04:45:19.095Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774 200
+[debug] [2026-11-29T04:45:19.095Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774 {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:45:13.025434Z","createUser":{"email":"tejrohitparuchuri@gmail.com"},"finalizeTime":"2026-11-29T04:45:17.267073Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com"}}
+[debug] [2026-11-29T04:45:19.096Z] [hosting] finalized version for ptr-prosecutor-now:[object Object]
+[info] +  hosting[ptr-prosecutor-now]: version finalized 
+[info] i  hosting[ptr-prosecutor-now]: releasing new version... 
+[debug] [2026-11-29T04:45:19.097Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:19.097Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:45:19.097Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases versionName=projects%2F149859763076%2Fsites%2Fptr-prosecutor-now%2Fversions%2Fd338dbc91d1ba774
+[debug] [2026-11-29T04:45:19.098Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {}
+[debug] [2026-11-29T04:45:19.983Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases 200
+[debug] [2026-11-29T04:45:19.983Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795927517417000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:45:13.025434Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:45:17.267073Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:45:17.417Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[debug] [2026-11-29T04:45:19.984Z] [hosting] release: {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795927517417000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/d338dbc91d1ba774","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:45:13.025434Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:45:17.267073Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:45:17.417Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[info] +  hosting[ptr-prosecutor-now]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/ptr-prosecutor-now/overview
+[info] Hosting URL: https://ptr-prosecutor-now.web.app
+[debug] [2026-11-29T04:46:28.725Z] ----------------------------------------------------------------------
+[debug] [2026-11-29T04:46:28.729Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Acer\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project ptr-prosecutor-now
+[debug] [2026-11-29T04:46:28.729Z] CLI Version:   15.26.0
+[debug] [2026-11-29T04:46:28.730Z] Platform:      win32
+[debug] [2026-11-29T04:46:28.730Z] Node Version:  v24.11.0
+[debug] [2026-11-29T04:46:28.730Z] Detected Agent: antigravity
+[debug] [2026-11-29T04:46:28.730Z] Time:          Sun Nov 29 2026 10:16:28 GMT+0530 (India Standard Time)
+[debug] [2026-11-29T04:46:28.730Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-11-29T04:46:30.897Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-11-29T04:46:30.897Z] > authorizing via signed-in user (tejrohitparuchuri@gmail.com)
+[debug] [2026-11-29T04:46:30.897Z] [iam] checking project ptr-prosecutor-now for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-11-29T04:46:30.912Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:30.912Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:30.914Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions [none]
+[debug] [2026-11-29T04:46:30.914Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions  x-goog-user-project=ptr-prosecutor-now
+[debug] [2026-11-29T04:46:30.914Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:46:32.555Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions 200
+[debug] [2026-11-29T04:46:32.556Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:46:32.557Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:32.557Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:32.557Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:46:33.253Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:46:33.253Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now {"projectId":"ptr-prosecutor-now","projectNumber":"149859763076","displayName":"Prosecutor-Now","name":"projects/ptr-prosecutor-now","resources":{"hostingSite":"ptr-prosecutor-now"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_ad88b3e6-2a1d-41a8-8328-e2a8ffdeab56"}
+[info] 
+[info] === Deploying to 'ptr-prosecutor-now'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-11-29T04:46:33.262Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:33.263Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:33.263Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:46:34.297Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:46:34.297Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now {"name":"projects/ptr-prosecutor-now/sites/ptr-prosecutor-now","defaultUrl":"https://ptr-prosecutor-now.web.app","appId":"1:149859763076:web:d7d4ebcb55975914fe53d1","type":"DEFAULT_SITE"}
+[debug] [2026-11-29T04:46:34.305Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:34.306Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:34.307Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions [none]
+[debug] [2026-11-29T04:46:34.307Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-11-29T04:46:35.321Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions 200
+[debug] [2026-11-29T04:46:35.321Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[ptr-prosecutor-now]: beginning deploy... 
+[info] i  hosting[ptr-prosecutor-now]: found 14 files in public 
+[debug] [2026-11-29T04:46:35.340Z] [hosting] uploading with 200 concurrency
+[debug] [2026-11-29T04:46:35.349Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:35.349Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:35.350Z] [hosting] hash cache [cHVibGlj] stored for 14 files
+[debug] [2026-11-29T04:46:35.350Z] [hosting][hash queue][FINAL] {"max":7,"min":0,"avg":0.5,"active":0,"complete":14,"success":14,"errored":0,"retried":0,"total":14,"elapsed":8}
+[debug] [2026-11-29T04:46:35.351Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055:populateFiles [none]
+[debug] [2026-11-29T04:46:35.351Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055:populateFiles {"files":{"/script.js":"da6aab296252da4fcfcf3df3e759301384d523357a8aa8c88fbad2fe7bef3c06","/rights.html":"7cc81b7a35f82f7f9406d8dca7767be6657d3f634b0d3d185b83d3ae2bd6adcc","/prosecutors.html":"bd89fce2db25750ab5cd3d8bb1b75b32d4a54b61b015af33f91932f934e87abd","/index.html":"75fbc0aa6839370a6b76c088289d32e10d591bca1f7bdb06152813671d9345a3","/firebase-db.js":"1017b47b502c81328d4444d62536eed22bd8706c590fafa99efadf5d3777860e","/file-case.html":"8a9bf454dd361851260c89563bf2bbc21074dc138fabb307571d4524af586adf","/admin.html":"0d5e8ac81867a5183b62d86ba117701d9f48460d74d706d42eb7ca99f0a1027b","/svgs/trackpublicstatus.svg":"115b2d4d8c09f92f553f8ded05ac1abe980c71bd85201a90bd45e9bb9548a5f5","/svgs/securedescription.svg":"f546d2e733b1adfc2baf6c3e93b9e48abd30a42dda18c707988b9887e9fb0650","/svgs/myfiledcases.svg":"e5959942bbd7b8b7d7c10d1c3598dad9800fb30a6765686f62756ea9fb249d0a","/svgs/knowyourrights.svg":"c7b45e1c8fa93cc5a930e484a9900d477e781e7b0327877e963d176575a87314","/svgs/favicon.svg":"4d3a971836a9fcb600fc9d42956b1e4b77c28319a71da1caa8a72f968524f4eb","/svgs/animation.svg":"07a34d8cf630d5a280f1bb2cc756148bc36c4e36fbe9018b36ce02e44d29e660","/style.css":"0c6d35574311925118d79bf9c3d58c1152316bb605dba5817492e54be6c2b7ee"}}
+[debug] [2026-11-29T04:46:36.152Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055:populateFiles 200
+[debug] [2026-11-29T04:46:36.153Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055:populateFiles {"uploadRequiredHashes":["0c6d35574311925118d79bf9c3d58c1152316bb605dba5817492e54be6c2b7ee"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055/files"}
+[debug] [2026-11-29T04:46:36.153Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:36.154Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:36.154Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055/files/0c6d35574311925118d79bf9c3d58c1152316bb605dba5817492e54be6c2b7ee [none]
+[debug] [2026-11-29T04:46:36.154Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055/files/0c6d35574311925118d79bf9c3d58c1152316bb605dba5817492e54be6c2b7ee [stream]
+[debug] [2026-11-29T04:46:36.157Z] [hosting][populate queue][FINAL] {"max":805,"min":805,"avg":805,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":808}
+[debug] [2026-11-29T04:46:36.158Z] [hosting] uploads queued: 1
+[info] i  hosting: uploading new files [0/1] (0%) 
+[debug] [2026-11-29T04:46:38.026Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055/files/0c6d35574311925118d79bf9c3d58c1152316bb605dba5817492e54be6c2b7ee 200
+[debug] [2026-11-29T04:46:38.026Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055/files/0c6d35574311925118d79bf9c3d58c1152316bb605dba5817492e54be6c2b7ee [stream]
+[debug] [2026-11-29T04:46:38.027Z] [hosting][upload queue][FINAL] {"max":1874,"min":1874,"avg":1874,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":1874}
+[info] i  hosting: upload complete 
+[info] +  hosting[ptr-prosecutor-now]: file upload complete 
+[debug] [2026-11-29T04:46:38.029Z] [hosting] deploy completed after 2704ms
+[debug] [2026-11-29T04:46:38.030Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "site": "ptr-prosecutor-now"
+    },
+    "version": "projects/149859763076/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055"
+  }
+]
+[info] i  hosting[ptr-prosecutor-now]: finalizing version... 
+[debug] [2026-11-29T04:46:38.034Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:38.034Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:38.035Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055 updateMask=status%2Cconfig
+[debug] [2026-11-29T04:46:38.035Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055 {"status":"FINALIZED","config":{}}
+[debug] [2026-11-29T04:46:38.760Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055 200
+[debug] [2026-11-29T04:46:38.761Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055 {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:46:32.992262Z","createUser":{"email":"tejrohitparuchuri@gmail.com"},"finalizeTime":"2026-11-29T04:46:36.925370Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com"}}
+[debug] [2026-11-29T04:46:38.762Z] [hosting] finalized version for ptr-prosecutor-now:[object Object]
+[info] +  hosting[ptr-prosecutor-now]: version finalized 
+[info] i  hosting[ptr-prosecutor-now]: releasing new version... 
+[debug] [2026-11-29T04:46:38.764Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:38.765Z] Checked if tokens are valid: true, expires at: 1795928595004
+[debug] [2026-11-29T04:46:38.765Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases versionName=projects%2F149859763076%2Fsites%2Fptr-prosecutor-now%2Fversions%2F9964cc2da6d3e055
+[debug] [2026-11-29T04:46:38.766Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {}
+[debug] [2026-11-29T04:46:39.546Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases 200
+[debug] [2026-11-29T04:46:39.547Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795927597028000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:46:32.992262Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:46:36.925370Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:46:37.028Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[debug] [2026-11-29T04:46:39.547Z] [hosting] release: {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795927597028000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/9964cc2da6d3e055","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:46:32.992262Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:46:36.925370Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:46:37.028Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[info] +  hosting[ptr-prosecutor-now]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/ptr-prosecutor-now/overview
+[info] Hosting URL: https://ptr-prosecutor-now.web.app
+[debug] [2026-11-29T04:48:58.489Z] ----------------------------------------------------------------------
+[debug] [2026-11-29T04:48:58.493Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Acer\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project ptr-prosecutor-now
+[debug] [2026-11-29T04:48:58.494Z] CLI Version:   15.26.0
+[debug] [2026-11-29T04:48:58.494Z] Platform:      win32
+[debug] [2026-11-29T04:48:58.494Z] Node Version:  v24.11.0
+[debug] [2026-11-29T04:48:58.495Z] Detected Agent: antigravity
+[debug] [2026-11-29T04:48:58.495Z] Time:          Sun Nov 29 2026 10:18:58 GMT+0530 (India Standard Time)
+[debug] [2026-11-29T04:48:58.495Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-11-29T04:49:00.650Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-11-29T04:49:00.651Z] > authorizing via signed-in user (tejrohitparuchuri@gmail.com)
+[debug] [2026-11-29T04:49:00.651Z] [iam] checking project ptr-prosecutor-now for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-11-29T04:49:00.666Z] Checked if tokens are valid: false, expires at: 1795928595004
+[debug] [2026-11-29T04:49:00.666Z] Checked if tokens are valid: false, expires at: 1795928595004
+[debug] [2026-11-29T04:49:00.667Z] > refreshing access token with scopes: []
+[debug] [2026-11-29T04:49:00.669Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-11-29T04:49:00.670Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-11-29T04:49:00.907Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-11-29T04:49:00.907Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-11-29T04:49:00.932Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions [none]
+[debug] [2026-11-29T04:49:00.933Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions  x-goog-user-project=ptr-prosecutor-now
+[debug] [2026-11-29T04:49:00.933Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:49:02.566Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions 200
+[debug] [2026-11-29T04:49:02.566Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:49:02.568Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:49:02.568Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:49:02.569Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:49:03.578Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:49:03.579Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now {"projectId":"ptr-prosecutor-now","projectNumber":"149859763076","displayName":"Prosecutor-Now","name":"projects/ptr-prosecutor-now","resources":{"hostingSite":"ptr-prosecutor-now"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_ad88b3e6-2a1d-41a8-8328-e2a8ffdeab56"}
+[info] 
+[info] === Deploying to 'ptr-prosecutor-now'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-11-29T04:49:03.590Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:49:03.590Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:49:03.591Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:49:04.710Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:49:04.711Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now {"name":"projects/ptr-prosecutor-now/sites/ptr-prosecutor-now","defaultUrl":"https://ptr-prosecutor-now.web.app","appId":"1:149859763076:web:d7d4ebcb55975914fe53d1","type":"DEFAULT_SITE"}
+[debug] [2026-11-29T04:49:04.723Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:49:04.724Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:49:04.725Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions [none]
+[debug] [2026-11-29T04:49:04.725Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-11-29T04:49:05.884Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions 200
+[debug] [2026-11-29T04:49:05.885Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/8960e4d035081e7a","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[ptr-prosecutor-now]: beginning deploy... 
+[info] i  hosting[ptr-prosecutor-now]: found 14 files in public 
+[debug] [2026-11-29T04:49:05.904Z] [hosting] uploading with 200 concurrency
+[debug] [2026-11-29T04:49:05.914Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:49:05.914Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:49:05.915Z] [hosting] hash cache [cHVibGlj] stored for 14 files
+[debug] [2026-11-29T04:49:05.916Z] [hosting][hash queue][FINAL] {"max":7,"min":0,"avg":0.5,"active":0,"complete":14,"success":14,"errored":0,"retried":0,"total":14,"elapsed":9}
+[debug] [2026-11-29T04:49:05.916Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/8960e4d035081e7a:populateFiles [none]
+[debug] [2026-11-29T04:49:05.916Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/8960e4d035081e7a:populateFiles {"files":{"/script.js":"da6aab296252da4fcfcf3df3e759301384d523357a8aa8c88fbad2fe7bef3c06","/rights.html":"7cc81b7a35f82f7f9406d8dca7767be6657d3f634b0d3d185b83d3ae2bd6adcc","/prosecutors.html":"bd89fce2db25750ab5cd3d8bb1b75b32d4a54b61b015af33f91932f934e87abd","/index.html":"75fbc0aa6839370a6b76c088289d32e10d591bca1f7bdb06152813671d9345a3","/firebase-db.js":"1017b47b502c81328d4444d62536eed22bd8706c590fafa99efadf5d3777860e","/file-case.html":"8a9bf454dd361851260c89563bf2bbc21074dc138fabb307571d4524af586adf","/admin.html":"0d5e8ac81867a5183b62d86ba117701d9f48460d74d706d42eb7ca99f0a1027b","/svgs/trackpublicstatus.svg":"115b2d4d8c09f92f553f8ded05ac1abe980c71bd85201a90bd45e9bb9548a5f5","/svgs/securedescription.svg":"f546d2e733b1adfc2baf6c3e93b9e48abd30a42dda18c707988b9887e9fb0650","/svgs/myfiledcases.svg":"e5959942bbd7b8b7d7c10d1c3598dad9800fb30a6765686f62756ea9fb249d0a","/svgs/knowyourrights.svg":"c7b45e1c8fa93cc5a930e484a9900d477e781e7b0327877e963d176575a87314","/svgs/favicon.svg":"4d3a971836a9fcb600fc9d42956b1e4b77c28319a71da1caa8a72f968524f4eb","/svgs/animation.svg":"07a34d8cf630d5a280f1bb2cc756148bc36c4e36fbe9018b36ce02e44d29e660","/style.css":"e8fbfed6872927087fccfc3d2d27d27a07a977fdc4dc4c13d24e5931485b3514"}}
+[debug] [2026-11-29T04:49:06.931Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/8960e4d035081e7a:populateFiles 200
+[debug] [2026-11-29T04:49:06.931Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/8960e4d035081e7a:populateFiles {"uploadRequiredHashes":["e8fbfed6872927087fccfc3d2d27d27a07a977fdc4dc4c13d24e5931485b3514"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/8960e4d035081e7a/files"}
+[debug] [2026-11-29T04:49:06.932Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:49:06.932Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:49:06.933Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/8960e4d035081e7a/files/e8fbfed6872927087fccfc3d2d27d27a07a977fdc4dc4c13d24e5931485b3514 [none]
+[debug] [2026-11-29T04:49:06.933Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/8960e4d035081e7a/files/e8fbfed6872927087fccfc3d2d27d27a07a977fdc4dc4c13d24e5931485b3514 [stream]
+[debug] [2026-11-29T04:49:06.935Z] [hosting][populate queue][FINAL] {"max":1019,"min":1019,"avg":1019,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":1021}
+[debug] [2026-11-29T04:49:06.935Z] [hosting] uploads queued: 1
+[info] i  hosting: uploading new files [0/1] (0%) 
+[debug] [2026-11-29T04:49:08.500Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/8960e4d035081e7a/files/e8fbfed6872927087fccfc3d2d27d27a07a977fdc4dc4c13d24e5931485b3514 200
+[debug] [2026-11-29T04:49:08.500Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/8960e4d035081e7a/files/e8fbfed6872927087fccfc3d2d27d27a07a977fdc4dc4c13d24e5931485b3514 [stream]
+[debug] [2026-11-29T04:49:08.501Z] [hosting][upload queue][FINAL] {"max":1569,"min":1569,"avg":1569,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":1569}
+[info] i  hosting: upload complete 
+[info] +  hosting[ptr-prosecutor-now]: file upload complete 
+[debug] [2026-11-29T04:49:08.502Z] [hosting] deploy completed after 2613ms
+[debug] [2026-11-29T04:49:08.502Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "site": "ptr-prosecutor-now"
+    },
+    "version": "projects/149859763076/sites/ptr-prosecutor-now/versions/8960e4d035081e7a"
+  }
+]
+[info] i  hosting[ptr-prosecutor-now]: finalizing version... 
+[debug] [2026-11-29T04:49:08.506Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:49:08.506Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:49:08.507Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/8960e4d035081e7a updateMask=status%2Cconfig
+[debug] [2026-11-29T04:49:08.507Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/8960e4d035081e7a {"status":"FINALIZED","config":{}}
+[debug] [2026-11-29T04:49:09.283Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/8960e4d035081e7a 200
+[debug] [2026-11-29T04:49:09.284Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/8960e4d035081e7a {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/8960e4d035081e7a","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:49:03.503478Z","createUser":{"email":"tejrohitparuchuri@gmail.com"},"finalizeTime":"2026-11-29T04:49:07.335862Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com"}}
+[debug] [2026-11-29T04:49:09.284Z] [hosting] finalized version for ptr-prosecutor-now:[object Object]
+[info] +  hosting[ptr-prosecutor-now]: version finalized 
+[info] i  hosting[ptr-prosecutor-now]: releasing new version... 
+[debug] [2026-11-29T04:49:09.284Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:49:09.285Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:49:09.285Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases versionName=projects%2F149859763076%2Fsites%2Fptr-prosecutor-now%2Fversions%2F8960e4d035081e7a
+[debug] [2026-11-29T04:49:09.285Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {}
+[debug] [2026-11-29T04:49:10.116Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases 200
+[debug] [2026-11-29T04:49:10.116Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795927747590000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/8960e4d035081e7a","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:49:03.503478Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:49:07.335862Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:49:07.590Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[debug] [2026-11-29T04:49:10.116Z] [hosting] release: {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795927747590000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/8960e4d035081e7a","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:49:03.503478Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:49:07.335862Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:49:07.590Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[info] +  hosting[ptr-prosecutor-now]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/ptr-prosecutor-now/overview
+[info] Hosting URL: https://ptr-prosecutor-now.web.app
+[debug] [2026-11-29T04:51:17.183Z] ----------------------------------------------------------------------
+[debug] [2026-11-29T04:51:17.186Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Acer\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project ptr-prosecutor-now
+[debug] [2026-11-29T04:51:17.187Z] CLI Version:   15.26.0
+[debug] [2026-11-29T04:51:17.187Z] Platform:      win32
+[debug] [2026-11-29T04:51:17.187Z] Node Version:  v24.11.0
+[debug] [2026-11-29T04:51:17.187Z] Detected Agent: antigravity
+[debug] [2026-11-29T04:51:17.187Z] Time:          Sun Nov 29 2026 10:21:17 GMT+0530 (India Standard Time)
+[debug] [2026-11-29T04:51:17.187Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-11-29T04:51:19.470Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-11-29T04:51:19.471Z] > authorizing via signed-in user (tejrohitparuchuri@gmail.com)
+[debug] [2026-11-29T04:51:19.471Z] [iam] checking project ptr-prosecutor-now for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-11-29T04:51:19.492Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:19.493Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:19.494Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions [none]
+[debug] [2026-11-29T04:51:19.494Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions  x-goog-user-project=ptr-prosecutor-now
+[debug] [2026-11-29T04:51:19.494Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:51:21.114Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions 200
+[debug] [2026-11-29T04:51:21.114Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:51:21.115Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:21.115Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:21.115Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:51:21.620Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:51:21.621Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now {"projectId":"ptr-prosecutor-now","projectNumber":"149859763076","displayName":"Prosecutor-Now","name":"projects/ptr-prosecutor-now","resources":{"hostingSite":"ptr-prosecutor-now"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_ad88b3e6-2a1d-41a8-8328-e2a8ffdeab56"}
+[info] 
+[info] === Deploying to 'ptr-prosecutor-now'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-11-29T04:51:21.629Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:21.629Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:21.630Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:51:22.800Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:51:22.800Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now {"name":"projects/ptr-prosecutor-now/sites/ptr-prosecutor-now","defaultUrl":"https://ptr-prosecutor-now.web.app","appId":"1:149859763076:web:d7d4ebcb55975914fe53d1","type":"DEFAULT_SITE"}
+[debug] [2026-11-29T04:51:22.807Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:22.807Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:22.808Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions [none]
+[debug] [2026-11-29T04:51:22.809Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-11-29T04:51:24.273Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions 200
+[debug] [2026-11-29T04:51:24.274Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[ptr-prosecutor-now]: beginning deploy... 
+[info] i  hosting[ptr-prosecutor-now]: found 14 files in public 
+[debug] [2026-11-29T04:51:24.305Z] [hosting] uploading with 200 concurrency
+[debug] [2026-11-29T04:51:24.316Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:24.316Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:24.317Z] [hosting] hash cache [cHVibGlj] stored for 14 files
+[debug] [2026-11-29T04:51:24.318Z] [hosting][hash queue][FINAL] {"max":8,"min":0,"avg":0.5714285714285714,"active":0,"complete":14,"success":14,"errored":0,"retried":0,"total":14,"elapsed":10}
+[debug] [2026-11-29T04:51:24.318Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08:populateFiles [none]
+[debug] [2026-11-29T04:51:24.318Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08:populateFiles {"files":{"/script.js":"da6aab296252da4fcfcf3df3e759301384d523357a8aa8c88fbad2fe7bef3c06","/rights.html":"7cc81b7a35f82f7f9406d8dca7767be6657d3f634b0d3d185b83d3ae2bd6adcc","/prosecutors.html":"bd89fce2db25750ab5cd3d8bb1b75b32d4a54b61b015af33f91932f934e87abd","/index.html":"75fbc0aa6839370a6b76c088289d32e10d591bca1f7bdb06152813671d9345a3","/firebase-db.js":"1017b47b502c81328d4444d62536eed22bd8706c590fafa99efadf5d3777860e","/file-case.html":"8a9bf454dd361851260c89563bf2bbc21074dc138fabb307571d4524af586adf","/admin.html":"0d5e8ac81867a5183b62d86ba117701d9f48460d74d706d42eb7ca99f0a1027b","/svgs/trackpublicstatus.svg":"115b2d4d8c09f92f553f8ded05ac1abe980c71bd85201a90bd45e9bb9548a5f5","/svgs/securedescription.svg":"f546d2e733b1adfc2baf6c3e93b9e48abd30a42dda18c707988b9887e9fb0650","/svgs/myfiledcases.svg":"e5959942bbd7b8b7d7c10d1c3598dad9800fb30a6765686f62756ea9fb249d0a","/svgs/knowyourrights.svg":"c7b45e1c8fa93cc5a930e484a9900d477e781e7b0327877e963d176575a87314","/svgs/favicon.svg":"4d3a971836a9fcb600fc9d42956b1e4b77c28319a71da1caa8a72f968524f4eb","/svgs/animation.svg":"07a34d8cf630d5a280f1bb2cc756148bc36c4e36fbe9018b36ce02e44d29e660","/style.css":"179a641adcb4bfa82616010910c936ef4af53f888809f9d2f5a011ecf6913894"}}
+[debug] [2026-11-29T04:51:25.102Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08:populateFiles 200
+[debug] [2026-11-29T04:51:25.102Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08:populateFiles {"uploadRequiredHashes":["179a641adcb4bfa82616010910c936ef4af53f888809f9d2f5a011ecf6913894"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08/files"}
+[debug] [2026-11-29T04:51:25.104Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:25.105Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:25.105Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08/files/179a641adcb4bfa82616010910c936ef4af53f888809f9d2f5a011ecf6913894 [none]
+[debug] [2026-11-29T04:51:25.105Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08/files/179a641adcb4bfa82616010910c936ef4af53f888809f9d2f5a011ecf6913894 [stream]
+[debug] [2026-11-29T04:51:25.108Z] [hosting][populate queue][FINAL] {"max":789,"min":789,"avg":789,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":792}
+[debug] [2026-11-29T04:51:25.109Z] [hosting] uploads queued: 1
+[info] i  hosting: uploading new files [0/1] (0%) 
+[debug] [2026-11-29T04:51:27.158Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08/files/179a641adcb4bfa82616010910c936ef4af53f888809f9d2f5a011ecf6913894 200
+[debug] [2026-11-29T04:51:27.158Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08/files/179a641adcb4bfa82616010910c936ef4af53f888809f9d2f5a011ecf6913894 [stream]
+[debug] [2026-11-29T04:51:27.159Z] [hosting][upload queue][FINAL] {"max":2056,"min":2056,"avg":2056,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":2056}
+[info] i  hosting: upload complete 
+[info] +  hosting[ptr-prosecutor-now]: file upload complete 
+[debug] [2026-11-29T04:51:27.160Z] [hosting] deploy completed after 2876ms
+[debug] [2026-11-29T04:51:27.160Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "site": "ptr-prosecutor-now"
+    },
+    "version": "projects/149859763076/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08"
+  }
+]
+[info] i  hosting[ptr-prosecutor-now]: finalizing version... 
+[debug] [2026-11-29T04:51:27.163Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:27.163Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:27.164Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08 updateMask=status%2Cconfig
+[debug] [2026-11-29T04:51:27.164Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08 {"status":"FINALIZED","config":{}}
+[debug] [2026-11-29T04:51:27.929Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08 200
+[debug] [2026-11-29T04:51:27.929Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08 {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:51:21.538452Z","createUser":{"email":"tejrohitparuchuri@gmail.com"},"finalizeTime":"2026-11-29T04:51:26.028625Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com"}}
+[debug] [2026-11-29T04:51:27.929Z] [hosting] finalized version for ptr-prosecutor-now:[object Object]
+[info] +  hosting[ptr-prosecutor-now]: version finalized 
+[info] i  hosting[ptr-prosecutor-now]: releasing new version... 
+[debug] [2026-11-29T04:51:27.931Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:27.932Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:51:27.933Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases versionName=projects%2F149859763076%2Fsites%2Fptr-prosecutor-now%2Fversions%2F29a86ab1a1ca1d08
+[debug] [2026-11-29T04:51:27.934Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {}
+[debug] [2026-11-29T04:51:28.809Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases 200
+[debug] [2026-11-29T04:51:28.809Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795927886270000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:51:21.538452Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:51:26.028625Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:51:26.270Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[debug] [2026-11-29T04:51:28.810Z] [hosting] release: {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795927886270000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/29a86ab1a1ca1d08","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:51:21.538452Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:51:26.028625Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:51:26.270Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[info] +  hosting[ptr-prosecutor-now]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/ptr-prosecutor-now/overview
+[info] Hosting URL: https://ptr-prosecutor-now.web.app
+[debug] [2026-11-29T04:55:04.152Z] ----------------------------------------------------------------------
+[debug] [2026-11-29T04:55:04.157Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Acer\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project ptr-prosecutor-now
+[debug] [2026-11-29T04:55:04.158Z] CLI Version:   15.26.0
+[debug] [2026-11-29T04:55:04.158Z] Platform:      win32
+[debug] [2026-11-29T04:55:04.159Z] Node Version:  v24.11.0
+[debug] [2026-11-29T04:55:04.159Z] Detected Agent: antigravity
+[debug] [2026-11-29T04:55:04.159Z] Time:          Sun Nov 29 2026 10:25:04 GMT+0530 (India Standard Time)
+[debug] [2026-11-29T04:55:04.160Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-11-29T04:55:06.413Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-11-29T04:55:06.414Z] > authorizing via signed-in user (tejrohitparuchuri@gmail.com)
+[debug] [2026-11-29T04:55:06.414Z] [iam] checking project ptr-prosecutor-now for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-11-29T04:55:06.428Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:06.429Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:06.430Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions [none]
+[debug] [2026-11-29T04:55:06.430Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions  x-goog-user-project=ptr-prosecutor-now
+[debug] [2026-11-29T04:55:06.430Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:55:08.119Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions 200
+[debug] [2026-11-29T04:55:08.119Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:55:08.120Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:08.121Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:08.121Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:55:08.765Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:55:08.765Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now {"projectId":"ptr-prosecutor-now","projectNumber":"149859763076","displayName":"Prosecutor-Now","name":"projects/ptr-prosecutor-now","resources":{"hostingSite":"ptr-prosecutor-now"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_ad88b3e6-2a1d-41a8-8328-e2a8ffdeab56"}
+[info] 
+[info] === Deploying to 'ptr-prosecutor-now'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-11-29T04:55:08.771Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:08.771Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:08.771Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:55:10.024Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:55:10.024Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now {"name":"projects/ptr-prosecutor-now/sites/ptr-prosecutor-now","defaultUrl":"https://ptr-prosecutor-now.web.app","appId":"1:149859763076:web:d7d4ebcb55975914fe53d1","type":"DEFAULT_SITE"}
+[debug] [2026-11-29T04:55:10.038Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:10.039Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:10.041Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions [none]
+[debug] [2026-11-29T04:55:10.042Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-11-29T04:55:11.238Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions 200
+[debug] [2026-11-29T04:55:11.238Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[ptr-prosecutor-now]: beginning deploy... 
+[info] i  hosting[ptr-prosecutor-now]: found 14 files in public 
+[debug] [2026-11-29T04:55:11.263Z] [hosting] uploading with 200 concurrency
+[debug] [2026-11-29T04:55:11.274Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:11.274Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:11.275Z] [hosting] hash cache [cHVibGlj] stored for 14 files
+[debug] [2026-11-29T04:55:11.275Z] [hosting][hash queue][FINAL] {"max":8,"min":1,"avg":2.2857142857142856,"active":0,"complete":14,"success":14,"errored":0,"retried":0,"total":14,"elapsed":10}
+[debug] [2026-11-29T04:55:11.276Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d:populateFiles [none]
+[debug] [2026-11-29T04:55:11.276Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d:populateFiles {"files":{"/rights.html":"7cc81b7a35f82f7f9406d8dca7767be6657d3f634b0d3d185b83d3ae2bd6adcc","/prosecutors.html":"bd89fce2db25750ab5cd3d8bb1b75b32d4a54b61b015af33f91932f934e87abd","/firebase-db.js":"1017b47b502c81328d4444d62536eed22bd8706c590fafa99efadf5d3777860e","/file-case.html":"8a9bf454dd361851260c89563bf2bbc21074dc138fabb307571d4524af586adf","/admin.html":"0d5e8ac81867a5183b62d86ba117701d9f48460d74d706d42eb7ca99f0a1027b","/svgs/trackpublicstatus.svg":"115b2d4d8c09f92f553f8ded05ac1abe980c71bd85201a90bd45e9bb9548a5f5","/svgs/securedescription.svg":"f546d2e733b1adfc2baf6c3e93b9e48abd30a42dda18c707988b9887e9fb0650","/svgs/myfiledcases.svg":"e5959942bbd7b8b7d7c10d1c3598dad9800fb30a6765686f62756ea9fb249d0a","/svgs/knowyourrights.svg":"c7b45e1c8fa93cc5a930e484a9900d477e781e7b0327877e963d176575a87314","/svgs/favicon.svg":"4d3a971836a9fcb600fc9d42956b1e4b77c28319a71da1caa8a72f968524f4eb","/svgs/animation.svg":"07a34d8cf630d5a280f1bb2cc756148bc36c4e36fbe9018b36ce02e44d29e660","/index.html":"656b8382761ab1122231c24ab546343d7bb0d4a75dd963bee1d370b754ab1bd8","/script.js":"3a2c67b2c501b005006a199a44a8cc96a10c726457669d7e9df27eaf0b0766b4","/style.css":"8a1a8b4cd8b29daed3d46bf6a9620f7c041a55e1968b8966a874989e7fec31f8"}}
+[debug] [2026-11-29T04:55:11.916Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d:populateFiles 200
+[debug] [2026-11-29T04:55:11.916Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d:populateFiles {"uploadRequiredHashes":["656b8382761ab1122231c24ab546343d7bb0d4a75dd963bee1d370b754ab1bd8","3a2c67b2c501b005006a199a44a8cc96a10c726457669d7e9df27eaf0b0766b4","8a1a8b4cd8b29daed3d46bf6a9620f7c041a55e1968b8966a874989e7fec31f8"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d/files"}
+[debug] [2026-11-29T04:55:11.918Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:11.919Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:11.920Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:11.920Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:11.921Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:11.922Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:11.922Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d/files/656b8382761ab1122231c24ab546343d7bb0d4a75dd963bee1d370b754ab1bd8 [none]
+[debug] [2026-11-29T04:55:11.923Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d/files/656b8382761ab1122231c24ab546343d7bb0d4a75dd963bee1d370b754ab1bd8 [stream]
+[debug] [2026-11-29T04:55:11.925Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d/files/3a2c67b2c501b005006a199a44a8cc96a10c726457669d7e9df27eaf0b0766b4 [none]
+[debug] [2026-11-29T04:55:11.925Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d/files/3a2c67b2c501b005006a199a44a8cc96a10c726457669d7e9df27eaf0b0766b4 [stream]
+[debug] [2026-11-29T04:55:11.927Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d/files/8a1a8b4cd8b29daed3d46bf6a9620f7c041a55e1968b8966a874989e7fec31f8 [none]
+[debug] [2026-11-29T04:55:11.927Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d/files/8a1a8b4cd8b29daed3d46bf6a9620f7c041a55e1968b8966a874989e7fec31f8 [stream]
+[debug] [2026-11-29T04:55:11.932Z] [hosting][populate queue][FINAL] {"max":649,"min":649,"avg":649,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":659}
+[debug] [2026-11-29T04:55:11.932Z] [hosting] uploads queued: 3
+[info] i  hosting: uploading new files [0/3] (0%) 
+[debug] [2026-11-29T04:55:13.704Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d/files/656b8382761ab1122231c24ab546343d7bb0d4a75dd963bee1d370b754ab1bd8 200
+[debug] [2026-11-29T04:55:13.705Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d/files/656b8382761ab1122231c24ab546343d7bb0d4a75dd963bee1d370b754ab1bd8 [stream]
+[debug] [2026-11-29T04:55:13.882Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d/files/3a2c67b2c501b005006a199a44a8cc96a10c726457669d7e9df27eaf0b0766b4 200
+[debug] [2026-11-29T04:55:13.883Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d/files/3a2c67b2c501b005006a199a44a8cc96a10c726457669d7e9df27eaf0b0766b4 [stream]
+[debug] [2026-11-29T04:55:13.921Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d/files/8a1a8b4cd8b29daed3d46bf6a9620f7c041a55e1968b8966a874989e7fec31f8 200
+[debug] [2026-11-29T04:55:13.921Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d/files/8a1a8b4cd8b29daed3d46bf6a9620f7c041a55e1968b8966a874989e7fec31f8 [stream]
+[debug] [2026-11-29T04:55:13.921Z] [hosting][upload queue][FINAL] {"max":2000,"min":1789,"avg":1917.6666666666667,"active":0,"complete":3,"success":3,"errored":0,"retried":0,"total":3,"elapsed":2004}
+[info] i  hosting: upload complete 
+[info] +  hosting[ptr-prosecutor-now]: file upload complete 
+[debug] [2026-11-29T04:55:13.922Z] [hosting] deploy completed after 2677ms
+[debug] [2026-11-29T04:55:13.922Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "site": "ptr-prosecutor-now"
+    },
+    "version": "projects/149859763076/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d"
+  }
+]
+[info] i  hosting[ptr-prosecutor-now]: finalizing version... 
+[debug] [2026-11-29T04:55:13.924Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:13.924Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:13.925Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d updateMask=status%2Cconfig
+[debug] [2026-11-29T04:55:13.925Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d {"status":"FINALIZED","config":{}}
+[debug] [2026-11-29T04:55:19.065Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d 200
+[debug] [2026-11-29T04:55:19.066Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:55:08.693319Z","createUser":{"email":"tejrohitparuchuri@gmail.com"},"finalizeTime":"2026-11-29T04:55:16.846478Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com"}}
+[debug] [2026-11-29T04:55:19.066Z] [hosting] finalized version for ptr-prosecutor-now:[object Object]
+[info] +  hosting[ptr-prosecutor-now]: version finalized 
+[info] i  hosting[ptr-prosecutor-now]: releasing new version... 
+[debug] [2026-11-29T04:55:19.068Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:19.069Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:55:19.070Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases versionName=projects%2F149859763076%2Fsites%2Fptr-prosecutor-now%2Fversions%2Fe3fb5d8f4edacb0d
+[debug] [2026-11-29T04:55:19.071Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {}
+[debug] [2026-11-29T04:55:19.924Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases 200
+[debug] [2026-11-29T04:55:19.925Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795928117302000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:55:08.693319Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:55:16.846478Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:55:17.302Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[debug] [2026-11-29T04:55:19.925Z] [hosting] release: {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795928117302000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/e3fb5d8f4edacb0d","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:55:08.693319Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:55:16.846478Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:55:17.302Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[info] +  hosting[ptr-prosecutor-now]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/ptr-prosecutor-now/overview
+[info] Hosting URL: https://ptr-prosecutor-now.web.app
+[debug] [2026-11-29T04:57:45.881Z] ----------------------------------------------------------------------
+[debug] [2026-11-29T04:57:45.884Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Acer\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting --project ptr-prosecutor-now
+[debug] [2026-11-29T04:57:45.885Z] CLI Version:   15.26.0
+[debug] [2026-11-29T04:57:45.885Z] Platform:      win32
+[debug] [2026-11-29T04:57:45.885Z] Node Version:  v24.11.0
+[debug] [2026-11-29T04:57:45.886Z] Detected Agent: antigravity
+[debug] [2026-11-29T04:57:45.886Z] Time:          Sun Nov 29 2026 10:27:45 GMT+0530 (India Standard Time)
+[debug] [2026-11-29T04:57:45.886Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-11-29T04:57:53.218Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-11-29T04:57:53.219Z] > authorizing via signed-in user (tejrohitparuchuri@gmail.com)
+[debug] [2026-11-29T04:57:53.219Z] [iam] checking project ptr-prosecutor-now for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-11-29T04:57:53.314Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:53.316Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:53.333Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions [none]
+[debug] [2026-11-29T04:57:53.334Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions  x-goog-user-project=ptr-prosecutor-now
+[debug] [2026-11-29T04:57:53.334Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:57:55.014Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions 200
+[debug] [2026-11-29T04:57:55.014Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ptr-prosecutor-now:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-29T04:57:55.015Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:55.015Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:55.016Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:57:55.663Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:57:55.664Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/ptr-prosecutor-now {"projectId":"ptr-prosecutor-now","projectNumber":"149859763076","displayName":"Prosecutor-Now","name":"projects/ptr-prosecutor-now","resources":{"hostingSite":"ptr-prosecutor-now"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_ad88b3e6-2a1d-41a8-8328-e2a8ffdeab56"}
+[info] 
+[info] === Deploying to 'ptr-prosecutor-now'...
+[info] 
+[info] i  deploying hosting 
+[debug] [2026-11-29T04:57:55.673Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:55.673Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:55.673Z] >>> [apiv2][query] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now [none]
+[debug] [2026-11-29T04:57:56.872Z] <<< [apiv2][status] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now 200
+[debug] [2026-11-29T04:57:56.872Z] <<< [apiv2][body] GET https://firebasehosting.googleapis.com/v1beta1/projects/ptr-prosecutor-now/sites/ptr-prosecutor-now {"name":"projects/ptr-prosecutor-now/sites/ptr-prosecutor-now","defaultUrl":"https://ptr-prosecutor-now.web.app","appId":"1:149859763076:web:d7d4ebcb55975914fe53d1","type":"DEFAULT_SITE"}
+[debug] [2026-11-29T04:57:56.887Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:56.887Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:56.889Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions [none]
+[debug] [2026-11-29T04:57:56.889Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"status":"CREATED","labels":{"deployment-tool":"cli-firebase"}}
+[debug] [2026-11-29T04:57:57.827Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions 200
+[debug] [2026-11-29T04:57:57.828Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f","status":"CREATED","config":{},"labels":{"deployment-tool":"cli-firebase"}}
+[info] i  hosting[ptr-prosecutor-now]: beginning deploy... 
+[info] i  hosting[ptr-prosecutor-now]: found 14 files in public 
+[debug] [2026-11-29T04:57:57.845Z] [hosting] uploading with 200 concurrency
+[debug] [2026-11-29T04:57:57.856Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:57.856Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:57.857Z] [hosting] hash cache [cHVibGlj] stored for 14 files
+[debug] [2026-11-29T04:57:57.857Z] [hosting][hash queue][FINAL] {"max":9,"min":1,"avg":2.357142857142857,"active":0,"complete":14,"success":14,"errored":0,"retried":0,"total":14,"elapsed":10}
+[debug] [2026-11-29T04:57:57.858Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f:populateFiles [none]
+[debug] [2026-11-29T04:57:57.858Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f:populateFiles {"files":{"/rights.html":"7cc81b7a35f82f7f9406d8dca7767be6657d3f634b0d3d185b83d3ae2bd6adcc","/prosecutors.html":"bd89fce2db25750ab5cd3d8bb1b75b32d4a54b61b015af33f91932f934e87abd","/firebase-db.js":"1017b47b502c81328d4444d62536eed22bd8706c590fafa99efadf5d3777860e","/file-case.html":"8a9bf454dd361851260c89563bf2bbc21074dc138fabb307571d4524af586adf","/admin.html":"0d5e8ac81867a5183b62d86ba117701d9f48460d74d706d42eb7ca99f0a1027b","/svgs/trackpublicstatus.svg":"115b2d4d8c09f92f553f8ded05ac1abe980c71bd85201a90bd45e9bb9548a5f5","/svgs/securedescription.svg":"f546d2e733b1adfc2baf6c3e93b9e48abd30a42dda18c707988b9887e9fb0650","/svgs/myfiledcases.svg":"e5959942bbd7b8b7d7c10d1c3598dad9800fb30a6765686f62756ea9fb249d0a","/svgs/knowyourrights.svg":"c7b45e1c8fa93cc5a930e484a9900d477e781e7b0327877e963d176575a87314","/svgs/favicon.svg":"4d3a971836a9fcb600fc9d42956b1e4b77c28319a71da1caa8a72f968524f4eb","/svgs/animation.svg":"07a34d8cf630d5a280f1bb2cc756148bc36c4e36fbe9018b36ce02e44d29e660","/script.js":"0469239c21ef6a249f9a31071f2c7b34ffda05bedd50b07c349f79da60a881e3","/index.html":"9da31158d11e04efa844ed5951bce18997ff9eec4328a1e566e4a408e4beca7d","/style.css":"5eef6de008434a55fc81b9ff957354c3a96c8597cbd6bb8258c4fb45e5be6cdc"}}
+[debug] [2026-11-29T04:57:58.741Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f:populateFiles 200
+[debug] [2026-11-29T04:57:58.742Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/149859763076/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f:populateFiles {"uploadRequiredHashes":["0469239c21ef6a249f9a31071f2c7b34ffda05bedd50b07c349f79da60a881e3","9da31158d11e04efa844ed5951bce18997ff9eec4328a1e566e4a408e4beca7d","5eef6de008434a55fc81b9ff957354c3a96c8597cbd6bb8258c4fb45e5be6cdc"],"uploadUrl":"https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f/files"}
+[debug] [2026-11-29T04:57:58.744Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:58.744Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:58.745Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:58.745Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:58.746Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:58.746Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:57:58.747Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f/files/0469239c21ef6a249f9a31071f2c7b34ffda05bedd50b07c349f79da60a881e3 [none]
+[debug] [2026-11-29T04:57:58.747Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f/files/0469239c21ef6a249f9a31071f2c7b34ffda05bedd50b07c349f79da60a881e3 [stream]
+[debug] [2026-11-29T04:57:58.750Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f/files/9da31158d11e04efa844ed5951bce18997ff9eec4328a1e566e4a408e4beca7d [none]
+[debug] [2026-11-29T04:57:58.750Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f/files/9da31158d11e04efa844ed5951bce18997ff9eec4328a1e566e4a408e4beca7d [stream]
+[debug] [2026-11-29T04:57:58.752Z] >>> [apiv2][query] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f/files/5eef6de008434a55fc81b9ff957354c3a96c8597cbd6bb8258c4fb45e5be6cdc [none]
+[debug] [2026-11-29T04:57:58.752Z] >>> [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f/files/5eef6de008434a55fc81b9ff957354c3a96c8597cbd6bb8258c4fb45e5be6cdc [stream]
+[debug] [2026-11-29T04:57:58.758Z] [hosting][populate queue][FINAL] {"max":891,"min":891,"avg":891,"active":0,"complete":1,"success":1,"errored":0,"retried":0,"total":1,"elapsed":902}
+[debug] [2026-11-29T04:57:58.758Z] [hosting] uploads queued: 3
+[info] i  hosting: uploading new files [0/3] (0%) 
+[debug] [2026-11-29T04:58:00.300Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f/files/5eef6de008434a55fc81b9ff957354c3a96c8597cbd6bb8258c4fb45e5be6cdc 200
+[debug] [2026-11-29T04:58:00.301Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f/files/5eef6de008434a55fc81b9ff957354c3a96c8597cbd6bb8258c4fb45e5be6cdc [stream]
+[debug] [2026-11-29T04:58:00.401Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f/files/0469239c21ef6a249f9a31071f2c7b34ffda05bedd50b07c349f79da60a881e3 200
+[debug] [2026-11-29T04:58:00.402Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f/files/0469239c21ef6a249f9a31071f2c7b34ffda05bedd50b07c349f79da60a881e3 [stream]
+[debug] [2026-11-29T04:58:00.639Z] <<< [apiv2][status] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f/files/9da31158d11e04efa844ed5951bce18997ff9eec4328a1e566e4a408e4beca7d 200
+[debug] [2026-11-29T04:58:00.639Z] <<< [apiv2][body] POST https://upload-firebasehosting.googleapis.com/upload/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f/files/9da31158d11e04efa844ed5951bce18997ff9eec4328a1e566e4a408e4beca7d [stream]
+[debug] [2026-11-29T04:58:00.640Z] [hosting][upload queue][FINAL] {"max":1896,"min":1555,"avg":1703.6666666666667,"active":0,"complete":3,"success":3,"errored":0,"retried":0,"total":3,"elapsed":1898}
+[info] i  hosting: upload complete 
+[info] +  hosting[ptr-prosecutor-now]: file upload complete 
+[debug] [2026-11-29T04:58:00.641Z] [hosting] deploy completed after 2809ms
+[debug] [2026-11-29T04:58:00.642Z] [
+  {
+    "config": {
+      "public": "public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "site": "ptr-prosecutor-now"
+    },
+    "version": "projects/149859763076/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f"
+  }
+]
+[info] i  hosting[ptr-prosecutor-now]: finalizing version... 
+[debug] [2026-11-29T04:58:00.645Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:58:00.645Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:58:00.646Z] >>> [apiv2][query] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f updateMask=status%2Cconfig
+[debug] [2026-11-29T04:58:00.646Z] >>> [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f {"status":"FINALIZED","config":{}}
+[debug] [2026-11-29T04:58:01.334Z] <<< [apiv2][status] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f 200
+[debug] [2026-11-29T04:58:01.335Z] <<< [apiv2][body] PATCH https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f {"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:57:55.476033Z","createUser":{"email":"tejrohitparuchuri@gmail.com"},"finalizeTime":"2026-11-29T04:57:59.411283Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com"}}
+[debug] [2026-11-29T04:58:01.336Z] [hosting] finalized version for ptr-prosecutor-now:[object Object]
+[info] +  hosting[ptr-prosecutor-now]: version finalized 
+[info] i  hosting[ptr-prosecutor-now]: releasing new version... 
+[debug] [2026-11-29T04:58:01.338Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:58:01.339Z] Checked if tokens are valid: true, expires at: 1795931339907
+[debug] [2026-11-29T04:58:01.340Z] >>> [apiv2][query] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases versionName=projects%2F149859763076%2Fsites%2Fptr-prosecutor-now%2Fversions%2F0c3226fe6a3b5f3f
+[debug] [2026-11-29T04:58:01.340Z] >>> [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {}
+[debug] [2026-11-29T04:58:02.153Z] <<< [apiv2][status] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases 200
+[debug] [2026-11-29T04:58:02.153Z] <<< [apiv2][body] POST https://firebasehosting.googleapis.com/v1beta1/projects/-/sites/ptr-prosecutor-now/channels/live/releases {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795928279518000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:57:55.476033Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:57:59.411283Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:57:59.518Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[debug] [2026-11-29T04:58:02.153Z] [hosting] release: {"name":"projects/149859763076/sites/ptr-prosecutor-now/channels/live/releases/1795928279518000","version":{"name":"projects/149859763076/sites/ptr-prosecutor-now/versions/0c3226fe6a3b5f3f","status":"FINALIZED","config":{},"labels":{"deployment-tool":"cli-firebase"},"createTime":"2026-11-29T04:57:55.476033Z","createUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"},"finalizeTime":"2026-11-29T04:57:59.411283Z","finalizeUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}},"type":"DEPLOY","releaseTime":"2026-11-29T04:57:59.518Z","releaseUser":{"email":"tejrohitparuchuri@gmail.com","imageUrl":"https://lh3.googleusercontent.com/a/ACg8ocIem9PdoNkrmaG9LDg_ecQNRkM9Cle2uzmgkDMN3oza7lNj7lguCw"}}
+[info] +  hosting[ptr-prosecutor-now]: release complete 
+[info] 
+[info] +  Deploy complete! 
+[info] 
+[info] Project Console: https://console.firebase.google.com/project/ptr-prosecutor-now/overview
+[info] Hosting URL: https://ptr-prosecutor-now.web.app

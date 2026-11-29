@@ -122,15 +122,6 @@
                     <div class="nav-divider" aria-hidden="true"></div>
 
                     <p class="menu-label">Actions</p>
-                    <button id="btn-admin" class="menu-item hidden" onclick="showSection('admin-section')" data-tooltip="Admin Dashboard" aria-label="Admin Dashboard">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="3" y="3" width="7" height="7" rx="1"/>
-                            <rect x="14" y="3" width="7" height="7" rx="1"/>
-                            <rect x="14" y="14" width="7" height="7" rx="1"/>
-                            <rect x="3" y="14" width="7" height="7" rx="1"/>
-                        </svg>
-                        <span class="nav-label">Admin Dashboard</span>
-                    </button>
                     <button id="btn-prosecutor" class="menu-item" onclick="showSection('prosecutors-section')" data-tooltip="Recruit Prosecutor" aria-label="Recruit Prosecutor">
                         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -325,25 +316,104 @@
                 <div id="new-case-result" class="result-box hidden" style="margin-top: 20px;"></div>
             </div>
 
-            <!-- Recruit Prosecutor Section -->
-            <div id="prosecutors-section" class="content-section glass-container hidden"
-                style="width: 100%; max-width: 820px; max-height: 82vh; overflow-y: auto;">
-                <h2 style="margin-top: 0; color: var(--primary-color);">Prosecutor Recruitment Desk</h2>
-                <p class="subtitle">Select one of your filed cases and assign a specialized legal professional.</p>
-
-                <div class="hire-section result-box">
-                    <label for="user-cases-select"><strong>1. Select Your Case:</strong></label>
-                    <select id="user-cases-select" class="custom-select" style="margin-top: 8px;">
-                        <option value="">Loading your cases...</option>
-                    </select>
+            <!-- Recruit Prosecutor Section (Compact E-Cart Grid) -->
+            <div id="prosecutors-section" class="content-section glass-container prosecutors-ecart hidden"
+                style="width: 100%; max-width: 1320px; max-height: 86vh; overflow-y: auto;">
+                <div class="ecart-topbar">
+                    <div>
+                        <h2 style="margin: 0; color: var(--primary-color); font-size: 1.35rem;">Prosecutor Recruitment Desk</h2>
+                        <p class="subtitle" style="margin: 4px 0 0 0; font-size: 0.86rem;">Select your case and recruit from available legal professionals.</p>
+                    </div>
+                    <div class="ecart-case-picker">
+                        <select id="user-cases-select" class="custom-select ecart-select" aria-label="Select Your Case">
+                            <option value="">Loading your cases...</option>
+                        </select>
+                        <button type="button" id="pros-filter-toggle" class="btn-filter-popup" onclick="toggleFilterPopup(event)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                            </svg>
+                            <span>Sort &amp; Filter</span>
+                        </button>
+                    </div>
                 </div>
 
-                <h3 style="margin-top: 24px; margin-bottom: 14px; color: var(--text-color);">2. Choose an Available Prosecutor</h3>
+                <!-- Filter & Sort Backdrop & Popup -->
+                <div id="pros-filter-backdrop" class="pros-filter-backdrop hidden" onclick="toggleFilterPopup(event)" aria-hidden="true"></div>
+                <div id="pros-filter-popup" class="pros-filter-popup hidden" role="dialog" aria-label="Filter and Sort Prosecutors">
+                    <div class="pros-popup-header">
+                        <h3>Filter &amp; Sort Prosecutors</h3>
+                        <button type="button" class="pros-popup-close" onclick="toggleFilterPopup(event)" aria-label="Close">&times;</button>
+                    </div>
+                    <div class="ecart-filter-bar">
+                        <input type="text" id="pros-search" class="ecart-input" placeholder="Search name..."
+                            oninput="filterAndRenderProsecutors(false)">
+
+                        <select id="pros-type" class="custom-select ecart-select" onchange="filterAndRenderProsecutors(true)" aria-label="Filter by Specialty">
+                            <option value="all">All Types</option>
+                            <option value="Criminal">Criminal</option>
+                            <option value="Family & Divorce">Family &amp; Divorce</option>
+                            <option value="Business & Corporate">Business &amp; Corporate</option>
+                        </select>
+
+                        <select id="pros-gender" class="custom-select ecart-select" onchange="filterAndRenderProsecutors(true)" aria-label="Lawyer Gender Preference">
+                            <option value="all">Gender: Any (Male/Female)</option>
+                            <option value="Female">Female Lawyer</option>
+                            <option value="Male">Male Lawyer</option>
+                        </select>
+
+                        <select id="pros-place" class="custom-select ecart-select" onchange="filterAndRenderProsecutors(true)" aria-label="Filter by Place">
+                            <option value="all">All Places</option>
+                        </select>
+
+                        <select id="pros-exp" class="custom-select ecart-select" onchange="filterAndRenderProsecutors(true)" aria-label="Filter by Experience">
+                            <option value="0">Any Exp</option>
+                            <option value="5">5+ Years</option>
+                            <option value="10">10+ Years</option>
+                            <option value="15">15+ Years</option>
+                            <option value="20">20+ Years</option>
+                        </select>
+
+                        <select id="pros-rating" class="custom-select ecart-select" onchange="filterAndRenderProsecutors(true)" aria-label="Filter by Rating">
+                            <option value="0">Any Rating</option>
+                            <option value="4.0">4.0+ ★</option>
+                            <option value="4.3">4.3+ ★</option>
+                            <option value="4.5">4.5+ ★</option>
+                        </select>
+
+                        <select id="pros-sort" class="custom-select ecart-select" onchange="filterAndRenderProsecutors(true)" aria-label="Sort Prosecutors">
+                            <option value="default">Sort: Default</option>
+                            <option value="cost-asc">Cost: Low → High</option>
+                            <option value="cost-desc">Cost: High → Low</option>
+                            <option value="rating-desc">Rating: High → Low</option>
+                            <option value="exp-desc">Experience: High → Low</option>
+                            <option value="name-asc">Name: A → Z</option>
+                        </select>
+
+                        <div class="ecart-cost-slider">
+                            <div class="ecart-cost-header">
+                                <span>Max Cost</span>
+                                <strong id="pros-cost-label">₹3,00,000</strong>
+                            </div>
+                            <input type="range" id="pros-cost-range" min="10000" max="300000" step="5000" value="300000"
+                                oninput="updateCostLabel(); filterAndRenderProsecutors(false)"
+                                onchange="filterAndRenderProsecutors(true)">
+                        </div>
+
+                        <div class="ecart-filter-meta">
+                            <span id="pros-count-badge" class="ecart-count">0 found</span>
+                            <div style="display: flex; gap: 8px;">
+                                <button type="button" class="btn-reset-filter" onclick="resetProsecutorFilters()">Reset</button>
+                                <button type="button" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8rem;" onclick="toggleFilterPopup(event)">Done</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="prosecutors-list" class="recruitment-container">
                     <p>Loading available prosecutors...</p>
                 </div>
 
-                <div id="hire-result" class="result-box hidden" style="margin-top: 20px;"></div>
+                <div id="hire-result" class="result-box hidden" style="margin-top: 14px;"></div>
             </div>
 
             <!-- Admin Dashboard Section -->
@@ -400,22 +470,49 @@
     </div>
 
     <div id="register-modal" class="modal hidden">
-        <div class="modal-content glass-container glass-modal">
+        <div class="modal-content glass-container glass-modal reg-modal">
             <span class="close" onclick="hideModal('register-modal')">&times;</span>
             <h2>Create Account</h2>
             <form id="register-form" onsubmit="handleRegister(event)">
-                <div class="input-group">
-                    <label for="reg-userid">User ID</label>
-                    <input type="text" id="reg-userid" required placeholder="Choose a unique ID">
-                </div>
-                <div class="input-group">
-                    <label for="reg-aadhar">Aadhar Number</label>
-                    <input type="text" id="reg-aadhar" required pattern="\d{12}" title="Must be exactly 12 digits"
-                        placeholder="12-digit Aadhar (e.g., 123456789012)">
-                </div>
-                <div class="input-group">
-                    <label for="reg-password">Password</label>
-                    <input type="password" id="reg-password" required placeholder="Secure Password">
+                <div class="reg-grid">
+                    <div class="input-group">
+                        <label for="reg-userid">User ID</label>
+                        <input type="text" id="reg-userid" required placeholder="Choose a unique ID">
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-aadhar">Aadhar Number</label>
+                        <input type="text" id="reg-aadhar" required pattern="\d{12}" title="Must be exactly 12 digits"
+                            placeholder="12-digit Aadhar">
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" required placeholder="you@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-phone">Phone Number</label>
+                        <input type="tel" id="reg-phone" required pattern="[0-9+\-\s]{10,15}" placeholder="+91 9876543210">
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-gender">Gender</label>
+                        <select id="reg-gender" required class="custom-select">
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="reg-age">Age</label>
+                        <input type="number" id="reg-age" required min="18" max="120" placeholder="e.g., 28">
+                    </div>
+                    <div class="input-group reg-full">
+                        <label for="reg-location">Location (City, State)</label>
+                        <input type="text" id="reg-location" required placeholder="e.g., Bengaluru, Karnataka">
+                    </div>
+                    <div class="input-group reg-full">
+                        <label for="reg-password">Password</label>
+                        <input type="password" id="reg-password" required placeholder="Secure Password">
+                    </div>
                 </div>
                 <button type="submit" class="btn btn-primary full-width">Register</button>
             </form>
