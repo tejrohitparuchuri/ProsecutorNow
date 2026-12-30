@@ -2,12 +2,15 @@
   "firestore": {
     "rules": "firestore.rules"
   },
+  "functions": {
+    "source": ".",
+    "ignore": ["node_modules", "public", ".git", ".env", ".local-data.json", "lawyers.json", "*.log", "*.test.js"]
+  },
   "hosting": {
     "public": "public",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      { "source": "/api/**", "function": { "functionId": "api", "region": "asia-south1" } }
     ]
   }
 }

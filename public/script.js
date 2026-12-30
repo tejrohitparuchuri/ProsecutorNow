@@ -8,17 +8,123 @@ document.addEventListener('contextmenu', (e) => {
     }
 });
 
-// Highlight active navbar item (iOS 26 Liquid Glass active pill)
-document.addEventListener('click', (e) => {
-    const item = e.target.closest('.sidebar .menu-item');
-    if (item) {
-        document.querySelectorAll('.sidebar .menu-item').forEach(btn => btn.classList.remove('active'));
-        item.classList.add('active');
-    }
-});
-
 let currentUser = localStorage.getItem('currentUser');
 let isAdmin = localStorage.getItem('isAdmin') === 'true';
+let isProsecutor = localStorage.getItem('isProsecutor') === 'true';
+
+// Use for any stored text that goes into innerHTML
+function esc(text) {
+    return String(text ?? '').replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
+}
+
+// All server calls go through here. When the login has expired, return to the login box.
+async function api(path, body) {
+    const res = await fetch(`/api${path}`, body && {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+    });
+    if (res.status === 401 && path !== '/login' && currentUser) {
+        clearAccount();
+        await showNotice({ title: 'Please log in again', message: 'Your login has expired.', ok: 'Go to login' });
+        if (document.getElementById('login-modal')) showModal('login-modal');
+        else window.location.href = 'index.html#login';
+    }
+    return res.json();
+}
+
+const rupees = amount => `₹${Number(amount).toLocaleString('en-IN')}`;
+
+// Show the menu that fits who is logged in: visitor, client, lawyer or admin
+function applyAccountUI() {
+    const show = (id, on) => document.getElementById(id)?.classList.toggle('hidden', !on);
+    show('user-controls', !currentUser);
+    show('logged-in-controls', currentUser);
+    show('logout-pill-btn', currentUser);
+    show('btn-secure', !isProsecutor);
+    show('btn-my-cases', !isProsecutor);
+    show('btn-file-case', !isProsecutor);
+    show('btn-prosecutor', !isProsecutor);
+    show('btn-profile', isProsecutor);
+    show('btn-lawyer-cases', isProsecutor);
+    show('btn-messages', !isAdmin);
+}
+
+// =========================================================
+// In-site alerts: replace alert(), confirm() and browser validation bubbles
+// =========================================================
+function icon(name) {
+    return `<svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#${name}"/></svg>`;
+}
+
+const SUCCESS_TICK = `
+    <svg class="tick" viewBox="0 0 96 96" aria-hidden="true">
+        <circle class="tick-disc" cx="48" cy="48" r="44"/>
+        <circle class="tick-ring" cx="48" cy="48" r="44" pathLength="1"/>
+        <path class="tick-check" d="M30 50l12 12 24-26" pathLength="1"/>
+    </svg>`;
+
+// Resolves true when accepted (or auto-closed), false when cancelled or dismissed.
+function showNotice({ kind = 'error', title, message = '', ok = 'OK', cancel = '', autoClose = 0 }) {
+    return new Promise((resolve) => {
+        const dialog = document.createElement('dialog');
+        dialog.className = `notice notice-${kind}`;
+        dialog.setAttribute('role', 'alertdialog');
+        dialog.setAttribute('aria-labelledby', 'notice-title');
+        dialog.setAttribute('aria-describedby', 'notice-message');
+        const mark = kind === 'success'
+            ? SUCCESS_TICK
+            : `<span class="notice-mark">${icon(kind === 'confirm' ? 'question' : 'alert')}</span>`;
+        dialog.innerHTML = `${mark}
+            <h2 id="notice-title"></h2>
+            <p id="notice-message"></p>
+            <form method="dialog">
+                ${cancel ? '<button class="btn btn-quiet" value="cancel"></button>' : ''}
+                <button class="btn" value="ok" autofocus></button>
+            </form>`;
+        dialog.querySelector('h2').textContent = title;
+        dialog.querySelector('p').textContent = message;
+        dialog.querySelector('[value="ok"]').textContent = ok;
+        if (cancel) dialog.querySelector('[value="cancel"]').textContent = cancel;
+
+        const timer = autoClose ? setTimeout(() => dialog.close('ok'), autoClose) : null;
+        dialog.addEventListener('close', () => {
+            clearTimeout(timer);
+            dialog.remove();
+            resolve(dialog.returnValue === 'ok');
+        });
+        document.body.appendChild(dialog);
+        dialog.showModal();
+    });
+}
+
+function clearFieldError(field) {
+    document.getElementById(`${field.id}-error`)?.remove();
+    field.removeAttribute('aria-invalid');
+    field.removeAttribute('aria-describedby');
+}
+
+document.addEventListener('invalid', (e) => {
+    e.preventDefault();
+    const field = e.target;
+    clearFieldError(field);
+    const error = document.createElement('p');
+    error.id = `${field.id}-error`;
+    error.className = 'field-error';
+    error.textContent = field.validity.patternMismatch && field.title ? field.title : field.validationMessage;
+    field.after(error);
+    field.setAttribute('aria-invalid', 'true');
+    field.setAttribute('aria-describedby', error.id);
+    if (field.form.querySelector('input:invalid, select:invalid, textarea:invalid') === field) field.focus();
+}, true);
+
+document.addEventListener('input', (e) => {
+    if (e.target.getAttribute('aria-invalid') && e.target.validity.valid) clearFieldError(e.target);
+});
+
+document.addEventListener('reset', (e) => {
+    e.target.querySelectorAll('[aria-invalid]').forEach(clearFieldError);
+});
 
 let bufferTimer = null;
 
@@ -59,70 +165,70 @@ function waitRandomBuffer() {
     });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+    const page = document.body.dataset.page;
+    applyAccountUI();
     if (currentUser) {
-        const userControls = document.getElementById('user-controls');
-        if (userControls) userControls.classList.add('hidden');
-
-        const loggedInControls = document.getElementById('logged-in-controls');
-        if (loggedInControls) loggedInControls.classList.remove('hidden');
-
-        const logoutPill = document.getElementById('logout-pill-btn');
-        if (logoutPill) logoutPill.classList.remove('hidden');
-
-        const welcomeMsg = document.getElementById('welcome-msg');
-        if (welcomeMsg) welcomeMsg.innerText = `Welcome, ${currentUser}`;
-
-        const adminBtn = document.getElementById('btn-admin');
-        const fileBtn = document.getElementById('btn-file-case');
-        const prosBtn = document.getElementById('btn-prosecutor');
-
-        if (isAdmin && adminBtn) {
-            adminBtn.classList.remove('hidden');
-            if (fileBtn) fileBtn.classList.add('hidden');
-            if (prosBtn) prosBtn.classList.add('hidden');
-        } else {
-            if (adminBtn) adminBtn.classList.add('hidden');
-            if (fileBtn) fileBtn.classList.remove('hidden');
-            if (prosBtn) prosBtn.classList.remove('hidden');
-        }
-
-        if (!window.location.pathname.includes('file-case.html')) {
-            loadMyCases(false);
-        }
+        if (!isProsecutor) loadMyCases(false);
+        const chatWith = new URLSearchParams(location.search).get('chat');
+        if (chatWith && document.getElementById('messages-section')) openChat(chatWith, new URLSearchParams(location.search).get('name') || chatWith);
     } else {
-        // If not logged in and on the file-case page, redirect back
-        if (window.location.pathname.includes('file-case.html')) {
-            alert("You must be logged in to file a case.");
-            window.location.href = 'index.html';
+        // file-case.html and prosecutors.html need an account
+        if (page === 'file-case' || page === 'prosecutors') {
+            await showNotice({ title: 'Please log in first', message: 'You need an account to use this page.', ok: 'Go to login' });
+            window.location.href = 'index.html#login';
+            return;
         }
     }
+
+    if (page === 'prosecutors') loadUserCasesAndProsecutors();
+    if (page === 'admin') {
+        if (!isAdmin) {
+            await showNotice({ title: 'Department access only', message: 'Log in with a department ID to open this dashboard.' });
+            window.location.href = 'index.html';
+            return;
+        }
+        loadAllCases();
+    }
+    if (location.hash.startsWith('#rights-') && document.getElementById('rights-section')) showSection('rights-section');
+    if (location.hash === '#login' && !currentUser) showModal('login-modal');
 });
 
 function showModal(id) {
-    document.getElementById(id).classList.remove('hidden');
+    document.getElementById(id).showModal();
 }
 
 function hideModal(id) {
-    document.getElementById(id).classList.add('hidden');
+    document.getElementById(id).close();
 }
 
 function showSection(sectionId) {
     const sections = document.querySelectorAll('.content-section');
     sections.forEach(s => s.classList.add('hidden'));
 
+    if (sectionId !== 'messages-section') closeChat();
     const target = document.getElementById(sectionId);
     if (target) {
         target.classList.remove('hidden');
     }
 
-    const mainContent = document.querySelector('.main-content-area');
-    if (mainContent) {
-        mainContent.classList.toggle('no-shift-on-expand', sectionId === 'prosecutors-section');
-    }
+    document.querySelectorAll('.menu-item').forEach(item => {
+        const isActive = item.dataset.section === sectionId;
+        item.classList.toggle('active', isActive);
+        if (isActive) item.setAttribute('aria-current', 'page');
+        else item.removeAttribute('aria-current');
+    });
 
-    if (sectionId === 'my-cases-section') {
+    if (sectionId === 'rights-section') {
+        loadRights();
+    } else if (sectionId === 'my-cases-section') {
         loadMyCases(true);
+    } else if (sectionId === 'profile-section') {
+        loadProfile();
+    } else if (sectionId === 'messages-section') {
+        loadChats();
+    } else if (sectionId === 'lawyer-cases-section') {
+        loadLawyerCases();
     } else if (sectionId === 'prosecutors-section') {
         loadUserCasesAndProsecutors();
     } else if (sectionId === 'admin-section') {
@@ -140,7 +246,7 @@ function showResult(boxId, message, isError = false) {
 
 async function checkCaseStatus() {
     const progressId = document.getElementById('progress-id-input').value.trim();
-    if (!progressId) return alert('Please enter a Progress ID');
+    if (!progressId) return showNotice({ title: 'Enter a Progress ID', message: 'It starts with PG- and was shown when the case was filed.' });
 
     const btn = document.querySelector('.search-btn');
     const oldText = btn.innerText;
@@ -148,12 +254,11 @@ async function checkCaseStatus() {
 
     try {
         await waitRandomBuffer();
-        const response = await fetch(`/api/case-status/${progressId}`);
-        const data = await response.json();
+        const data = await api(`/case-status/${encodeURIComponent(progressId)}`);
 
         if (data.success) {
-            let hearingStr = data.next_hearing_date ? `<br><strong>Next Hearing:</strong> <span style="font-size:1.1rem; color:var(--primary-color);">${data.next_hearing_date}</span>` : '';
-            showResult('status-result', `<strong>Case Phase Status:</strong> <span style="font-size:1.1rem; color:var(--text-color);">${data.status}</span>${hearingStr}<br><br><small style="color: #475569;">(Only the status phase is visible. Description details remain hidden for unauthorized users)</small>`);
+            let hearingStr = data.next_hearing_date ? `<br><strong>Next Hearing:</strong> <span>${data.next_hearing_date}</span>` : '';
+            showResult('status-result', `<strong>Case Phase Status:</strong> <span>${data.status}</span>${hearingStr}<br><br><small>(Only the status phase is visible. Description details remain hidden for unauthorized users)</small>`);
         } else {
             showResult('status-result', `${data.message}`, true);
         }
@@ -166,8 +271,8 @@ async function checkCaseStatus() {
 
 async function checkCaseDetails() {
     const progressId = document.getElementById('secure-progress-id-input').value.trim();
-    if (!progressId) return alert('Please enter your Progress ID');
-    if (!currentUser) return alert('You must be logged in to view details');
+    if (!progressId) return showNotice({ title: 'Enter a Progress ID', message: 'It starts with PG- and was shown when the case was filed.' });
+    if (!currentUser) return showNotice({ title: 'Please log in first', message: 'Case details are only visible to the person who filed the case.' });
 
     const btn = document.querySelectorAll('.search-btn')[1];
     const oldText = btn.innerText;
@@ -175,11 +280,10 @@ async function checkCaseDetails() {
 
     try {
         await waitRandomBuffer();
-        const response = await fetch(`/api/case-details/${progressId}/${currentUser}`);
-        const data = await response.json();
+        const data = await api(`/case-details/${encodeURIComponent(progressId)}`);
 
         if (data.success) {
-            showResult('details-result', `<strong>Case Description Details:</strong><br><br><div style="background: rgba(0,0,0,0.03); padding: 15px; border-radius: 8px; border-left: 3px solid var(--primary-color);">${data.description.replace(/\n/g, '<br>')}</div>`);
+            showResult('details-result', `<strong>Case Description Details:</strong><br><br><div class="detail-block">${esc(data.description).replace(/\n/g, '<br>')}</div>`);
         } else {
             showResult('details-result', `<strong>Access Denied</strong><br>${data.message}`, true);
         }
@@ -196,18 +300,15 @@ async function handleLogin(e) {
     const password = document.getElementById('login-password').value;
 
     try {
-        const response = await fetch('/api/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ userid, password })
-        });
-        const data = await response.json();
+        const data = await api('/login', { userid, password });
 
         if (data.success) {
             currentUser = data.userid;
             isAdmin = data.is_admin;
+            isProsecutor = Boolean(data.is_prosecutor);
             localStorage.setItem('currentUser', currentUser);
             localStorage.setItem('isAdmin', isAdmin);
+            localStorage.setItem('isProsecutor', isProsecutor);
 
             hideModal('login-modal');
 
@@ -216,31 +317,20 @@ async function handleLogin(e) {
                 return;
             }
 
-            document.getElementById('user-controls').classList.add('hidden');
-            document.getElementById('logged-in-controls').classList.remove('hidden');
-            const logoutPill = document.getElementById('logout-pill-btn');
-            if (logoutPill) logoutPill.classList.remove('hidden');
-            const welcomeMsg = document.getElementById('welcome-msg');
-            if (welcomeMsg) welcomeMsg.innerText = `Welcome, ${currentUser}`;
-
-            const fileBtn = document.getElementById('btn-file-case');
-            const prosBtn = document.getElementById('btn-prosecutor');
-            if (fileBtn) fileBtn.classList.remove('hidden');
-            if (prosBtn) prosBtn.classList.remove('hidden');
+            applyAccountUI();
 
             document.getElementById('login-form').reset();
 
             document.getElementById('status-result').classList.add('hidden');
             document.getElementById('details-result').classList.add('hidden');
 
-            if (!window.location.pathname.includes('file-case.html')) {
-                loadMyCases();
-            }
+            if (isProsecutor) showSection('profile-section');
+            else loadMyCases();
         } else {
-            alert(data.message || 'Login Failed');
+            showNotice({ title: 'Login failed', message: data.message });
         }
     } catch (err) {
-        alert('Server Error');
+        showNotice({ title: 'Could not reach the server', message: 'Check your connection and try again.' });
     }
 }
 
@@ -254,44 +344,55 @@ async function handleRegister(e) {
     const age = Number(document.getElementById('reg-age').value);
     const location = document.getElementById('reg-location').value.trim();
     const password = document.getElementById('reg-password').value;
+    const submitBtn = e.target.querySelector('[type="submit"]');
+    submitBtn.disabled = true;
 
     try {
-        const response = await fetch('/api/register', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ userid, aadhar_number, email, phone, gender, age, location, password })
-        });
-        const data = await response.json();
+        const data = await api('/register', { userid, aadhar_number, email, phone, gender, age, location, password });
 
         if (data.success) {
-            alert('Registration successful! You can now log in.');
+            e.target.reset();
             hideModal('register-modal');
+            await showNotice({
+                kind: 'success',
+                title: 'Your account is successfully created',
+                message: 'Taking you to the login page',
+                ok: 'Go to login',
+                autoClose: 3000
+            });
             showModal('login-modal');
-            document.getElementById('register-form').reset();
             document.getElementById('login-userid').value = userid;
+            document.getElementById('login-password').focus();
         } else {
-            alert(data.message || 'Registration Failed');
+            showNotice({ title: 'Account not created', message: data.message });
         }
     } catch (err) {
-        alert('Server Error');
+        showNotice({ title: 'Could not reach the server', message: 'Check your connection and try again.' });
+    } finally {
+        submitBtn.disabled = false;
     }
 }
 
 function logout() {
+    api('/logout', {}).catch(() => {}); // the page logs out even when offline
+    clearAccount();
+}
+
+function clearAccount() {
     currentUser = null;
     isAdmin = false;
+    isProsecutor = false;
+    selectedCaseId = '';
     localStorage.removeItem('currentUser');
     localStorage.removeItem('isAdmin');
+    localStorage.removeItem('isProsecutor');
 
-    const userControls = document.getElementById('user-controls');
-    if (userControls) userControls.classList.remove('hidden');
-
-    const loggedInControls = document.getElementById('logged-in-controls');
-    if (loggedInControls) loggedInControls.classList.add('hidden');
-
-    const logoutPill = document.getElementById('logout-pill-btn');
-    if (logoutPill) logoutPill.classList.add('hidden');
-
+    closeChat();
+    applyAccountUI();
+    document.getElementById('profile-form')?.reset();
+    lawyerCases = [];
+    document.getElementById('lawyer-cases-list')?.replaceChildren();
+    document.getElementById('calendar-grid')?.replaceChildren();
     showSection('default-section');
 
     const secureProgressInput = document.getElementById('secure-progress-id-input');
@@ -304,18 +405,20 @@ function logout() {
     if (myCasesList) myCasesList.innerHTML = '';
 }
 
-function getCaseTintClass(category) {
-    const cat = (category || '').toLowerCase();
-    if (cat.includes('domestic') || cat.includes('family') || cat.includes('civil')) {
-        return 'case-tint-domestic';
-    }
-    if (cat.includes('corporate') || cat.includes('business')) {
-        return 'case-tint-corporate';
-    }
-    if (cat.includes('crim')) {
-        return 'case-tint-criminal';
-    }
+// Case categories and lawyer specialties share these groups.
+// '' means no single specialty covers it (Other), so every lawyer is shown.
+function getLawGroup(text) {
+    const t = (text || '').toLowerCase();
+    if (/domestic|family|civil/.test(t)) return 'domestic';
+    if (/corporate|business/.test(t)) return 'corporate';
+    if (/crim|missing/.test(t)) return 'criminal';
+    if (/accident/.test(t)) return 'accident';
     return '';
+}
+
+function getCaseTintClass(category) {
+    const group = getLawGroup(category);
+    return group && `case-tint-${group}`;
 }
 
 async function loadMyCases(showBuffer = false) {
@@ -326,8 +429,7 @@ async function loadMyCases(showBuffer = false) {
 
     try {
         if (showBuffer) await waitRandomBuffer();
-        const response = await fetch(`/api/my-cases/${currentUser}`);
-        const data = await response.json();
+        const data = await api('/my-cases');
 
         if (data.success) {
             if (data.cases.length === 0) {
@@ -337,20 +439,25 @@ async function loadMyCases(showBuffer = false) {
 
             let htmlString = '';
             data.cases.forEach(c => {
-                let hearingStr = c.next_hearing_date ? `<strong>Next Hearing:</strong> <span style="color:var(--primary-color);">${c.next_hearing_date}</span><br>` : '';
-                let prosStr = c.prosecutor_id ? `<strong>Prosecutor ID:</strong> <span style="color:var(--text-color);">${c.prosecutor_id}</span><br>` : '';
+                let hearingStr = c.next_hearing_date ? `<strong>Next Hearing:</strong> <span>${c.next_hearing_date}</span><br>` : '';
+                let prosStr = c.prosecutor_id ? `<strong>Lawyer:</strong> ${esc(c.prosecutor_name || c.prosecutor_id)}<br>` : '';
+                if (c.agreed_cost) prosStr += `<strong>Cost:</strong> ${rupees(c.agreed_cost)} (${paymentLabel(c)})<br>`;
                 const tintClass = getCaseTintClass(c.category);
                 htmlString += `
-                    <div class="result-box ${tintClass}" style="margin-bottom: 15px;">
+                    <div class="result-box ${tintClass}">
                         <strong>Case ID:</strong> ${c.case_id} <br>
-                        <strong>Progress ID:</strong> <span style="color:var(--text-color);">${c.progress_id}</span><br>
-                        <strong>Category:</strong> ${c.category || 'Other'} <br>
+                        <strong>Progress ID:</strong> <span>${c.progress_id}</span><br>
+                        <strong>Category:</strong> ${esc(c.category || 'Other')} <br>
                         <strong>Status Phase:</strong> ${c.status} <br>
                         ${hearingStr}
                         ${prosStr}
-                        <hr style="border-color: rgba(0,0,0,0.1); margin: 10px 0;">
+                        <br>
                         <strong>Description Details:</strong><br>
-                        <small style="color:#475569;">${c.description.replace(/\n/g, '<br>')}</small>
+                        <small>${esc(c.description).replace(/\n/g, '<br>')}</small>
+                        ${c.prosecutor_id ? `<div class="card-actions">
+                            <button type="button" class="btn btn-small btn-quiet" data-id="${esc(c.prosecutor_id)}" data-name="${esc(c.prosecutor_name || c.prosecutor_id)}" onclick="openChat(this.dataset.id, this.dataset.name)">${icon('speech')}Message lawyer</button>
+                            ${c.agreed_cost && c.payment_status !== 'paid' ? `<button type="button" class="btn btn-small" data-id="${esc(c.case_id)}" onclick="payForCase(this.dataset.id)">${icon('card')}Pay ${rupees(c.agreed_cost)}</button>` : ''}
+                        </div>` : ''}
                     </div>
                 `;
             });
@@ -367,7 +474,7 @@ async function submitNewCase(e) {
     e.preventDefault();
 
     if (!currentUser) {
-        alert("You must be logged in.");
+        showNotice({ title: 'Please log in first', message: 'You need an account to file a case.' });
         return;
     }
 
@@ -377,7 +484,6 @@ async function submitNewCase(e) {
     btn.disabled = true;
 
     const payload = {
-        userid: currentUser,
         category: document.getElementById('fc-category').value,
         victim_name: document.getElementById('fc-victim').value.trim(),
         phone_number: document.getElementById('fc-phone').value.trim(),
@@ -386,19 +492,16 @@ async function submitNewCase(e) {
     };
 
     try {
-        const response = await fetch('/api/file-case', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-        const data = await response.json();
+        const data = await api('/file-case', payload);
 
         if (data.success) {
             document.getElementById('file-case-form').reset();
+            selectedCaseId = data.case_id;
             showResult('new-case-result', `<strong>Case Filed Successfully!</strong><br><br>
-            Your Unique Case ID: <span style="color:var(--primary-color); font-weight:bold;">${data.case_id}</span><br>
-            Your Tracking Progress ID: <span style="color:var(--text-color); font-weight:bold;">${data.progress_id}</span><br><br>
-            <small>Please save these IDs. They will not be shown again.</small>`);
+            Your Unique Case ID: <span>${data.case_id}</span><br>
+            Your Tracking Progress ID: <span>${data.progress_id}</span><br><br>
+            <small>You can find both IDs again under My Filed Cases.</small>
+            <a class="btn full-width" href="prosecutors.html?case=${data.case_id}" onclick="return openLawyers()">${icon('lawyer')}Find a lawyer for this case</a>`);
             loadMyCases();
         } else {
             showResult('new-case-result', `${data.message}`, true);
@@ -415,7 +518,7 @@ function toggleWhyProject() {
     const pill = document.getElementById('why-project-pill');
     if (!pill) return;
     const isOpen = pill.classList.toggle('open');
-    pill.setAttribute('aria-expanded', String(isOpen));
+    document.getElementById('why-project-toggle').setAttribute('aria-expanded', String(isOpen));
     const content = pill.querySelector('.why-project-content');
     if (content) content.setAttribute('aria-hidden', String(!isOpen));
 }
@@ -469,16 +572,12 @@ function toggleSidebar() {
     const sidebar = document.getElementById('sidebar');
     const stack = document.getElementById('sidebar-stack');
     const toggleBtn = document.getElementById('sidebar-toggle-btn');
-    const bgAnim = document.querySelector('.background-animation');
     const mainContent = document.querySelector('.main-content-area');
     if (sidebar) {
         sidebar.classList.toggle('collapsed');
         const isCollapsed = sidebar.classList.contains('collapsed');
         if (stack) {
             stack.classList.toggle('collapsed-stack', isCollapsed);
-        }
-        if (bgAnim) {
-            bgAnim.classList.toggle('expanded', !isCollapsed);
         }
         if (mainContent) {
             mainContent.classList.toggle('sidebar-expanded', !isCollapsed);
@@ -490,65 +589,59 @@ function toggleSidebar() {
     }
 }
 
-// Cursor Y-axis light refraction & glow on the left glassmorphic navbar (minimised only)
-(function initNavbarLightRefraction() {
-    let rafId = null;
-    let lastY = window.innerHeight * 0.5;
-    let lastX = window.innerWidth * 0.5;
+// Open the whole menu when the cursor comes near the left edge, close it when the cursor leaves.
+// Only crossing the line acts, so the Jai Hind button and keyboard can still open or close it.
+(function initMenuProximity() {
+    const NEAR_PX = 28; // how close to the menu counts as near
+    const stack = document.getElementById('sidebar-stack');
+    if (!stack) return;
+    let wasNear = false;
 
-    function updateLight() {
-        rafId = null;
-        if (window.innerWidth <= 768) return;
-        const sidebar = document.getElementById('sidebar');
-        const bgAnim = document.querySelector('.background-animation');
-        if (!sidebar || !sidebar.classList.contains('collapsed')) return;
-
-        const rect = sidebar.getBoundingClientRect();
-        if (rect.height <= 0) return;
-
-        const relY = lastY - rect.top;
-        const clampedY = Math.max(-40, Math.min(rect.height + 40, relY));
-        const yNorm = Math.max(0, Math.min(1, relY / rect.height));
-
-        // 2D distance from cursor to the navbar pill bounding box
-        const dx = Math.max(rect.left - lastX, 0, lastX - rect.right);
-        const dy = Math.max(rect.top - lastY, 0, lastY - rect.bottom);
-        const dist = Math.hypot(dx, dy);
-
-        // Nonlinear proximity ramp: brighter when close, subtle when far
-        const proximity = Math.max(0, 1 - dist / 460);
-        const boosted = Math.pow(proximity, 1.5);
-        const glowStrength = 0.22 + boosted * 1.45;
-        const bgIntensity = 0.2 + boosted * 0.95;
-
-        sidebar.style.setProperty('--cursor-y', `${clampedY.toFixed(1)}px`);
-        sidebar.style.setProperty('--cursor-y-norm', yNorm.toFixed(3));
-        sidebar.style.setProperty('--glow-strength', glowStrength.toFixed(3));
-
-        if (bgAnim) {
-            bgAnim.style.setProperty('--bg-glow-intensity', bgIntensity.toFixed(3));
-        }
-        document.documentElement.style.setProperty('--bg-glow-intensity', bgIntensity.toFixed(3));
+    // Brighten each option by how close the cursor is to it
+    const BRIGHTEN_PX = 180; // distance at which an option starts to brighten
+    const options = stack.querySelectorAll('.menu-item');
+    let frame = 0;
+    function brighten(x, y) {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+            // Measure everything first, then write, so the browser lays out only once
+            const values = [...options].map(option => {
+                const r = option.getBoundingClientRect();
+                const distance = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom));
+                return Math.max(0, 1 - distance / BRIGHTEN_PX);
+            });
+            options.forEach((option, i) => option.style.setProperty('--near', values[i].toFixed(2)));
+        });
     }
 
-    window.addEventListener('mousemove', (e) => {
-        lastX = e.clientX;
-        lastY = e.clientY;
-        if (!rafId) {
-            rafId = requestAnimationFrame(updateLight);
-        }
-    }, { passive: true });
+    function update(near) {
+        const collapsed = stack.classList.contains('collapsed-stack');
+        if (near !== wasNear && near === collapsed) toggleSidebar();
+        wasNear = near;
+    }
 
-    document.addEventListener('mouseleave', () => {
-        const sidebar = document.getElementById('sidebar');
-        const bgAnim = document.querySelector('.background-animation');
-        if (sidebar && sidebar.classList.contains('collapsed')) {
-            sidebar.style.setProperty('--glow-strength', '0.22');
-        }
-        if (bgAnim) {
-            bgAnim.style.setProperty('--bg-glow-intensity', '0.2');
-        }
-        document.documentElement.style.setProperty('--bg-glow-intensity', '0.2');
+    document.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || window.innerWidth <= 768) return;
+        brighten(e.clientX, e.clientY);
+        // Fixed widths from style.css, so the line doesn't move during the animation
+        const menuRight = stack.offsetLeft + (stack.classList.contains('collapsed-stack') ? 68 : 276);
+        update(e.clientX <= menuRight + NEAR_PX);
+    });
+    // Tabbing into the options opens the menu so their names show; tabbing out closes it
+    let openedByFocus = false;
+    document.getElementById('sidebar').addEventListener('focusin', (e) => {
+        if (window.innerWidth <= 768 || !e.target.matches(':focus-visible') || !stack.classList.contains('collapsed-stack')) return;
+        openedByFocus = true;
+        toggleSidebar();
+    });
+    stack.addEventListener('focusout', (e) => {
+        if (!openedByFocus || stack.contains(e.relatedTarget)) return;
+        openedByFocus = false;
+        if (!stack.classList.contains('collapsed-stack')) toggleSidebar();
+    });
+    document.documentElement.addEventListener('mouseleave', () => {
+        brighten(Infinity, 0);
+        if (window.innerWidth > 768) update(false);
     });
 })();
 
@@ -556,6 +649,46 @@ function toggleSidebar() {
 // Embedded Prosecutor Recruitment & Admin Dashboard Logic
 // =========================================================
 let allProsecutorsData = [];
+let userCases = [];
+
+const STATUS_LABELS = { available: 'Available', busy: 'Busy', unavailable: 'Not available' };
+
+function statusBadge(status) {
+    return `<span class="lawyer-status is-${status}">${STATUS_LABELS[status]}</span>`;
+}
+let selectedCaseId = new URLSearchParams(location.search).get('case') || '';
+
+// In the portal, switch section. On file-case.html, let the link open prosecutors.html.
+function openLawyers() {
+    if (!document.getElementById('prosecutors-section')) return true;
+    showSection('prosecutors-section');
+    return false;
+}
+
+function onCaseSelected() {
+    selectedCaseId = document.getElementById('user-cases-select').value;
+    const chosen = userCases.find(c => c.case_id === selectedCaseId);
+    const group = getLawGroup(chosen?.category);
+    // Fall back to everyone when no lawyer of that type is listed yet
+    const hasMatch = allProsecutorsData.some(p => getLawGroup(p.specialty) === group);
+    document.getElementById('pros-type').value = group && hasMatch ? group : 'all';
+    filterAndRenderProsecutors();
+}
+
+function showAllLawyers() {
+    document.getElementById('pros-type').value = 'all';
+    filterAndRenderProsecutors();
+}
+
+function updateMatchRow(typeFilter, count) {
+    const text = document.getElementById('pros-match');
+    if (!text) return;
+    const chosen = userCases.find(c => c.case_id === selectedCaseId);
+    const type = { criminal: 'criminal ', domestic: 'family and civil ', corporate: 'corporate ', accident: 'accident ' }[typeFilter] || '';
+    const suffix = chosen ? ` for case ${chosen.case_id} (${chosen.category || 'Other'})` : '';
+    text.textContent = `${count} ${type}${count === 1 ? 'lawyer' : 'lawyers'}${suffix}`;
+    document.getElementById('pros-show-all').classList.toggle('hidden', typeFilter === 'all');
+}
 
 function updateCostLabel() {
     const slider = document.getElementById('pros-cost-range');
@@ -589,6 +722,8 @@ function resetProsecutorFilters() {
     filterAndRenderProsecutors(true);
 }
 
+const LAW_ICONS = { criminal: 'scale', domestic: 'people', corporate: 'building', accident: 'injury' };
+
 async function filterAndRenderProsecutors(withBuffer = false) {
     const prosList = document.getElementById('prosecutors-list');
     if (!prosList) return;
@@ -608,7 +743,7 @@ async function filterAndRenderProsecutors(withBuffer = false) {
 
     let filtered = allProsecutorsData.filter(p => {
         if (search && !(p.name || '').toLowerCase().includes(search)) return false;
-        if (typeFilter !== 'all' && p.specialty !== typeFilter) return false;
+        if (typeFilter !== 'all' && getLawGroup(p.specialty) !== typeFilter) return false;
         if (genderFilter !== 'all' && (p.gender || '').toLowerCase() !== genderFilter.toLowerCase()) return false;
         if (placeFilter !== 'all') {
             const place = p.state ? `${p.city}, ${p.state}` : (p.city || '');
@@ -638,43 +773,41 @@ async function filterAndRenderProsecutors(withBuffer = false) {
         countBadge.innerText = `${filtered.length} found`;
     }
 
+    updateMatchRow(typeFilter, filtered.length);
+
     if (filtered.length === 0) {
-        prosList.innerHTML = '<div class="result-box" style="grid-column: 1 / -1;">No prosecutors match your filters.</div>';
+        prosList.innerHTML = `<div class="result-box">${search ? `No lawyer named "${esc(search)}" here.` : 'No lawyers match your filters.'}${typeFilter === 'all' ? '' : ' Try "Show all lawyers".'}</div>`;
         return;
     }
 
     let html = '';
     filtered.forEach(p => {
-        const spec = (p.specialty || '').toLowerCase();
-        let tagClass = '';
-        let cardTint = '';
-        if (spec.includes('domestic') || spec.includes('family') || spec.includes('civil')) {
-            tagClass = 'tag-domestic';
-            cardTint = 'case-tint-domestic';
-        } else if (spec.includes('corporate') || spec.includes('business')) {
-            tagClass = 'tag-corporate';
-            cardTint = 'case-tint-corporate';
-        } else if (spec.includes('crim')) {
-            tagClass = 'tag-criminal';
-            cardTint = 'case-tint-criminal';
-        }
+        const group = getLawGroup(p.specialty);
 
-        const metaParts = [];
-        if (p.gender) metaParts.push(p.gender);
-        if (p.city && p.state) metaParts.push(`${p.city}, ${p.state}`);
-        if (p.rating) metaParts.push(`★ ${p.rating}/5`);
-        if (p.typical_case_cost_inr) metaParts.push(`₹${Number(p.typical_case_cost_inr).toLocaleString('en-IN')}`);
-        const metaLine = metaParts.length ? `<p style="font-size: 0.78rem; color: #94a3b8; margin-top: 4px;">${metaParts.join(' &middot; ')}</p>` : '';
+        const place = [p.city, p.state].filter(Boolean).join(', ');
 
         html += `
-            <div class="prosecutor-card ${cardTint}">
-                <div class="prosecutor-info">
-                    <h3>${p.name}</h3>
-                    <p>Experience: <strong>${p.experience}</strong></p>
-                    ${metaLine}
-                    <span class="specialty-badge ${tagClass}">${p.specialty}</span>
+            <div class="prosecutor-card">
+                <div class="prosecutor-head">
+                    <span class="rights-icon">${icon(LAW_ICONS[group] || 'profile')}</span>
+                    <div>
+                        <h3>${esc(p.name)}</h3>
+                        <p>${esc(p.specialty)}</p>
+                    </div>
                 </div>
-                <button class="btn btn-primary" onclick="recruitProsecutor('${p.id}')">Recruit for Case</button>
+                <div class="prosecutor-info">
+                    <p>${[p.experience && `${p.experience} experience`, p.gender].filter(Boolean).map(esc).join(' &middot; ')}</p>
+                    ${place ? `<p>${esc(place)}</p>` : ''}
+                    ${p.rating ? `<p>Rated ${esc(p.rating)}/5</p>` : ''}
+                </div>
+                <div class="prosecutor-terms">
+                    <strong>${p.typical_case_cost_inr ? rupees(p.typical_case_cost_inr) : 'Cost not set'}</strong>
+                    ${statusBadge(p.availability)}
+                </div>
+                <div class="card-actions">
+                    <button type="button" class="btn btn-quiet" data-id="${esc(p.id)}" data-name="${esc(p.name)}" onclick="openChat(this.dataset.id, this.dataset.name)">${icon('speech')}Message</button>
+                    <button type="button" class="btn" ${p.availability === 'unavailable' ? 'disabled' : ''} onclick="recruitProsecutor('${esc(p.id)}')">Hire</button>
+                </div>
             </div>
         `;
     });
@@ -685,12 +818,11 @@ async function loadUserCasesAndProsecutors() {
     if (!currentUser) return;
     try {
         await waitRandomBuffer();
-        const caseRes = await fetch(`/api/my-cases/${currentUser}`);
-        const caseData = await caseRes.json();
+        const caseData = await api('/my-cases');
 
         const selectElement = document.getElementById('user-cases-select');
         if (selectElement && caseData.success) {
-            const userCasesData = caseData.cases;
+            const userCasesData = userCases = caseData.cases;
             if (userCasesData.length === 0) {
                 selectElement.innerHTML = '<option value="">No filed cases found. File a case first.</option>';
                 selectElement.disabled = true;
@@ -703,14 +835,15 @@ async function loadUserCasesAndProsecutors() {
                     option.innerText = `Case ID: ${c.case_id} (${c.category || 'Other'}) - ${c.status}`;
                     selectElement.appendChild(option);
                 });
+                if (userCases.some(c => c.case_id === selectedCaseId)) selectElement.value = selectedCaseId;
             }
         }
 
-        const prosRes = await fetch('/api/prosecutors');
-        const prosData = await prosRes.json();
+        const prosData = await api('/prosecutors');
 
         if (prosData.success) {
-            allProsecutorsData = prosData.prosecutors || [];
+            // Lawyers appear once they have filled in their profile
+            allProsecutorsData = (prosData.prosecutors || []).filter(p => p.profile_complete !== false);
 
             // Populate unique places dropdown
             const placeSelect = document.getElementById('pros-place');
@@ -721,7 +854,7 @@ async function loadUserCasesAndProsecutors() {
                         .filter(Boolean)
                 )).sort();
                 placeSelect.innerHTML = '<option value="all">All Places</option>' +
-                    places.map(pl => `<option value="${pl}">${pl}</option>`).join('');
+                    places.map(pl => `<option value="${esc(pl)}">${esc(pl)}</option>`).join('');
             }
 
             // Configure cost slider bounds from dataset
@@ -732,16 +865,19 @@ async function loadUserCasesAndProsecutors() {
                     const minC = Math.min(...costs);
                     const maxC = Math.max(...costs);
                     costSlider.min = minC;
-                    costSlider.max = maxC;
-                    costSlider.value = maxC;
+                    // Round up to a full step, or the slider would stop below the highest cost
+                    costSlider.max = minC + Math.ceil((maxC - minC) / costSlider.step) * costSlider.step;
+                    costSlider.value = costSlider.max;
                     updateCostLabel();
                 }
             }
 
-            filterAndRenderProsecutors(false);
+            if (selectedCaseId) onCaseSelected();
+            else filterAndRenderProsecutors(false);
         }
     } catch (e) {
         console.error(e);
+        showNotice({ title: 'Could not reach the server', message: 'Check your connection and try again.' });
     }
 }
 
@@ -750,31 +886,377 @@ async function recruitProsecutor(prosecutorId) {
     const caseId = selectElement ? selectElement.value : '';
 
     if (!caseId) {
-        alert("Please select a case from the dropdown first before recruiting.");
+        showNotice({ title: 'Select a case first', message: 'Choose which case this lawyer should take, then recruit them.' });
         return;
     }
 
-    if (!confirm(`Are you sure you want to recruit this prosecutor for Case ID ${caseId}?`)) return;
+    const lawyer = allProsecutorsData.find(p => p.id === prosecutorId);
+    const accepted = await showNotice({
+        kind: 'confirm',
+        title: `Hire ${lawyer?.name || 'this lawyer'}?`,
+        message: `They will be assigned to case ${caseId}.${lawyer?.typical_case_cost_inr ? ` Their cost is ${rupees(lawyer.typical_case_cost_inr)}.` : ''}${lawyer?.availability === 'busy' ? ' They are busy right now, so replies may take longer.' : ''}`,
+        ok: 'Hire',
+        cancel: 'Cancel'
+    });
+    if (!accepted) return;
 
     try {
-        const response = await fetch('/api/assign-prosecutor', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
+        const data = await api('/assign-prosecutor', {
                 case_id: caseId,
-                prosecutor_id: prosecutorId,
-                userid: currentUser
-            })
-        });
-        const data = await response.json();
+                prosecutor_id: prosecutorId
+            });
         if (data.success) {
-            showResult('hire-result', `<strong>Prosecutor Assigned!</strong><br><br>${data.message}`);
+            const payNow = await showNotice({
+                kind: 'success',
+                title: 'Lawyer hired',
+                message: `${lawyer?.name || 'Your lawyer'} is assigned to case ${caseId}.${data.agreed_cost ? ' You can also pay later from My Filed Cases.' : ''}`,
+                ok: data.agreed_cost ? `Pay ${rupees(data.agreed_cost)}` : 'OK',
+                cancel: data.agreed_cost ? 'Pay later' : ''
+            });
+            if (payNow && data.agreed_cost) await payForCase(caseId);
             loadMyCases();
         } else {
-            showResult('hire-result', data.message || 'Assignment failed', true);
+            showNotice({ title: 'Lawyer not hired', message: data.message });
         }
     } catch (e) {
-        showResult('hire-result', 'Connection Error', true);
+        showNotice({ title: 'Could not reach the server', message: 'Check your connection and try again.' });
+    }
+}
+
+// ---------- Lawyer's own profile ----------
+const PROFILE_FIELDS = ['name', 'gender', 'experience_years', 'city', 'state', 'typical_case_cost_inr'];
+
+async function loadProfile() {
+    try {
+        const data = await api('/prosecutor-profile');
+        if (!data.success) throw new Error(data.message);
+        const p = data.profile;
+        document.getElementById('profile-specialty').textContent = p.specialty;
+        document.getElementById('profile-status').textContent = p.profile_complete
+            ? 'Your profile is visible to clients.'
+            : 'Clients will see you once you fill in and save these details.';
+        PROFILE_FIELDS.forEach(f => { document.getElementById(`profile-${f}`).value = p[f] ?? ''; });
+        document.querySelector(`[name="availability"][value="${p.availability}"]`).checked = true;
+    } catch (err) {
+        showNotice({ title: 'Could not load your profile', message: err.message });
+    }
+}
+
+// Saves as soon as a status is picked
+async function setAvailability(input) {
+    const label = STATUS_LABELS[input.value];
+    const note = document.getElementById('availability-note');
+    try {
+        const data = await api('/prosecutor-availability', { availability: input.value });
+        if (!data.success) throw new Error(data.message);
+        note.textContent = `Clients now see you as: ${label}.`;
+    } catch (err) {
+        note.textContent = '';
+        await showNotice({ title: 'Status not changed', message: 'Check your connection and try again.' });
+        loadProfile();
+    }
+}
+
+async function saveProfile(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('[type="submit"]');
+    btn.disabled = true;
+    const profile = {};
+    PROFILE_FIELDS.forEach(f => { profile[f] = document.getElementById(`profile-${f}`).value.trim(); });
+    try {
+        const data = await api('/prosecutor-profile', profile);
+        if (data.success) {
+            loadProfile();
+            showNotice({ kind: 'success', title: 'Profile saved', message: 'Clients can now find and recruit you.' });
+        } else {
+            showNotice({ title: 'Profile not saved', message: data.message });
+        }
+    } catch (err) {
+        showNotice({ title: 'Could not reach the server', message: 'Check your connection and try again.' });
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+// ---------- Lawyer's cases and hearing calendar ----------
+let lawyerCases = [];
+let calendarMonth = new Date();
+let calendarDay = ''; // 'YYYY-MM-DD' when a day is picked, '' for all cases
+
+// Hearing dates are stored as plain 'YYYY-MM-DD', so build and compare them as text (no timezone shifts)
+function dayKey(year, month, day) {
+    return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function todayKey() {
+    const now = new Date();
+    return dayKey(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+function formatDay(key) {
+    const [y, m, d] = key.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function casesOn(key) {
+    return lawyerCases.filter(c => c.next_hearing_date === key);
+}
+
+async function loadLawyerCases() {
+    const list = document.getElementById('lawyer-cases-list');
+    list.innerHTML = '<p>Loading your cases...</p>';
+    try {
+        const data = await api('/prosecutor-cases');
+        if (!data.success) throw new Error(data.message);
+        // Soonest hearing first, cases without a date last
+        lawyerCases = data.cases.sort((a, b) => (a.next_hearing_date || '9999').localeCompare(b.next_hearing_date || '9999'));
+        calendarMonth = new Date();
+        calendarDay = '';
+        renderCalendar();
+        renderLawyerCases();
+    } catch (err) {
+        console.error(err);
+        list.innerHTML = '<div class="result-box error">Could not load your cases. Check your connection and open this page again.</div>';
+    }
+}
+
+function renderCalendar() {
+    const year = calendarMonth.getFullYear();
+    const month = calendarMonth.getMonth();
+    document.getElementById('calendar-title').textContent = calendarMonth.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+
+    const cells = Array(new Date(year, month, 1).getDay()).fill('<td></td>');
+    const lastDay = new Date(year, month + 1, 0).getDate();
+    for (let day = 1; day <= lastDay; day++) {
+        const key = dayKey(year, month, day);
+        const count = casesOn(key).length;
+        const today = key === todayKey() ? ' aria-current="date"' : '';
+        cells.push(count
+            ? `<td><button type="button" class="calendar-day" onclick="pickDay('${key}')" aria-pressed="${key === calendarDay}"${today} aria-label="${formatDay(key)}, ${count} ${count === 1 ? 'hearing' : 'hearings'}">${day}<small>${count} ${count === 1 ? 'case' : 'cases'}</small></button></td>`
+            : `<td><span class="calendar-day"${today}>${day}</span></td>`);
+    }
+    while (cells.length % 7) cells.push('<td></td>');
+    let rows = '';
+    for (let i = 0; i < cells.length; i += 7) rows += `<tr>${cells.slice(i, i + 7).join('')}</tr>`;
+    document.getElementById('calendar-grid').innerHTML = rows;
+
+    const next = lawyerCases.find(c => c.next_hearing_date >= todayKey() && c.status !== 'Closed');
+    const undated = lawyerCases.filter(c => !c.next_hearing_date && c.status !== 'Closed').length;
+    document.getElementById('calendar-summary').textContent =
+        (next ? `Next hearing: ${formatDay(next.next_hearing_date)}, case ${next.case_id}.` : 'No upcoming hearings.')
+        + (undated ? ` ${undated} ${undated === 1 ? 'case has' : 'cases have'} no hearing date yet.` : '');
+}
+
+function moveCalendar(step) {
+    calendarMonth = step ? new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + step, 1) : new Date();
+    renderCalendar();
+}
+
+function pickDay(key) {
+    calendarDay = key === calendarDay ? '' : key;
+    renderCalendar();
+    renderLawyerCases();
+    // Redrawing replaced the button, so give keyboard users their place back
+    document.querySelector(`.calendar-day[onclick*="${key}"]`)?.focus();
+}
+
+function renderLawyerCases() {
+    const shown = calendarDay ? casesOn(calendarDay) : lawyerCases;
+    document.getElementById('lawyer-cases-count').textContent =
+        `${shown.length} ${shown.length === 1 ? 'case' : 'cases'}${calendarDay ? ` on ${formatDay(calendarDay)}` : ''}`;
+    document.getElementById('lawyer-cases-all').classList.toggle('hidden', !calendarDay);
+    document.getElementById('lawyer-cases-list').innerHTML = shown.map(c => `
+        <article class="case-card ${getCaseTintClass(c.category)}">
+            <div class="case-header">
+                <div>
+                    <h4>Case ID: ${esc(c.case_id)}</h4>
+                    <small>Progress ID: ${esc(c.progress_id)} | Client: ${esc(c.owner_userid)}</small>
+                </div>
+                <span class="status-badge bg-${esc(c.status)}">${esc(c.status)}</span>
+            </div>
+            ${c.agreed_cost ? `<strong>Your cost:</strong> ${rupees(c.agreed_cost)} (${paymentLabel(c)})<br>` : ''}
+            <strong>Next hearing:</strong> ${c.next_hearing_date ? esc(formatDay(c.next_hearing_date)) : 'Not scheduled yet'}
+            <div class="detail-block">${esc(c.description).replace(/\n/g, '<br>')}</div>
+        </article>`).join('')
+        || '<div class="result-box">No cases yet. A case appears here when a client recruits you.</div>';
+}
+
+// ---------- Payment (Razorpay Checkout) ----------
+function loadCheckout() {
+    if (window.Razorpay) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+        script.onload = resolve;
+        script.onerror = () => { script.remove(); reject(new Error('Could not open the payment window')); };
+        document.head.appendChild(script);
+    });
+}
+
+// Stands in for Razorpay while no keys are set. It never asks for card or UPI details.
+function openTestCheckout(order, caseId) {
+    return new Promise(resolve => {
+        const dialog = document.createElement('dialog');
+        dialog.setAttribute('aria-labelledby', 'test-pay-title');
+        dialog.innerHTML = `
+            <div class="dialog-header">
+                <h2 id="test-pay-title">Test checkout</h2>
+                <button type="button" class="btn-icon" aria-label="Close">${icon('close')}</button>
+            </div>
+            <p class="test-pay-note">This is a test. No real money moves, so no card or UPI details are needed.</p>
+            <p class="test-pay-amount">${rupees(order.amount / 100)}</p>
+            <p class="subtitle">${esc(order.lawyer)}, case ${esc(caseId)}</p>
+            <form>
+                <fieldset class="availability pay-methods">
+                    <legend>Pay with</legend>
+                    ${['UPI', 'Card', 'Net banking'].map((name, i) => `<label><input type="radio" name="method" ${i ? '' : 'checked'}><span class="lawyer-status">${name}</span></label>`).join('')}
+                </fieldset>
+                <button type="submit" class="btn full-width" value="success">Pay ${rupees(order.amount / 100)} (test)</button>
+                <button type="submit" class="btn btn-quiet full-width" value="declined">Try a failed payment</button>
+            </form>`;
+        let result = null;
+        dialog.querySelector('.btn-icon').addEventListener('click', () => dialog.close());
+        dialog.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            result = { razorpay_order_id: order.order_id, test_result: e.submitter.value };
+            dialog.querySelectorAll('form button').forEach(b => { b.disabled = true; });
+            e.submitter.textContent = 'Processing...';
+            setTimeout(() => dialog.close(), 1200);
+        });
+        dialog.addEventListener('close', () => { dialog.remove(); resolve(result); });
+        document.body.appendChild(dialog);
+        dialog.showModal();
+    });
+}
+
+// "paid", "paid, test" or "not paid yet"
+function paymentLabel(c) {
+    if (c.payment_status !== 'paid') return 'not paid yet';
+    return c.payment_test ? 'paid, test' : 'paid';
+}
+
+async function payForCase(caseId) {
+    try {
+        const order = await api('/payments/order', { case_id: caseId });
+        if (!order.success) return showNotice({ title: 'Payment not started', message: order.message });
+        if (!order.test) await loadCheckout();
+        // Resolves with the signed result, or null when the client closes the window
+        const result = order.test ? await openTestCheckout(order, caseId) : await new Promise(resolve => new Razorpay({
+            key: order.key,
+            order_id: order.order_id,
+            amount: order.amount,
+            currency: 'INR',
+            name: 'Prosecutor Now',
+            description: `${order.lawyer}, case ${caseId}`,
+            handler: resolve,
+            modal: { ondismiss: () => resolve(null) }
+        }).open());
+        if (!result) return showNotice({ title: 'Payment not completed', message: 'You can pay later from My Filed Cases.' });
+        const paid = await api('/payments/verify', result);
+        await (paid.success
+            ? showNotice({ kind: 'success', title: order.test ? 'Test payment successful' : 'Payment successful', message: `${rupees(order.amount / 100)} ${order.test ? 'marked as paid' : 'paid'} for case ${caseId}.${order.test ? ' No real money was charged.' : ''}` })
+            : showNotice({ title: order.test ? 'Payment declined' : 'Payment not confirmed yet', message: paid.message }));
+    } catch (err) {
+        console.error(err);
+        await showNotice({ title: 'Payment problem', message: 'Check My Filed Cases before trying again. If it says paid, the payment went through.' });
+    } finally {
+        loadMyCases();
+    }
+}
+
+// ---------- Messages ----------
+// ponytail: polls every 5 seconds while a chat is open, switch to live updates if traffic grows
+const CHAT_POLL_MS = 5000;
+let chatWith = '';
+let chatLastAt = 0;
+let chatTimer = null;
+
+function closeChat() {
+    clearInterval(chatTimer);
+    chatTimer = null;
+    chatWith = '';
+    document.getElementById('chat-panel')?.classList.add('hidden');
+}
+
+async function loadChats() {
+    const list = document.getElementById('chat-list');
+    try {
+        const data = await api('/chats');
+        if (!data.success) throw new Error(data.message);
+        list.innerHTML = data.chats.map(c => `
+            <button type="button" class="chat-item" aria-pressed="${c.other === chatWith}" data-id="${esc(c.other)}" data-name="${esc(c.name)}" onclick="openChat(this.dataset.id, this.dataset.name)">
+                <strong>${esc(c.name)}</strong>${c.unread && c.other !== chatWith ? '<span class="chat-new">New</span>' : ''}
+                <span class="chat-preview">${esc(c.last_text)}</span>
+            </button>`).join('')
+            || `<p class="subtitle">${isProsecutor ? 'Messages from clients appear here.' : 'No messages yet. Open Recruit Prosecutor and press Message on a lawyer.'}</p>`;
+    } catch (err) {
+        console.error(err);
+        list.innerHTML = '<p class="subtitle">Could not load your messages. Open this page again.</p>';
+    }
+}
+
+async function openChat(other, name) {
+    if (!document.getElementById('messages-section')) {
+        window.location.href = `index.html?chat=${encodeURIComponent(other)}&name=${encodeURIComponent(name)}`;
+        return;
+    }
+    clearInterval(chatTimer);
+    chatWith = other;
+    chatLastAt = 0;
+    if (document.getElementById('messages-section').classList.contains('hidden')) showSection('messages-section');
+    document.getElementById('chat-title').textContent = name;
+    document.getElementById('chat-log').innerHTML = '<p class="subtitle">Say hello and describe what you need help with.</p>';
+    document.getElementById('chat-panel').classList.remove('hidden');
+    chatTimer = setInterval(() => { if (!document.hidden) refreshChat(); }, CHAT_POLL_MS);
+    await refreshChat();
+    loadChats();
+    document.getElementById('chat-text').focus();
+}
+
+async function refreshChat() {
+    const other = chatWith;
+    try {
+        const data = await api(`/chats/${encodeURIComponent(other)}?after=${chatLastAt}`);
+        if (data.success && other === chatWith) addMessages(data.messages);
+    } catch (err) {
+        console.error(err); // the next poll tries again
+    }
+}
+
+function addMessages(messages) {
+    const fresh = messages.filter(m => m.at > chatLastAt);
+    if (!fresh.length) return;
+    const log = document.getElementById('chat-log');
+    if (!chatLastAt) log.replaceChildren();
+    fresh.forEach(m => {
+        const bubble = document.createElement('p');
+        bubble.className = `chat-bubble ${m.from === currentUser ? 'mine' : ''}`;
+        bubble.textContent = m.text;
+        const time = document.createElement('small');
+        time.textContent = new Date(m.at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+        bubble.append(time);
+        log.append(bubble);
+        chatLastAt = m.at;
+    });
+    log.scrollTop = log.scrollHeight;
+}
+
+async function sendMessage(e) {
+    e.preventDefault();
+    const input = document.getElementById('chat-text');
+    const btn = e.target.querySelector('[type="submit"]');
+    btn.disabled = true;
+    try {
+        const data = await api(`/chats/${encodeURIComponent(chatWith)}`, { text: input.value });
+        if (!data.success) return showNotice({ title: 'Message not sent', message: data.message });
+        input.value = '';
+        await refreshChat(); // also picks up anything that arrived meanwhile, in order
+        loadChats();
+    } catch (err) {
+        showNotice({ title: 'Message not sent', message: 'Check your connection and try again.' });
+    } finally {
+        btn.disabled = false;
+        input.focus();
     }
 }
 
@@ -791,8 +1273,7 @@ async function loadAllCases() {
     container.innerHTML = '<p>Loading cases...</p>';
     try {
         await waitRandomBuffer();
-        const res = await fetch('/api/all-cases');
-        const data = await res.json();
+        const data = await api('/all-cases');
         if (data.success) {
             allAdminCases = data.cases;
             renderCases();
@@ -841,23 +1322,23 @@ async function renderCases(withBuffer = false) {
             <div class="case-card ${tintClass}">
                 <div class="case-header">
                     <div>
-                        <h3 style="margin:0 0 5px 0; color: var(--primary-color);">Case ID: ${c.case_id}</h3>
-                        <small style="color: #94a3b8;">Progress ID: <strong>${c.progress_id}</strong> | Category: <strong>${c.category || 'N/A'}</strong></small><br>
-                        <small style="color: #94a3b8;">Filed On: ${formattedDate} | Owner: ${c.owner_userid}</small>
+                        <h3>Case ID: ${c.case_id}</h3>
+                        <small>Progress ID: <strong>${c.progress_id}</strong> | Category: <strong>${esc(c.category || 'N/A')}</strong></small><br>
+                        <small>Filed On: ${formattedDate} | Owner: ${esc(c.owner_userid)}</small>
                     </div>
                     <span class="status-badge bg-${c.status}">${c.status}</span>
                 </div>
-                <div style="color: var(--text-color); font-size: 0.95rem; margin-bottom: 10px;">
-                    ${c.description.replace(/\n/g, '<br>')}
+                <div>
+                    ${esc(c.description).replace(/\n/g, '<br>')}
                 </div>
                 <div class="update-bar">
-                    <select id="status-select-${c.case_id}" class="custom-select" style="max-width:150px; padding: 10px;">
+                    <select id="status-select-${c.case_id}" aria-label="Status for case ${c.case_id}" class="custom-select">
                         <option value="Beginning" ${c.status === 'Beginning' ? 'selected' : ''}>Beginning</option>
                         <option value="Hearing" ${c.status === 'Hearing' ? 'selected' : ''}>Hearing</option>
                         <option value="Closed" ${c.status === 'Closed' ? 'selected' : ''}>Closed</option>
                     </select>
-                    <input type="date" id="date-select-${c.case_id}" class="custom-select" style="max-width:170px; padding: 10px;" value="${c.next_hearing_date || ''}" title="Next Hearing Date">
-                    <button class="btn btn-success" style="padding: 10px 18px;" onclick="updateScale('${c.case_id}')">Update Status</button>
+                    <input type="date" id="date-select-${c.case_id}" class="custom-select" value="${c.next_hearing_date || ''}" aria-label="Next hearing date for case ${c.case_id}">
+                    <button class="btn btn-success" onclick="updateScale('${c.case_id}')">Update Status</button>
                 </div>
             </div>
         `;
@@ -870,19 +1351,14 @@ async function updateScale(caseId) {
     const newStatus = document.getElementById(`status-select-${caseId}`).value;
     const newDate = document.getElementById(`date-select-${caseId}`).value;
     try {
-        const res = await fetch('/api/update-case-status', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ case_id: caseId, status: newStatus, next_hearing_date: newDate })
-        });
-        const data = await res.json();
+        const data = await api('/update-case-status', { case_id: caseId, status: newStatus, next_hearing_date: newDate });
         if (data.success) {
-            alert('Status officially updated!');
+            await showNotice({ kind: 'success', title: 'Case status updated', message: `Case ${caseId} is now ${newStatus}.` });
             loadAllCases();
         } else {
-            alert(data.message || 'Update failed');
+            showNotice({ title: 'Status not updated', message: data.message });
         }
     } catch (e) {
-        alert('Error communicating with server');
+        showNotice({ title: 'Could not reach the server', message: 'Check your connection and try again.' });
     }
 }

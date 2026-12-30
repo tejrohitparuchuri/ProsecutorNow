@@ -4,172 +4,771 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prosecutor Now - Know Your Rights</title>
+    <title>Know your rights in India: self defence, arrest, cyber crime</title>
+    <meta name="description" content="Plain-language guide to your legal rights in India: self defence, free speech, protest, arrest, harassment and cyber crime, with the law that applies and what to do.">
+    <meta name="theme-color" content="#121212">
+    <link rel="canonical" href="https://ptr-prosecutor-now.web.app/rights.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Prosecutor Now">
+    <meta property="og:title" content="Know your rights in India: self defence, arrest, cyber crime">
+    <meta property="og:description" content="Plain-language guide to your legal rights in India: self defence, free speech, protest, arrest, harassment and cyber crime, with the law that applies and what to do.">
+    <meta property="og:url" content="https://ptr-prosecutor-now.web.app/rights.html">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/svg+xml" href="svgs/favicon.svg">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        .rights-container {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .rights-card {
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid var(--glass-border);
-            padding: 25px;
-            border-radius: 8px;
-            border-left: 4px solid var(--primary-color);
-        }
-
-        .rights-card h3 {
-            margin-top: 0;
-            color: var(--primary-color);
-            font-size: 1.3rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .rights-card p {
-            color: var(--text-color);
-            line-height: 1.6;
-            margin-bottom: 15px;
-        }
-
-        .limitations {
-            background: rgba(239, 68, 68, 0.1);
-            padding: 15px;
-            border-radius: 6px;
-            border-left: 3px solid var(--danger-color);
-        }
-
-        .limitations h4 {
-            margin-top: 0;
-            color: #ef4444;
-            margin-bottom: 8px;
-        }
-
-        .limitations ul {
-            margin: 0;
-            padding-left: 20px;
-            color: var(--text-color);
-        }
-
-        .limitations li {
-            margin-bottom: 5px;
-            line-height: 1.4;
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Know Your Rights",
+  "description": "Plain-language guide to your legal rights in India: self defence, free speech, protest, arrest, harassment and cyber crime, with the law that applies and what to do.",
+  "url": "https://ptr-prosecutor-now.web.app/rights.html",
+  "mainEntityOfPage": "https://ptr-prosecutor-now.web.app/rights.html",
+  "inLanguage": "en-IN",
+  "author": {
+    "@type": "Organization",
+    "@id": "https://ptr-prosecutor-now.web.app/#org",
+    "name": "Prosecutor Now",
+    "url": "https://ptr-prosecutor-now.web.app/",
+    "logo": "https://ptr-prosecutor-now.web.app/svgs/favicon.svg"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://ptr-prosecutor-now.web.app/#org",
+    "name": "Prosecutor Now",
+    "url": "https://ptr-prosecutor-now.web.app/",
+    "logo": "https://ptr-prosecutor-now.web.app/svgs/favicon.svg"
+  },
+  "about": [
+    "Right of private defense",
+    "Freedom of speech and expression",
+    "Right to assemble and protest",
+    "Rights during arrest and detention",
+    "Harassment and assault",
+    "Cyber crime"
+  ]
+}
+    </script>
 </head>
 
-<body>
-    <div class="background-animation"></div>
-    <div class="glass-container header">
-        <h1>eCourts &middot; Human Rights Guide</h1>
-        <div class="user-controls">
-            <button class="btn-back" onclick="window.location.href='index.html'">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M19 12H5"/>
-                    <polyline points="12 19 5 12 12 5"/>
-                </svg>
-                <span>Back Home</span>
-            </button>
+<body data-page="rights">
+    <header class="panel header">
+        <strong>eCourts &middot; Legal Awareness</strong>
+        <a class="btn-back" href="index.html"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg><span>Back home</span></a>
+    </header>
+
+    <main class="panel main-content">
+        <h1>Know Your Rights</h1>
+        <p class="subtitle">Understand your legal rights, explore real-life situations and discover what the law allows you to do. Choose a category to get started.</p>
+
+        <div id="rights-explorer">
+            <section id="rights-home" data-view>
+                <h2 tabindex="-1">Explore Legal Sectors</h2>
+                <p class="subtitle">Select a category to discover your legal rights and protections.</p>
+                <div class="rights-grid">
+                    <a class="rights-card" href="#rights-self">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#shield"/></svg></span>
+                        <span class="rights-card-text"><strong>Self Defence</strong><span>Physical attacks, threats and protection of yourself or others.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-speech">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#speech"/></svg></span>
+                        <span class="rights-card-text"><strong>Freedom of Speech</strong><span>Expression, online speech, defamation and public opinions.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-protest">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#megaphone"/></svg></span>
+                        <span class="rights-card-text"><strong>Protests &amp; Assembly</strong><span>Public demonstrations, peaceful gatherings and protests.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-arrest">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#scale"/></svg></span>
+                        <span class="rights-card-text"><strong>Arrest &amp; Detention</strong><span>Police interaction, arrest procedures and custody rights.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-harassment">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#siren"/></svg></span>
+                        <span class="rights-card-text"><strong>Harassment &amp; Assault</strong><span>Threats, stalking, intimidation and physical violence.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-cyber">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#laptop"/></svg></span>
+                        <span class="rights-card-text"><strong>Cyber Crimes</strong><span>Online fraud, identity theft and cyber harassment.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                </div>
+            </section>
+
+            <section id="rights-self" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li aria-current="page">Self Defence</li></ol></nav>
+                <a class="btn btn-small" href="#rights-home"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to sectors</a>
+                <h2 tabindex="-1">Self Defence</h2>
+                <p class="subtitle">Select the situation that best describes your experience.</p>
+                <div class="rights-grid">
+                    <a class="rights-card" href="#rights-self-1">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#shield-alert"/></svg></span>
+                        <span class="rights-card-text"><strong>Someone physically attacked me</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-self-2">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#warning"/></svg></span>
+                        <span class="rights-card-text"><strong>Someone is threatening to attack me</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-self-3">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#house"/></svg></span>
+                        <span class="rights-card-text"><strong>Someone illegally entered my property</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-self-4">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#people"/></svg></span>
+                        <span class="rights-card-text"><strong>I protected another person from an attack</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                </div>
+            </section>
+
+            <article id="rights-self-1" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-self">Self Defence</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-self"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Someone physically attacked me</h2>
+                <p>The law recognises the right of private defence of your own body and the body of another person.</p>
+                <div class="law-box">
+                    <strong>BNS Sections 34–40</strong>
+                    <span>Bharatiya Nyaya Sanhita, 2023</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Defensive force within the legal limits may be protected.</li>
+                    <li>Excessive force may result in criminal liability.</li>
+                    <li>The right generally exists while a reasonable apprehension of danger continues.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Move to a safe location.</li>
+                    <li>Seek medical assistance if injured.</li>
+                    <li>Preserve photographs, recordings and witness details.</li>
+                    <li>Report the incident to the police.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>Private defence is subject to statutory limitations. It does not give an unrestricted right to retaliate.</p>
+                </div>
+            </article>
+
+            <article id="rights-self-2" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-self">Self Defence</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-self"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Someone is threatening to attack me</h2>
+                <p>Threatening conduct may amount to criminal intimidation depending on the nature and intention of the threat.</p>
+                <div class="law-box">
+                    <strong>BNS Sections 351–352, where applicable</strong>
+                    <span>Bharatiya Nyaya Sanhita, 2023</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Criminal intimidation may attract punishment.</li>
+                    <li>The circumstances and evidence determine the applicable offence.</li>
+                    <li>An imminent threat may also be relevant to private defence.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Avoid confrontation.</li>
+                    <li>Preserve messages and evidence.</li>
+                    <li>Inform the police about credible threats.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>Not every unpleasant statement constitutes criminal intimidation.</p>
+                </div>
+            </article>
+
+            <article id="rights-self-3" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-self">Self Defence</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-self"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Someone illegally entered my property</h2>
+                <p>The law addresses criminal trespass and house-trespass, including aggravated circumstances.</p>
+                <div class="law-box">
+                    <strong>BNS Sections 329–333</strong>
+                    <span>Bharatiya Nyaya Sanhita, 2023</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Criminal trespass may attract imprisonment or a fine.</li>
+                    <li>Aggravated forms of house-trespass can attract more serious punishment.</li>
+                    <li>Private defence of property is subject to specific statutory conditions.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Avoid physically confronting the intruder.</li>
+                    <li>Contact the police.</li>
+                    <li>Preserve CCTV footage and evidence.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>Property defence does not automatically permit the use of lethal force.</p>
+                </div>
+            </article>
+
+            <article id="rights-self-4" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-self">Self Defence</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-self"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">I protected another person from an attack</h2>
+                <p>The right of private defence can extend to protecting another person's body in appropriate circumstances.</p>
+                <div class="law-box">
+                    <strong>BNS Sections 34–44</strong>
+                    <span>Bharatiya Nyaya Sanhita, 2023</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Defensive action may be legally protected.</li>
+                    <li>The nature and seriousness of the threat matter.</li>
+                    <li>Force beyond the permitted limits may create criminal liability.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Ensure the victim reaches safety.</li>
+                    <li>Arrange medical assistance.</li>
+                    <li>Preserve evidence and witness information.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>The legal limits of private defence continue to apply when protecting another person.</p>
+                </div>
+            </article>
+
+            <section id="rights-speech" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li aria-current="page">Freedom of Speech</li></ol></nav>
+                <a class="btn btn-small" href="#rights-home"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to sectors</a>
+                <h2 tabindex="-1">Freedom of Speech</h2>
+                <p class="subtitle">Select the situation that best describes your experience.</p>
+                <div class="rights-grid">
+                    <a class="rights-card" href="#rights-speech-1">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#speech"/></svg></span>
+                        <span class="rights-card-text"><strong>Someone is threatening me for expressing my opinion</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-speech-2">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#megaphone"/></svg></span>
+                        <span class="rights-card-text"><strong>Someone is spreading false statements about me</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-speech-3">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#globe"/></svg></span>
+                        <span class="rights-card-text"><strong>Someone is posting abusive content online</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                </div>
+            </section>
+
+            <article id="rights-speech-1" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-speech">Freedom of Speech</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-speech"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Someone is threatening me for expressing my opinion</h2>
+                <p>Citizens have freedom of speech and expression, subject to reasonable restrictions under Article 19(2).</p>
+                <div class="law-box">
+                    <strong>Article 19(1)(a) and Article 19(2)</strong>
+                    <span>Constitution of India</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Lawful expression is constitutionally protected.</li>
+                    <li>Threats may independently amount to criminal intimidation.</li>
+                    <li>Restrictions must fall within constitutionally permitted grounds.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Preserve threatening messages.</li>
+                    <li>Document the incident.</li>
+                    <li>Approach the police if threats are credible.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>Freedom of speech is not absolute.</p>
+                </div>
+            </article>
+
+            <article id="rights-speech-2" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-speech">Freedom of Speech</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-speech"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Someone is spreading false statements about me</h2>
+                <p>Defamation law addresses imputations made or published with the intention or knowledge of harming someone's reputation, subject to statutory exceptions.</p>
+                <div class="law-box">
+                    <strong>BNS Section 356</strong>
+                    <span>Bharatiya Nyaya Sanhita, 2023</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Criminal defamation proceedings may be possible.</li>
+                    <li>Civil remedies may also be available.</li>
+                    <li>Truth and statutory exceptions must be considered.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Preserve the original publication.</li>
+                    <li>Collect evidence of its circulation.</li>
+                    <li>Consider appropriate legal proceedings.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>A negative or critical statement does not automatically constitute defamation.</p>
+                </div>
+            </article>
+
+            <article id="rights-speech-3" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-speech">Freedom of Speech</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-speech"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Someone is posting abusive content online</h2>
+                <p>Online conduct may attract different provisions depending on whether it involves threats, stalking, impersonation or other prohibited conduct.</p>
+                <div class="law-box">
+                    <strong>Depends on the content and circumstances</strong>
+                    <span>BNS / Information Technology Act, 2000</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Applicable criminal provisions may be invoked.</li>
+                    <li>Certain content may be reported to the platform.</li>
+                    <li>Cybercrime reporting may be appropriate.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Capture screenshots with timestamps.</li>
+                    <li>Preserve account and message details.</li>
+                    <li>Report at cybercrime.gov.in where applicable.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>General offensive language is not automatically a criminal offence.</p>
+                </div>
+            </article>
+
+            <section id="rights-protest" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li aria-current="page">Protests &amp; Assembly</li></ol></nav>
+                <a class="btn btn-small" href="#rights-home"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to sectors</a>
+                <h2 tabindex="-1">Protests &amp; Assembly</h2>
+                <p class="subtitle">Select the situation that best describes your experience.</p>
+                <div class="rights-grid">
+                    <a class="rights-card" href="#rights-protest-1">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#megaphone"/></svg></span>
+                        <span class="rights-card-text"><strong>Police stopped my peaceful protest</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-protest-2">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#ban"/></svg></span>
+                        <span class="rights-card-text"><strong>My protest was declared unlawful</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-protest-3">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#building"/></svg></span>
+                        <span class="rights-card-text"><strong>Protestors damaged public property</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                </div>
+            </section>
+
+            <article id="rights-protest-1" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-protest">Protests &amp; Assembly</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-protest"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Police stopped my peaceful protest</h2>
+                <p>Citizens have the right to assemble peacefully and without arms, subject to reasonable restrictions.</p>
+                <div class="law-box">
+                    <strong>Article 19(1)(b) and Article 19(3)</strong>
+                    <span>Constitution of India</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Restrictions must have a lawful basis.</li>
+                    <li>Applicable permissions and prohibitory orders must be considered.</li>
+                    <li>Unlawful assemblies may attract criminal consequences.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Ask for the applicable restriction or order.</li>
+                    <li>Remain peaceful and avoid confrontation.</li>
+                    <li>Consult a lawyer if your rights have been violated.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>The right to protest does not guarantee permission to occupy every public space.</p>
+                </div>
+            </article>
+
+            <article id="rights-protest-2" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-protest">Protests &amp; Assembly</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-protest"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">My protest was declared unlawful</h2>
+                <p>The law addresses unlawful assemblies and orders made to prevent immediate danger or public disturbance.</p>
+                <div class="law-box">
+                    <strong>BNS Sections 189–191; BNSS Section 163</strong>
+                    <span>BNS and BNSS, 2023</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Participation in an unlawful assembly can attract criminal liability.</li>
+                    <li>Failure to comply with a valid order may attract additional consequences.</li>
+                    <li>The validity and applicability of the order depend on the facts.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Obtain information about the order.</li>
+                    <li>Follow lawful dispersal directions.</li>
+                    <li>Challenge an unlawful order through legal channels.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>Section 163 BNSS replaced the former Section 144 CrPC.</p>
+                </div>
+            </article>
+
+            <article id="rights-protest-3" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-protest">Protests &amp; Assembly</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-protest"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Protestors damaged public property</h2>
+                <p>Intentional damage to public property can result in criminal prosecution under applicable legislation.</p>
+                <div class="law-box">
+                    <strong>Prevention of Damage to Public Property Act, 1984</strong>
+                    <span>Central legislation</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Criminal prosecution may follow.</li>
+                    <li>Liability depends on the person's conduct and evidence.</li>
+                    <li>Additional offences may apply depending on the circumstances.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Avoid participating in violence.</li>
+                    <li>Preserve relevant evidence.</li>
+                    <li>Seek legal assistance if implicated.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>Peaceful protest and destruction of property are legally distinct.</p>
+                </div>
+            </article>
+
+            <section id="rights-arrest" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li aria-current="page">Arrest &amp; Detention</li></ol></nav>
+                <a class="btn btn-small" href="#rights-home"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to sectors</a>
+                <h2 tabindex="-1">Arrest &amp; Detention</h2>
+                <p class="subtitle">Select the situation that best describes your experience.</p>
+                <div class="rights-grid">
+                    <a class="rights-card" href="#rights-arrest-1">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#officer"/></svg></span>
+                        <span class="rights-card-text"><strong>Police arrested me without telling me why</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-arrest-2">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#clock"/></svg></span>
+                        <span class="rights-card-text"><strong>Police are keeping me for more than 24 hours</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-arrest-3">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#scale"/></svg></span>
+                        <span class="rights-card-text"><strong>Police are refusing to let me contact a lawyer</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                </div>
+            </section>
+
+            <article id="rights-arrest-1" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-arrest">Arrest &amp; Detention</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-arrest"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Police arrested me without telling me why</h2>
+                <p>An arrested person must be informed of the grounds of arrest and has constitutional protections.</p>
+                <div class="law-box">
+                    <strong>Article 22(1); BNSS Section 47</strong>
+                    <span>Constitution of India and BNSS</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Failure to comply with applicable safeguards may be challenged.</li>
+                    <li>The legality of arrest can be examined by a court.</li>
+                    <li>Other procedural safeguards may apply.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Ask clearly for the grounds of arrest.</li>
+                    <li>Request access to legal counsel.</li>
+                    <li>Inform a family member or nominated person.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>Different arrest situations may have additional procedural requirements.</p>
+                </div>
+            </article>
+
+            <article id="rights-arrest-2" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-arrest">Arrest &amp; Detention</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-arrest"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Police are keeping me for more than 24 hours</h2>
+                <p>An arrested person must generally be produced before a Magistrate within 24 hours, excluding necessary journey time.</p>
+                <div class="law-box">
+                    <strong>Article 22(2); BNSS Section 58</strong>
+                    <span>Constitution of India and BNSS</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Continued detention without required judicial authorisation may be unlawful.</li>
+                    <li>A Magistrate decides matters relating to remand.</li>
+                    <li>Special statutory exceptions may apply.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Contact a lawyer immediately.</li>
+                    <li>Ask about judicial remand proceedings.</li>
+                    <li>Have a family member seek legal assistance.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>The 24-hour rule does not mean every detention automatically ends after 24 hours; lawful judicial remand may follow.</p>
+                </div>
+            </article>
+
+            <article id="rights-arrest-3" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-arrest">Arrest &amp; Detention</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-arrest"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Police are refusing to let me contact a lawyer</h2>
+                <p>An arrested person has the right to consult an advocate of their choice during interrogation, subject to applicable law.</p>
+                <div class="law-box">
+                    <strong>Article 22(1); BNSS Section 38</strong>
+                    <span>Constitution of India and BNSS</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Violation of applicable safeguards can be raised before a court.</li>
+                    <li>Legal assistance can help protect procedural rights.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Request an advocate.</li>
+                    <li>Inform the Magistrate about denial of access.</li>
+                    <li>Contact legal aid if necessary.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>The right to legal consultation does not necessarily mean the lawyer must be present throughout every moment of interrogation.</p>
+                </div>
+            </article>
+
+            <section id="rights-harassment" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li aria-current="page">Harassment &amp; Assault</li></ol></nav>
+                <a class="btn btn-small" href="#rights-home"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to sectors</a>
+                <h2 tabindex="-1">Harassment &amp; Assault</h2>
+                <p class="subtitle">Select the situation that best describes your experience.</p>
+                <div class="rights-grid">
+                    <a class="rights-card" href="#rights-harassment-1">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#injury"/></svg></span>
+                        <span class="rights-card-text"><strong>Someone physically assaulted me</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-harassment-2">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#eye"/></svg></span>
+                        <span class="rights-card-text"><strong>Someone is stalking me</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-harassment-3">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#warning"/></svg></span>
+                        <span class="rights-card-text"><strong>Someone is threatening to harm me</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                </div>
+            </section>
+
+            <article id="rights-harassment-1" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-harassment">Harassment &amp; Assault</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-harassment"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Someone physically assaulted me</h2>
+                <p>The BNS addresses voluntarily causing hurt and assault or criminal force.</p>
+                <div class="law-box">
+                    <strong>BNS Sections 115 and 131, depending on facts</strong>
+                    <span>Bharatiya Nyaya Sanhita, 2023</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Criminal prosecution may follow.</li>
+                    <li>Punishment depends on the specific offence and circumstances.</li>
+                    <li>More serious injuries may attract other provisions.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Seek immediate medical attention.</li>
+                    <li>Obtain medical documentation.</li>
+                    <li>Report the incident to the police.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>The precise section depends on the injury and circumstances.</p>
+                </div>
+            </article>
+
+            <article id="rights-harassment-2" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-harassment">Harassment &amp; Assault</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-harassment"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Someone is stalking me</h2>
+                <p>The law criminalises specified forms of stalking, including repeated unwanted following or contact despite clear indications of disinterest.</p>
+                <div class="law-box">
+                    <strong>BNS Section 78</strong>
+                    <span>Bharatiya Nyaya Sanhita, 2023</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Stalking may attract criminal punishment.</li>
+                    <li>The law provides specific exceptions.</li>
+                    <li>Evidence of repeated conduct can be important.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Preserve messages and call records.</li>
+                    <li>Record dates and details of incidents.</li>
+                    <li>Approach the police.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>The statutory offence has specific requirements and exceptions.</p>
+                </div>
+            </article>
+
+            <article id="rights-harassment-3" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-harassment">Harassment &amp; Assault</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-harassment"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Someone is threatening to harm me</h2>
+                <p>Criminal intimidation and intentional insult may apply depending on the person's words, intention and surrounding circumstances.</p>
+                <div class="law-box">
+                    <strong>BNS Sections 351–352, as applicable</strong>
+                    <span>Bharatiya Nyaya Sanhita, 2023</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Criminal intimidation may attract punishment.</li>
+                    <li>Aggravated threats may receive more serious treatment.</li>
+                    <li>Evidence and context are relevant.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Save messages and other evidence.</li>
+                    <li>Avoid direct confrontation.</li>
+                    <li>Report credible threats.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>Not every argument or insult constitutes a criminal offence.</p>
+                </div>
+            </article>
+
+            <section id="rights-cyber" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li aria-current="page">Cyber Crimes</li></ol></nav>
+                <a class="btn btn-small" href="#rights-home"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to sectors</a>
+                <h2 tabindex="-1">Cyber Crimes</h2>
+                <p class="subtitle">Select the situation that best describes your experience.</p>
+                <div class="rights-grid">
+                    <a class="rights-card" href="#rights-cyber-1">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#card"/></svg></span>
+                        <span class="rights-card-text"><strong>Someone cheated me online</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-cyber-2">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#lock"/></svg></span>
+                        <span class="rights-card-text"><strong>Someone hacked my account</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                    <a class="rights-card" href="#rights-cyber-3">
+                        <span class="rights-icon"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#impersonate"/></svg></span>
+                        <span class="rights-card-text"><strong>Someone is impersonating me online</strong><span>Explore your legal rights and available remedies.</span></span>
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg>
+                    </a>
+                </div>
+            </section>
+
+            <article id="rights-cyber-1" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-cyber">Cyber Crimes</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-cyber"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Someone cheated me online</h2>
+                <p>Online cheating and impersonation through computer resources may attract criminal provisions.</p>
+                <div class="law-box">
+                    <strong>BNS Section 318; IT Act Section 66D, where applicable</strong>
+                    <span>BNS and Information Technology Act</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Criminal investigation may follow.</li>
+                    <li>Financial recovery depends on circumstances and timely reporting.</li>
+                    <li>Banking and cybercrime procedures may help limit losses.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Immediately contact your bank.</li>
+                    <li>Call India's cybercrime helpline 1930.</li>
+                    <li>Report at cybercrime.gov.in.</li>
+                    <li>Preserve transaction IDs and screenshots.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>Report financial cyber fraud as soon as possible.</p>
+                </div>
+            </article>
+
+            <article id="rights-cyber-2" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-cyber">Cyber Crimes</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-cyber"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Someone hacked my account</h2>
+                <p>Unauthorised access to computer systems and related conduct may attract liability under the IT Act.</p>
+                <div class="law-box">
+                    <strong>IT Act Sections 43 and 66, where applicable</strong>
+                    <span>Information Technology Act, 2000</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Civil compensation may be available in appropriate cases.</li>
+                    <li>Criminal prosecution may apply where the required elements are established.</li>
+                    <li>Additional offences may apply depending on the conduct.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Secure your email and accounts.</li>
+                    <li>Reset passwords and enable two-factor authentication.</li>
+                    <li>Preserve login alerts and evidence.</li>
+                    <li>Report the incident.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>The exact legal provision depends on the nature of the unauthorised access.</p>
+                </div>
+            </article>
+
+            <article id="rights-cyber-3" class="rights-details" data-view>
+                <nav aria-label="Breadcrumb"><ol class="rights-crumbs"><li><a href="#rights-home">All rights</a></li><li><a href="#rights-cyber">Cyber Crimes</a></li><li aria-current="page">Legal details</li></ol></nav>
+                <a class="btn btn-small" href="#rights-cyber"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg>Back to scenarios</a>
+                <h2 tabindex="-1">Someone is impersonating me online</h2>
+                <p>Identity theft and cheating by personation using computer resources may attract applicable provisions.</p>
+                <div class="law-box">
+                    <strong>IT Act Section 66C / 66D, where applicable</strong>
+                    <span>Information Technology Act, 2000</span>
+                </div>
+                <h3>Possible legal outcomes</h3>
+                <ul>
+                    <li>Criminal investigation may follow.</li>
+                    <li>Fake accounts may be reported to the relevant platform.</li>
+                    <li>Other offences may apply depending on the impersonation.</li>
+                </ul>
+                <h3>What can you legally do?</h3>
+                <ol>
+                    <li>Capture screenshots and account URLs.</li>
+                    <li>Report the fake profile.</li>
+                    <li>File a cybercrime complaint.</li>
+                </ol>
+                <div class="rights-note">
+                    <strong>Important legal information</strong>
+                    <p>Identity theft and online impersonation have specific statutory requirements.</p>
+                </div>
+            </article>
+
+            <p class="rights-disclaimer"><strong>Legal disclaimer:</strong> This information is for general legal awareness in India and is not a substitute for professional legal advice. Applicable provisions and outcomes depend on the facts, statutory exceptions and judicial interpretation. Verify the current law before taking legal action.</p>
         </div>
-    </div>
-
-    <div class="glass-container main-content">
-        <h2>Know Your Rights & Legal Extents</h2>
-        <p class="subtitle">A comprehensive guide on what you are legally entitled to, and exactly where the boundaries
-            of law restrict public reactions.</p>
-
-        <div class="rights-container">
-
-            <!-- Self Defense -->
-            <div class="rights-card">
-                <h3>Right to Private Defense (Self Defense)</h3>
-                <p><strong>The Core Right:</strong> Every individual has the right to defend their own body and
-                    property, as well as the body and property of others, against crimes like theft, robbery, mischief,
-                    or criminal trespass.</p>
-                <div class="limitations">
-                    <h4>The Limits (Where you must stop)</h4>
-                    <ul>
-                        <li><strong>Proportionality:</strong> The force used must ONLY be enough to stop the threat. If
-                            an attacker punches you, you cannot legally respond by using a lethal weapon.</li>
-                        <li><strong>Time of Retaliation:</strong> You can only act while the danger is active. If the
-                            attacker runs away, chasing and striking them is treated as assault/revenge, not
-                            self-defense.</li>
-                        <li><strong>Public Authorities:</strong> There is no right of private defense against an act
-                            done by a public servant (like police) acting in good faith under color of their office,
-                            unless it causes apprehension of death.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Freedom of Speech -->
-            <div class="rights-card">
-                <h3>Freedom of Speech and Expression</h3>
-                <p><strong>The Core Right:</strong> You have the fundamental right to express your views, opinions, and
-                    beliefs freely by words, writing, printing, picture, or in any other manner in public forums.</p>
-                <div class="limitations">
-                    <h4>The Limits (Where you must stop)</h4>
-                    <ul>
-                        <li><strong>Hate Speech:</strong> You cannot incite violence, promote enmity between different
-                            groups on grounds of religion, race, place of birth, or language.</li>
-                        <li><strong>Defamation:</strong> You cannot falsely damage another person's or organization's
-                            reputation.</li>
-                        <li><strong>Public Order & Decency:</strong> Speech cannot create public riots, panic, or be
-                            obscene in nature.</li>
-                        <li><strong>Contempt of Court:</strong> You cannot publish materials that lower the authority of
-                            the judicial system or interfere with judicial proceedings.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Assembly and Protest -->
-            <div class="rights-card">
-                <h3>Right to Assemble and Protest</h3>
-                <p><strong>The Core Right:</strong> Citizens have the right to assemble peacefully and without arms to
-                    protest against government policies or raise public awareness.</p>
-                <div class="limitations">
-                    <h4>The Limits (Where you must stop)</h4>
-                    <ul>
-                        <li><strong>No Arms:</strong> The assembly must absolutely not involve any weapons.</li>
-                        <li><strong>Section 144 / Section 163 BNSS:</strong> If the local magistrate imposes prohibitory
-                            orders due to emergency or danger to public tranquility, the assembly becomes an "Unlawful
-                            Assembly" and must disperse.</li>
-                        <li><strong>Traffic Intersection:</strong> Protests cannot entirely block public roads or
-                            fundamentally restrict the movement of other citizens indefinitely.</li>
-                        <li><strong>Public Property:</strong> The moment protestors damage public property or commit
-                            violence, they lose this legal protection.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Arrest Rights -->
-            <div class="rights-card">
-                <h3>Rights During Arrest & Detention</h3>
-                <p><strong>The Core Right:</strong> No person can be detained or arrested arbitrarily. You are
-                    guaranteed specific protections when interacting with law enforcement.</p>
-                <div class="limitations">
-                    <h4>The Limits & Procedures</h4>
-                    <ul>
-                        <li><strong>Right to be Informed:</strong> You MUST be informed of the grounds of your arrest
-                            immediately.</li>
-                        <li><strong>24-Hour Rule:</strong> You cannot be held in police custody for more than 24 hours
-                            without being presented before a Magistrate.</li>
-                        <li><strong>Right to a Lawyer:</strong> You have the right to consult and be defended by a legal
-                            practitioner of your choice.</li>
-                        <li><strong>Resisting Arrest:</strong> While you have rights, actively physically resisting a
-                            lawful arrest by an officer is a separate crime. You must comply and fight the legality in
-                            court.</li>
-                    </ul>
-                </div>
-            </div>
-
-        </div>
-    </div>
+    </main>
+    <script src="rights.js"></script>
 </body>
 
 </html>

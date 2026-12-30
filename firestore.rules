@@ -1,15 +1,10 @@
 rules_version = '2';
 
+// Browsers never touch the database. Only the server (Admin SDK) does, and it skips these rules.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{userId} {
-      allow read, write: if true;
-    }
-    match /cases/{caseId} {
-      allow read, write: if true;
-    }
-    match /prosecutors/{prosecutorId} {
-      allow read, write: if true;
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

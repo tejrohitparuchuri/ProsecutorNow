@@ -4,35 +4,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prosecutor Now</title>
+    <title>Prosecutor Now: file a case, track it, find a lawyer in India</title>
+    <meta name="description" content="File a legal case online in India, track it with a Progress ID, learn your rights, and find a criminal, family or corporate lawyer within your budget.">
+    <meta name="theme-color" content="#121212">
+    <link rel="canonical" href="https://ptr-prosecutor-now.web.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Prosecutor Now">
+    <meta property="og:title" content="Prosecutor Now: file a case, track it, find a lawyer in India">
+    <meta property="og:description" content="File a legal case online in India, track it with a Progress ID, learn your rights, and find a criminal, family or corporate lawyer within your budget.">
+    <meta property="og:url" content="https://ptr-prosecutor-now.web.app/">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/svg+xml" href="svgs/favicon.svg">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ptr-prosecutor-now.web.app/#org",
+      "name": "Prosecutor Now",
+      "url": "https://ptr-prosecutor-now.web.app/",
+      "logo": "https://ptr-prosecutor-now.web.app/svgs/favicon.svg"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ptr-prosecutor-now.web.app/#site",
+      "url": "https://ptr-prosecutor-now.web.app/",
+      "name": "Prosecutor Now",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://ptr-prosecutor-now.web.app/#org"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Prosecutor Now",
+      "url": "https://ptr-prosecutor-now.web.app/",
+      "description": "File a legal case online in India, track it with a Progress ID, learn your rights, and find a criminal, family or corporate lawyer within your budget.",
+      "applicationCategory": "Legal",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "featureList": [
+        "File a new case online",
+        "Track case status with a Progress ID",
+        "Filter lawyers by specialty, city, experience, rating and cost",
+        "Know Your Rights guide"
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 
 <body>
-    <div class="background-animation"></div>
-
     <!-- Random Buffer Loader Overlay -->
     <div id="buffer-overlay" class="buffer-overlay hidden" aria-hidden="true">
-        <img src="svgs/animation.svg" alt="Loading..." class="buffer-scales-svg">
+        <img src="svgs/animation.svg" alt="" class="buffer-scales-svg">
     </div>
 
     <!-- Top-Right Info Expanding Glass Pill -->
-    <div id="why-project-pill" class="why-project-pill" aria-expanded="false">
+    <aside id="why-project-pill" class="why-project-pill" aria-label="Why this project">
         <div class="why-header-row">
             <button id="why-project-toggle" class="why-project-trigger" onclick="toggleWhyProject()"
-                aria-label="Why this project">
-                <svg class="why-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <line x1="12" y1="16" x2="12" y2="12" />
-                    <line x1="12" y1="8" x2="12.01" y2="8" />
-                </svg>
+                aria-label="Why this project" aria-expanded="false">
+                <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#info"/></svg>
             </button>
             <span class="why-by-ptr">by <a href="https://tej-rohit-paruchuri.web.app" target="_blank"
                     rel="noopener noreferrer" class="ptr-link">PTR</a></span>
-            <button class="why-close-icon" onclick="toggleWhyProject()" aria-label="Close">&times;</button>
+            <button class="why-close-icon" onclick="toggleWhyProject()" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#close"/></svg></button>
         </div>
 
         <div class="why-project-content" aria-hidden="true">
@@ -45,7 +91,7 @@
                 <li>Knowing your rights through the Know Your Rights section on this page.</li>
             </ol>
         </div>
-    </div>
+    </aside>
 
     <div class="app-layout">
 
@@ -53,9 +99,9 @@
         <div id="sidebar-stack" class="sidebar-stack collapsed-stack">
 
             <!-- Separate Circular Toggle Pill Above Main Pill -->
-            <button id="sidebar-toggle-btn" class="glass-pill-btn sidebar-toggle-btn" onclick="toggleSidebar()"
+            <button id="sidebar-toggle-btn" class="pill-btn sidebar-toggle-btn" onclick="toggleSidebar()"
                 title="Expand Sidebar" aria-expanded="false" aria-label="Toggle Navigation">
-                <div class="hamburger-icon">
+                <div class="hamburger-icon" aria-hidden="true">
                     <span class="line line-top"></span>
                     <span class="line line-middle"></span>
                     <span class="line line-bottom"></span>
@@ -64,219 +110,139 @@
             </button>
 
             <!-- Main Pill / Expanded Navbar -->
-            <nav id="sidebar" class="glass-container sidebar collapsed" aria-label="Primary Navigation">
-                <div class="navbar-glow" aria-hidden="true"></div>
-
+            <nav id="sidebar" class="sidebar collapsed" aria-label="Primary Navigation">
                 <div id="user-controls" class="sidebar-menu">
-                    <p class="menu-label">Public Services</p>
-                    <button class="menu-item" onclick="showSection('rights-section')" data-tooltip="Know Your Rights" aria-label="Know Your Rights">
-                        <img src="svgs/knowyourrights.svg" class="nav-icon" alt="Know Your Rights">
+                    <a class="menu-item" href="rights.html" data-section="rights-section" onclick="showSection('rights-section'); return false" aria-label="Know Your Rights">
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#rights"/></svg>
                         <span class="nav-label">Know Your Rights</span>
-                    </button>
-                    <button class="menu-item" onclick="showSection('public-tracker-section')" data-tooltip="Track Public Status" aria-label="Track Public Status">
-                        <img src="svgs/trackpublicstatus.svg" class="nav-icon" alt="Track Public Status">
+                    </a>
+                    <button class="menu-item" data-section="public-tracker-section" onclick="showSection('public-tracker-section')" aria-label="Track Public Status">
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#track"/></svg>
                         <span class="nav-label">Track Public Status</span>
                     </button>
 
                     <div class="nav-divider" aria-hidden="true"></div>
 
-                    <p class="menu-label">Account</p>
-                    <button class="menu-item" onclick="showModal('login-modal')" data-tooltip="Login" aria-label="Login">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-                            <polyline points="10 17 15 12 10 7"/>
-                            <line x1="15" y1="12" x2="3" y2="12"/>
-                        </svg>
+                    <button class="menu-item" onclick="showModal('login-modal')" aria-label="Login">
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#login"/></svg>
                         <span class="nav-label">Login</span>
                     </button>
-                    <button class="menu-item" onclick="showModal('register-modal')" data-tooltip="Register" aria-label="Register">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                            <circle cx="8.5" cy="7" r="4"/>
-                            <line x1="20" y1="8" x2="20" y2="14"/>
-                            <line x1="23" y1="11" x2="17" y2="11"/>
-                        </svg>
+                    <button class="menu-item" onclick="showModal('register-modal')" aria-label="Register">
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#register"/></svg>
                         <span class="nav-label">Register</span>
                     </button>
                 </div>
 
                 <div id="logged-in-controls" class="sidebar-menu hidden">
-                    <p class="menu-label">Services</p>
-                    <button class="menu-item" onclick="showSection('rights-section')" data-tooltip="Know Your Rights" aria-label="Know Your Rights">
-                        <img src="svgs/knowyourrights.svg" class="nav-icon" alt="Know Your Rights">
+                    <a class="menu-item" href="rights.html" data-section="rights-section" onclick="showSection('rights-section'); return false" aria-label="Know Your Rights">
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#rights"/></svg>
                         <span class="nav-label">Know Your Rights</span>
-                    </button>
-                    <button class="menu-item" onclick="showSection('public-tracker-section')" data-tooltip="Track Public Status" aria-label="Track Public Status">
-                        <img src="svgs/trackpublicstatus.svg" class="nav-icon" alt="Track Public Status">
+                    </a>
+                    <button class="menu-item" data-section="public-tracker-section" onclick="showSection('public-tracker-section')" aria-label="Track Public Status">
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#track"/></svg>
                         <span class="nav-label">Track Public Status</span>
                     </button>
-                    <button class="menu-item" onclick="showSection('secure-descriptions-section')" data-tooltip="Secure Descriptions" aria-label="Secure Descriptions">
-                        <img src="svgs/securedescription.svg" class="nav-icon" alt="Secure Descriptions">
+                    <button id="btn-secure" class="menu-item" data-section="secure-descriptions-section" onclick="showSection('secure-descriptions-section')" aria-label="Secure Descriptions">
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#secure"/></svg>
                         <span class="nav-label">Secure Descriptions</span>
                     </button>
-                    <button class="menu-item" onclick="showSection('my-cases-section')" data-tooltip="My Filed Cases" aria-label="My Filed Cases">
-                        <img src="svgs/myfiledcases.svg" class="nav-icon" alt="My Filed Cases">
+                    <button id="btn-my-cases" class="menu-item" data-section="my-cases-section" onclick="showSection('my-cases-section')" aria-label="My Filed Cases">
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#cases"/></svg>
                         <span class="nav-label">My Filed Cases</span>
                     </button>
 
                     <div class="nav-divider" aria-hidden="true"></div>
 
-                    <p class="menu-label">Actions</p>
-                    <button id="btn-prosecutor" class="menu-item" onclick="showSection('prosecutors-section')" data-tooltip="Recruit Prosecutor" aria-label="Recruit Prosecutor">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        </svg>
+                    <button id="btn-messages" class="menu-item" data-section="messages-section" onclick="showSection('messages-section')" aria-label="Messages">
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#speech"/></svg>
+                        <span class="nav-label">Messages</span>
+                    </button>
+                    <button id="btn-lawyer-cases" class="menu-item hidden" data-section="lawyer-cases-section" onclick="showSection('lawyer-cases-section')" aria-label="My Cases">
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#calendar"/></svg>
+                        <span class="nav-label">My Cases</span>
+                    </button>
+                    <button id="btn-profile" class="menu-item hidden" data-section="profile-section" onclick="showSection('profile-section')" aria-label="My Lawyer Profile">
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#profile"/></svg>
+                        <span class="nav-label">My Lawyer Profile</span>
+                    </button>
+                    <button id="btn-prosecutor" class="menu-item" data-section="prosecutors-section" onclick="showSection('prosecutors-section')" aria-label="Recruit Prosecutor">
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#lawyer"/></svg>
                         <span class="nav-label">Recruit Prosecutor</span>
                     </button>
-                    <button id="btn-file-case" class="menu-item" onclick="showSection('file-case-section')" data-tooltip="File New Case" aria-label="File New Case">
-                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                            <line x1="12" y1="18" x2="12" y2="12"/>
-                            <line x1="9" y1="15" x2="15" y2="15"/>
-                        </svg>
+                    <button id="btn-file-case" class="menu-item" data-section="file-case-section" onclick="showSection('file-case-section')" aria-label="File New Case">
+                        <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#file-case"/></svg>
                         <span class="nav-label">File New Case</span>
                     </button>
                 </div>
             </nav>
 
             <!-- Separate Logout Pill at Bottom -->
-            <button id="logout-pill-btn" class="glass-pill-btn logout-pill-btn hidden" onclick="logout()"
-                data-tooltip="Logout" aria-label="Logout">
-                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                    <polyline points="16 17 21 12 16 7"/>
-                    <line x1="21" y1="12" x2="9" y2="12"/>
-                </svg>
+            <button id="logout-pill-btn" class="pill-btn logout-pill-btn hidden" onclick="logout()" aria-label="Logout">
+                <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#logout"/></svg>
                 <span class="nav-label">Logout</span>
             </button>
         </div>
 
         <!-- Main Content Area -->
-        <div class="main-content-area">
+        <main class="main-content-area">
 
             <!-- Default Welcome Section -->
-            <div id="default-section" class="content-section welcome-hero">
-                <img src="svgs/animation.svg" alt="Animated Scales of Justice"
-                    style="width: 98px; height: 98px; margin-bottom: 14px; opacity: 0.96;">
-                <h1 class="hero-title">Judicial Search Portal</h1>
-                <p class="hero-subtitle">Securely file new
-                    cases, check instant progress tracking, and manage your judicial records all in one unified portal.
-                </p>
-                <div class="glass-container welcome-hint-pill">
-                    <p>Please select a service from the left
-                        menu to begin</p>
-                </div>
-            </div>
+            <section id="default-section" class="content-section welcome-hero" aria-labelledby="default-section-title">
+                <img src="svgs/animation.svg" alt="" width="98" height="98">
+                <h1 id="default-section-title" class="hero-title">File a case, track it, and find a lawyer</h1>
+                <p class="hero-subtitle">Prosecutor Now is an online judicial portal for people in India. File a case, follow it with a Progress ID, read your legal rights, and find a criminal, family or corporate lawyer within your budget.</p>
+                <p class="panel welcome-hint-pill">Select a service from the menu to begin</p>
+            </section>
 
             <!-- Public Tracker Section -->
-            <div id="public-tracker-section" class="content-section glass-container hidden"
-                style="width: 100%; max-width: 600px;">
-                <h2 style="margin-top: 0; margin-bottom: 10px; color: var(--primary-color);">Public Phase Tracker
+            <section id="public-tracker-section" class="content-section panel hidden w-600" aria-labelledby="public-tracker-section-title">
+                <h2 id="public-tracker-section-title">Public Phase Tracker
                 </h2>
-                <p style="font-size: 0.95rem; color: #64748b; margin-bottom: 25px;">Enter a Progress ID to check the
+                <p class="subtitle">Enter a Progress ID to check the
                     current phase of a case. Descriptions remain hidden for privacy.</p>
-                <div class="search-box">
-                    <input type="text" id="progress-id-input" placeholder="Enter Progress ID (e.g. PG-XXX)">
-                    <button class="btn btn-primary search-btn" onclick="checkCaseStatus()">Track</button>
-                </div>
-                <div id="status-result" class="result-box hidden" style="margin-top: 20px; text-align: left;"></div>
-            </div>
+                <form class="search-box" onsubmit="event.preventDefault(); checkCaseStatus()">
+                    <input type="text" id="progress-id-input" aria-label="Progress ID" placeholder="Enter Progress ID (e.g. PG-XXX)">
+                    <button class="btn search-btn">Track</button>
+                </form>
+                <div id="status-result" class="result-box hidden" role="status"></div>
+            </section>
 
             <!-- Secure Descriptions Section -->
-            <div id="secure-descriptions-section" class="content-section glass-container hidden"
-                style="width: 100%; max-width: 700px;">
-                <h2 style="margin-top: 0; color: var(--primary-color);">Secure Case Descriptions</h2>
-                <p class="subtitle" style="margin-bottom: 25px;">As an authorized party, you can view your case
+            <section id="secure-descriptions-section" class="content-section panel hidden w-700" aria-labelledby="secure-descriptions-section-title">
+                <h2 id="secure-descriptions-section-title">Secure Case Descriptions</h2>
+                <p class="subtitle">As an authorized party, you can view your case
                     description details securely.</p>
-                <div class="search-box">
-                    <input type="text" id="secure-progress-id-input" placeholder="Your Case Progress ID">
-                    <button class="btn btn-success search-btn" onclick="checkCaseDetails()">View Full Details</button>
-                </div>
-                <div id="details-result" class="result-box hidden" style="margin-top: 20px;"></div>
-            </div>
+                <form class="search-box" onsubmit="event.preventDefault(); checkCaseDetails()">
+                    <input type="text" id="secure-progress-id-input" aria-label="Your case Progress ID" placeholder="Your Case Progress ID">
+                    <button class="btn search-btn">View Full Details</button>
+                </form>
+                <div id="details-result" class="result-box hidden" role="status"></div>
+            </section>
 
             <!-- My Cases Section -->
-            <div id="my-cases-section" class="content-section glass-container hidden"
-                style="width: 100%; max-width: 800px; max-height: 82vh; overflow-y: auto;">
-                <h2 style="margin-top: 0; color: var(--primary-color);">My Filed Cases</h2>
-                <p class="subtitle" style="margin-bottom: 25px;">A complete log of cases filed under your account.</p>
+            <section id="my-cases-section" class="content-section panel hidden w-880" aria-labelledby="my-cases-section-title">
+                <h2 id="my-cases-section-title">My Filed Cases</h2>
+                <p class="subtitle">A complete log of cases filed under your account.</p>
                 <div id="my-cases-list"></div>
-            </div>
+            </section>
 
             <!-- Know Your Rights Section -->
-            <div id="rights-section" class="content-section glass-container hidden"
-                style="width: 100%; max-width: 850px; max-height: 82vh; overflow-y: auto;">
-                <h2 style="margin-top: 0; color: var(--primary-color);">Know Your Rights &amp; Legal Extents</h2>
-                <p class="subtitle">A comprehensive guide on what you are legally entitled to, and exactly where the boundaries of law restrict public reactions.</p>
-                <div class="rights-container">
-                    <div class="rights-card">
-                        <h3>Right to Private Defense (Self Defense)</h3>
-                        <p><strong>The Core Right:</strong> Every individual has the right to defend their own body and property, as well as the body and property of others, against crimes like theft, robbery, mischief, or criminal trespass.</p>
-                        <div class="limitations">
-                            <h4>The Limits (Where you must stop)</h4>
-                            <ul>
-                                <li><strong>Proportionality:</strong> The force used must ONLY be enough to stop the threat. If an attacker punches you, you cannot legally respond by using a lethal weapon.</li>
-                                <li><strong>Time of Retaliation:</strong> You can only act while the danger is active. If the attacker runs away, chasing and striking them is treated as assault/revenge, not self-defense.</li>
-                                <li><strong>Public Authorities:</strong> There is no right of private defense against an act done by a public servant (like police) acting in good faith under color of their office, unless it causes apprehension of death.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="rights-card">
-                        <h3>Freedom of Speech and Expression</h3>
-                        <p><strong>The Core Right:</strong> You have the fundamental right to express your views, opinions, and beliefs freely by words, writing, printing, picture, or in any other manner in public forums.</p>
-                        <div class="limitations">
-                            <h4>The Limits (Where you must stop)</h4>
-                            <ul>
-                                <li><strong>Hate Speech:</strong> You cannot incite violence, promote enmity between different groups on grounds of religion, race, place of birth, or language.</li>
-                                <li><strong>Defamation:</strong> You cannot falsely damage another person's or organization's reputation.</li>
-                                <li><strong>Public Order &amp; Decency:</strong> Speech cannot create public riots, panic, or be obscene in nature.</li>
-                                <li><strong>Contempt of Court:</strong> You cannot publish materials that lower the authority of the judicial system or interfere with judicial proceedings.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="rights-card">
-                        <h3>Right to Assemble and Protest</h3>
-                        <p><strong>The Core Right:</strong> Citizens have the right to assemble peacefully and without arms to protest against government policies or raise public awareness.</p>
-                        <div class="limitations">
-                            <h4>The Limits (Where you must stop)</h4>
-                            <ul>
-                                <li><strong>No Arms:</strong> The assembly must absolutely not involve any weapons.</li>
-                                <li><strong>Section 144 / Section 163 BNSS:</strong> If the local magistrate imposes prohibitory orders due to emergency or danger to public tranquility, the assembly becomes an "Unlawful Assembly" and must disperse.</li>
-                                <li><strong>Traffic Intersection:</strong> Protests cannot entirely block public roads or fundamentally restrict the movement of other citizens indefinitely.</li>
-                                <li><strong>Public Property:</strong> The moment protestors damage public property or commit violence, they lose this legal protection.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="rights-card">
-                        <h3>Rights During Arrest &amp; Detention</h3>
-                        <p><strong>The Core Right:</strong> No person can be detained or arrested arbitrarily. You are guaranteed specific protections when interacting with law enforcement.</p>
-                        <div class="limitations">
-                            <h4>The Limits &amp; Procedures</h4>
-                            <ul>
-                                <li><strong>Right to be Informed:</strong> You MUST be informed of the grounds of your arrest immediately.</li>
-                                <li><strong>24-Hour Rule:</strong> You cannot be held in police custody for more than 24 hours without being presented before a Magistrate.</li>
-                                <li><strong>Right to a Lawyer:</strong> You have the right to consult and be defended by a legal practitioner of your choice.</li>
-                                <li><strong>Resisting Arrest:</strong> While you have rights, actively physically resisting a lawful arrest by an officer is a separate crime. You must comply and fight the legality in court.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <section id="rights-section" class="content-section panel hidden w-880" aria-labelledby="rights-section-title">
+                <h2 id="rights-section-title">Know Your Rights</h2>
+                <p class="subtitle">Understand your legal rights, explore real-life situations and discover what the law allows you to do. Choose a category to get started.</p>
+                <!-- Filled from rights.html so the text lives in one place -->
+                <div id="rights-explorer"><a class="btn" href="rights.html">Open the rights guide</a></div>
+            </section>
 
             <!-- File New Case Section -->
-            <div id="file-case-section" class="content-section glass-container hidden"
-                style="width: 100%; max-width: 700px; max-height: 82vh; overflow-y: auto;">
-                <h2 style="margin-top: 0; color: var(--primary-color);">Submit a New Case</h2>
+            <section id="file-case-section" class="content-section panel hidden w-700" aria-labelledby="file-case-section-title">
+                <h2 id="file-case-section-title">Submit a New Case</h2>
                 <p class="subtitle">Please fill out the details carefully. Once submitted, you will receive a unique Progress ID.</p>
 
                 <form id="file-case-form" onsubmit="submitNewCase(event)">
                     <div class="input-group">
                         <label for="fc-category">Case Category</label>
-                        <select id="fc-category" required class="custom-select">
+                        <select id="fc-category" required>
                             <option value="" disabled selected>Select a category...</option>
                             <option value="Domestic Law">Domestic Law (Individual)</option>
                             <option value="Corporate">Corporate</option>
@@ -296,7 +262,7 @@
 
                     <div class="input-group">
                         <label for="fc-phone">Contact Phone Number</label>
-                        <input type="text" id="fc-phone" required placeholder="e.g. 9876543210" pattern="[0-9]{10,15}">
+                        <input type="text" id="fc-phone" required placeholder="e.g. 9876543210" pattern="[0-9]{10,15}" title="Enter 10 to 15 digits, numbers only">
                     </div>
 
                     <div class="input-group">
@@ -307,34 +273,38 @@
                     <div class="input-group">
                         <label for="fc-desc">Description of Incident</label>
                         <textarea id="fc-desc" required placeholder="Provide details about the incident..." rows="4"
-                            class="custom-textarea"></textarea>
+                           ></textarea>
                     </div>
 
-                    <button type="submit" class="btn btn-primary full-width" id="submit-case-btn">Generate Case ID &amp; Submit</button>
+                    <button type="submit" class="btn full-width" id="submit-case-btn">Generate Case ID &amp; Submit</button>
                 </form>
 
-                <div id="new-case-result" class="result-box hidden" style="margin-top: 20px;"></div>
-            </div>
+                <div id="new-case-result" class="result-box hidden" role="status"></div>
+            </section>
 
             <!-- Recruit Prosecutor Section (Compact E-Cart Grid) -->
-            <div id="prosecutors-section" class="content-section glass-container prosecutors-ecart hidden"
-                style="width: 100%; max-width: 1320px; max-height: 86vh; overflow-y: auto;">
-                <div class="ecart-topbar">
+            <section id="prosecutors-section" class="content-section panel hidden w-1320" aria-labelledby="prosecutors-section-title">
+                <div class="ecart-topbar"><div class="ecart-topbar-inner">
                     <div>
-                        <h2 style="margin: 0; color: var(--primary-color); font-size: 1.35rem;">Prosecutor Recruitment Desk</h2>
-                        <p class="subtitle" style="margin: 4px 0 0 0; font-size: 0.86rem;">Select your case and recruit from available legal professionals.</p>
+                        <h2 id="prosecutors-section-title">Prosecutor Recruitment Desk</h2>
+                        <p class="subtitle">Select your case and recruit from available legal professionals.</p>
                     </div>
                     <div class="ecart-case-picker">
-                        <select id="user-cases-select" class="custom-select ecart-select" aria-label="Select Your Case">
+                        <select id="user-cases-select" aria-label="Select Your Case" onchange="onCaseSelected()">
                             <option value="">Loading your cases...</option>
                         </select>
-                        <button type="button" id="pros-filter-toggle" class="btn-filter-popup" onclick="toggleFilterPopup(event)">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
-                            </svg>
+                        <button type="button" id="pros-filter-toggle" class="btn" onclick="toggleFilterPopup(event)" aria-label="Sort and filter">
+                            <svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#filter"/></svg>
                             <span>Sort &amp; Filter</span>
                         </button>
                     </div>
+                </div></div>
+
+                <input type="search" id="pros-search" aria-label="Search lawyers by name" placeholder="Search lawyers by name"
+                    oninput="filterAndRenderProsecutors()">
+                <div class="match-row">
+                    <p id="pros-match" role="status"></p>
+                    <button type="button" id="pros-show-all" class="btn btn-small hidden" onclick="showAllLawyers()">Show all lawyers</button>
                 </div>
 
                 <!-- Filter & Sort Backdrop & Popup -->
@@ -342,30 +312,29 @@
                 <div id="pros-filter-popup" class="pros-filter-popup hidden" role="dialog" aria-label="Filter and Sort Prosecutors">
                     <div class="pros-popup-header">
                         <h3>Filter &amp; Sort Prosecutors</h3>
-                        <button type="button" class="pros-popup-close" onclick="toggleFilterPopup(event)" aria-label="Close">&times;</button>
+                        <button type="button" class="btn-icon" onclick="toggleFilterPopup(event)" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#close"/></svg></button>
                     </div>
                     <div class="ecart-filter-bar">
-                        <input type="text" id="pros-search" class="ecart-input" placeholder="Search name..."
-                            oninput="filterAndRenderProsecutors(false)">
 
-                        <select id="pros-type" class="custom-select ecart-select" onchange="filterAndRenderProsecutors(true)" aria-label="Filter by Specialty">
-                            <option value="all">All Types</option>
-                            <option value="Criminal">Criminal</option>
-                            <option value="Family & Divorce">Family &amp; Divorce</option>
-                            <option value="Business & Corporate">Business &amp; Corporate</option>
+                        <select id="pros-type" onchange="filterAndRenderProsecutors(true)" aria-label="Filter by Specialty">
+                            <option value="all">All types</option>
+                            <option value="criminal">Criminal</option>
+                            <option value="domestic">Family, Divorce &amp; Civil</option>
+                            <option value="corporate">Business &amp; Corporate</option>
+                            <option value="accident">Accident</option>
                         </select>
 
-                        <select id="pros-gender" class="custom-select ecart-select" onchange="filterAndRenderProsecutors(true)" aria-label="Lawyer Gender Preference">
+                        <select id="pros-gender" onchange="filterAndRenderProsecutors(true)" aria-label="Lawyer Gender Preference">
                             <option value="all">Gender: Any (Male/Female)</option>
                             <option value="Female">Female Lawyer</option>
                             <option value="Male">Male Lawyer</option>
                         </select>
 
-                        <select id="pros-place" class="custom-select ecart-select" onchange="filterAndRenderProsecutors(true)" aria-label="Filter by Place">
+                        <select id="pros-place" onchange="filterAndRenderProsecutors(true)" aria-label="Filter by Place">
                             <option value="all">All Places</option>
                         </select>
 
-                        <select id="pros-exp" class="custom-select ecart-select" onchange="filterAndRenderProsecutors(true)" aria-label="Filter by Experience">
+                        <select id="pros-exp" onchange="filterAndRenderProsecutors(true)" aria-label="Filter by Experience">
                             <option value="0">Any Exp</option>
                             <option value="5">5+ Years</option>
                             <option value="10">10+ Years</option>
@@ -373,14 +342,14 @@
                             <option value="20">20+ Years</option>
                         </select>
 
-                        <select id="pros-rating" class="custom-select ecart-select" onchange="filterAndRenderProsecutors(true)" aria-label="Filter by Rating">
+                        <select id="pros-rating" onchange="filterAndRenderProsecutors(true)" aria-label="Filter by Rating">
                             <option value="0">Any Rating</option>
                             <option value="4.0">4.0+ ★</option>
                             <option value="4.3">4.3+ ★</option>
                             <option value="4.5">4.5+ ★</option>
                         </select>
 
-                        <select id="pros-sort" class="custom-select ecart-select" onchange="filterAndRenderProsecutors(true)" aria-label="Sort Prosecutors">
+                        <select id="pros-sort" onchange="filterAndRenderProsecutors(true)" aria-label="Sort Prosecutors">
                             <option value="default">Sort: Default</option>
                             <option value="cost-asc">Cost: Low → High</option>
                             <option value="cost-desc">Cost: High → Low</option>
@@ -394,16 +363,16 @@
                                 <span>Max Cost</span>
                                 <strong id="pros-cost-label">₹3,00,000</strong>
                             </div>
-                            <input type="range" id="pros-cost-range" min="10000" max="300000" step="5000" value="300000"
+                            <input type="range" id="pros-cost-range" aria-label="Maximum cost" min="10000" max="300000" step="5000" value="300000"
                                 oninput="updateCostLabel(); filterAndRenderProsecutors(false)"
                                 onchange="filterAndRenderProsecutors(true)">
                         </div>
 
                         <div class="ecart-filter-meta">
                             <span id="pros-count-badge" class="ecart-count">0 found</span>
-                            <div style="display: flex; gap: 8px;">
-                                <button type="button" class="btn-reset-filter" onclick="resetProsecutorFilters()">Reset</button>
-                                <button type="button" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8rem;" onclick="toggleFilterPopup(event)">Done</button>
+                            <div>
+                                <button type="button" class="btn btn-small btn-quiet" onclick="resetProsecutorFilters()">Reset</button>
+                                <button type="button" class="btn btn-small" onclick="toggleFilterPopup(event)">Done</button>
                             </div>
                         </div>
                     </div>
@@ -412,18 +381,105 @@
                 <div id="prosecutors-list" class="recruitment-container">
                     <p>Loading available prosecutors...</p>
                 </div>
+            </section>
 
-                <div id="hire-result" class="result-box hidden" style="margin-top: 14px;"></div>
-            </div>
+            <!-- Messages Section -->
+            <section id="messages-section" class="content-section panel hidden w-1320" aria-labelledby="messages-section-title">
+                <h2 id="messages-section-title">Messages</h2>
+                <div class="chat-layout">
+                    <div id="chat-list"></div>
+                    <div id="chat-panel" class="chat-panel hidden">
+                        <h3 id="chat-title"></h3>
+                        <div id="chat-log" class="chat-log" role="log" aria-labelledby="chat-title" tabindex="0"></div>
+                        <form class="search-box" onsubmit="sendMessage(event)">
+                            <input type="text" id="chat-text" required maxlength="2000" autocomplete="off" aria-label="Message" placeholder="Write a message">
+                            <button type="submit" class="btn">Send</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lawyer Cases and Calendar Section -->
+            <section id="lawyer-cases-section" class="content-section panel hidden w-1320" aria-labelledby="lawyer-cases-section-title">
+                <h2 id="lawyer-cases-section-title">My Cases</h2>
+                <p id="calendar-summary" class="subtitle" role="status"></p>
+                <div class="lawyer-cases-layout">
+                    <div class="calendar">
+                        <div class="calendar-bar">
+                            <h3 id="calendar-title" aria-live="polite"></h3>
+                            <button type="button" class="btn btn-small btn-quiet" onclick="moveCalendar(0)">Today</button>
+                            <button type="button" class="btn-icon" onclick="moveCalendar(-1)" aria-label="Previous month"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg></button>
+                            <button type="button" class="btn-icon" onclick="moveCalendar(1)" aria-label="Next month"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#next"/></svg></button>
+                        </div>
+                        <table aria-labelledby="calendar-title">
+                            <thead><tr><th scope="col"><abbr title="Sunday">Sun</abbr></th><th scope="col"><abbr title="Monday">Mon</abbr></th><th scope="col"><abbr title="Tuesday">Tue</abbr></th><th scope="col"><abbr title="Wednesday">Wed</abbr></th><th scope="col"><abbr title="Thursday">Thu</abbr></th><th scope="col"><abbr title="Friday">Fri</abbr></th><th scope="col"><abbr title="Saturday">Sat</abbr></th></tr></thead>
+                            <tbody id="calendar-grid"></tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <div class="match-row">
+                            <h3 id="lawyer-cases-count"></h3>
+                            <button type="button" id="lawyer-cases-all" class="btn btn-small hidden" onclick="pickDay(calendarDay)">Show all cases</button>
+                        </div>
+                        <div id="lawyer-cases-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lawyer Profile Section -->
+            <section id="profile-section" class="content-section panel hidden w-700" aria-labelledby="profile-section-title">
+                <h2 id="profile-section-title">My Lawyer Profile</h2>
+                <p class="subtitle"><span id="profile-specialty" class="specialty-badge"></span><br><br><span id="profile-status" role="status"></span></p>
+                <fieldset class="availability">
+                    <legend>Your status</legend>
+                    <label><input type="radio" name="availability" value="available" onchange="setAvailability(this)"><span class="lawyer-status is-available">Available</span></label>
+                    <label><input type="radio" name="availability" value="busy" onchange="setAvailability(this)"><span class="lawyer-status is-busy">Busy</span></label>
+                    <label><input type="radio" name="availability" value="unavailable" onchange="setAvailability(this)"><span class="lawyer-status is-unavailable">Not available</span></label>
+                    <p id="availability-note" role="status"></p>
+                </fieldset>
+                <form id="profile-form" onsubmit="saveProfile(event)">
+                    <div class="reg-grid">
+                        <div class="input-group">
+                            <label for="profile-name">Full name</label>
+                            <input id="profile-name" required type="text" maxlength="80" autocomplete="name" placeholder="e.g. Adv. Asha Rao">
+                        </div>
+                        <div class="input-group">
+                            <label for="profile-gender">Gender</label>
+                            <select id="profile-gender" required>
+                                <option value="" disabled selected>Select gender</option>
+                                <option value="Female">Female</option>
+                                <option value="Male">Male</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="profile-experience_years">Years of experience</label>
+                            <input id="profile-experience_years" required type="number" min="0" max="70" placeholder="e.g. 8">
+                        </div>
+                        <div class="input-group">
+                            <label for="profile-typical_case_cost_inr">Your cost per case (₹)</label>
+                            <input id="profile-typical_case_cost_inr" required type="number" min="1" max="100000000" placeholder="e.g. 25000">
+                        </div>
+                        <div class="input-group">
+                            <label for="profile-city">City</label>
+                            <input id="profile-city" required type="text" maxlength="60" placeholder="e.g. Hyderabad">
+                        </div>
+                        <div class="input-group">
+                            <label for="profile-state">State</label>
+                            <input id="profile-state" required type="text" maxlength="60" placeholder="e.g. Telangana">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn full-width">Save profile</button>
+                </form>
+            </section>
 
             <!-- Admin Dashboard Section -->
-            <div id="admin-section" class="content-section glass-container hidden"
-                style="width: 100%; max-width: 880px; max-height: 82vh; overflow-y: auto;">
-                <h2 style="margin-top: 0; color: var(--primary-color);">All Active System Cases</h2>
+            <section id="admin-section" class="content-section panel hidden w-880" aria-labelledby="admin-section-title">
+                <h2 id="admin-section-title">All Active System Cases</h2>
                 <p class="subtitle">Overview and manage progress of tracking records.</p>
 
                 <div class="admin-controls">
-                    <select id="sort-category" class="custom-select" onchange="renderCases(true)">
+                    <select id="sort-category" aria-label="Filter by category" onchange="renderCases(true)">
                         <option value="all">All Categories</option>
                         <option value="Domestic Law">Domestic Law</option>
                         <option value="Corporate">Corporate</option>
@@ -434,50 +490,51 @@
                         <option value="Civil Dispute">Civil Dispute</option>
                         <option value="Other">Other</option>
                     </select>
-                    <select id="sort-date" class="custom-select" onchange="renderCases(true)">
+                    <select id="sort-date" aria-label="Sort by date" onchange="renderCases(true)">
                         <option value="asc">Date: Oldest First</option>
                         <option value="desc">Date: Newest First</option>
                     </select>
-                    <button class="btn btn-primary" onclick="loadAllCases()">Refresh List</button>
+                    <button class="btn" onclick="loadAllCases()">Refresh List</button>
                 </div>
 
                 <div id="admin-cases-container">
                     <p>Loading cases...</p>
                 </div>
-            </div>
+            </section>
 
-        </div>
+        </main>
     </div>
 
     <!-- Modals -->
-    <div id="login-modal" class="modal hidden">
-        <div class="modal-content glass-container glass-modal">
-            <span class="close" onclick="hideModal('login-modal')">&times;</span>
-            <h2>Login</h2>
+    <dialog id="login-modal" aria-labelledby="login-title">
+            <div class="dialog-header">
+                <h2 id="login-title">Login</h2>
+                <button type="button" class="btn-icon" onclick="hideModal('login-modal')" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#close"/></svg></button>
+            </div>
             <form id="login-form" onsubmit="handleLogin(event)">
                 <div class="input-group">
                     <label for="login-userid">User ID</label>
-                    <input type="text" id="login-userid" required placeholder="e.g., user1">
+                    <input type="text" id="login-userid" autocomplete="username" required placeholder="e.g., user1">
                 </div>
                 <div class="input-group">
                     <label for="login-password">Password</label>
-                    <input type="password" id="login-password" required placeholder="e.g., 123">
+                    <input type="password" id="login-password" autocomplete="current-password" required placeholder="e.g., 123">
                 </div>
-                <button type="submit" class="btn btn-primary full-width">Login</button>
+                <button type="submit" class="btn full-width">Login</button>
             </form>
             <p class="demo-note">Demo Accounts Pre-Signed in DB: user1, user2... user15 (Password: 123)</p>
-        </div>
-    </div>
+    </dialog>
 
-    <div id="register-modal" class="modal hidden">
-        <div class="modal-content glass-container glass-modal reg-modal">
-            <span class="close" onclick="hideModal('register-modal')">&times;</span>
-            <h2>Create Account</h2>
+    <dialog id="register-modal" class="reg-modal" aria-labelledby="register-title">
+            <div class="dialog-header">
+                <h2 id="register-title">Create Account</h2>
+                <button type="button" class="btn-icon" onclick="hideModal('register-modal')" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#close"/></svg></button>
+            </div>
             <form id="register-form" onsubmit="handleRegister(event)">
                 <div class="reg-grid">
                     <div class="input-group">
                         <label for="reg-userid">User ID</label>
-                        <input type="text" id="reg-userid" required placeholder="Choose a unique ID">
+                        <input type="text" id="reg-userid" required pattern="[\w.\-]{2,40}" title="Use 2 to 40 letters, numbers, dots, dashes or underscores" placeholder="Choose a unique ID">
                     </div>
                     <div class="input-group">
                         <label for="reg-aadhar">Aadhar Number</label>
@@ -490,11 +547,11 @@
                     </div>
                     <div class="input-group">
                         <label for="reg-phone">Phone Number</label>
-                        <input type="tel" id="reg-phone" required pattern="[0-9+\-\s]{10,15}" placeholder="+91 9876543210">
+                        <input type="tel" id="reg-phone" required pattern="[0-9+\-\s]{10,15}" title="Enter a phone number with 10 to 15 digits" placeholder="+91 9876543210">
                     </div>
                     <div class="input-group">
                         <label for="reg-gender">Gender</label>
-                        <select id="reg-gender" required class="custom-select">
+                        <select id="reg-gender" required>
                             <option value="" disabled selected>Select Gender</option>
                             <option value="Female">Female</option>
                             <option value="Male">Male</option>
@@ -511,15 +568,15 @@
                     </div>
                     <div class="input-group reg-full">
                         <label for="reg-password">Password</label>
-                        <input type="password" id="reg-password" required placeholder="Secure Password">
+                        <input type="password" id="reg-password" autocomplete="new-password" required minlength="8" placeholder="Secure Password">
                     </div>
                 </div>
-                <button type="submit" class="btn btn-primary full-width">Register</button>
+                <button type="submit" class="btn full-width">Register</button>
             </form>
-        </div>
-    </div>
+    </dialog>
 
-    <script type="module" src="firebase-db.js"></script>
+    <script type="module" src="analytics.js"></script>
+    <script src="rights.js"></script>
     <script src="script.js"></script>
 </body>
 

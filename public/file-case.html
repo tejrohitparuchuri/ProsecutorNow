@@ -4,36 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prosecutor Now - File a New Case</title>
+    <title>File a new case | Prosecutor Now</title>
+    <meta name="description" content="File a new case and receive a Progress ID.">
+    <meta name="theme-color" content="#121212">
+    <meta name="robots" content="noindex">
     <link rel="icon" type="image/svg+xml" href="svgs/favicon.svg">
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 
-<body>
-    <div class="background-animation"></div>
-    <div class="glass-container header">
-        <h1>eCourts &middot; File New Case</h1>
-        <div class="user-controls">
-            <button class="btn-back" onclick="window.location.href='index.html'">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M19 12H5"/>
-                    <polyline points="12 19 5 12 12 5"/>
-                </svg>
-                <span>Back to Dashboard</span>
-            </button>
-        </div>
-    </div>
+<body data-page="file-case">
+    <header class="panel header">
+        <strong>eCourts &middot; File New Case</strong>
+        <a class="btn-back" href="index.html"><svg class="icon" aria-hidden="true"><use href="svgs/icons.svg#back"/></svg><span>Back home</span></a>
+    </header>
 
-    <div class="glass-container main-content">
-        <h2>Submit a New Case</h2>
+    <main class="panel main-content">
+        <h1>Submit a New Case</h1>
         <p class="subtitle">Please fill out the details carefully. Once submitted, you will receive a unique Progress
             ID.</p>
 
         <form id="file-case-form" onsubmit="submitNewCase(event)">
             <div class="input-group">
                 <label for="fc-category">Case Category</label>
-                <select id="fc-category" required class="custom-select">
+                <select id="fc-category" required>
                     <option value="" disabled selected>Select a category...</option>
                     <option value="Domestic Law">Domestic Law (Individual)</option>
                     <option value="Corporate">Corporate</option>
@@ -53,7 +48,7 @@
 
             <div class="input-group">
                 <label for="fc-phone">Contact Phone Number</label>
-                <input type="text" id="fc-phone" required placeholder="e.g. 9876543210" pattern="[0-9]{10,15}">
+                <input type="text" id="fc-phone" required placeholder="e.g. 9876543210" pattern="[0-9]{10,15}" title="Enter 10 to 15 digits, numbers only">
             </div>
 
             <div class="input-group">
@@ -64,16 +59,16 @@
             <div class="input-group">
                 <label for="fc-desc">Description of Incident</label>
                 <textarea id="fc-desc" required placeholder="Provide details about the incident..." rows="5"
-                    class="custom-textarea"></textarea>
+                   ></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary full-width" id="submit-case-btn">Generate Case ID &
+            <button type="submit" class="btn full-width" id="submit-case-btn">Generate Case ID &
                 Submit</button>
         </form>
 
-        <div id="new-case-result" class="result-box hidden" style="margin-top: 20px;"></div>
-    </div>
-
+        <div id="new-case-result" class="result-box hidden" role="status"></div>
+    </main>
+    <script type="module" src="analytics.js"></script>
     <script src="script.js"></script>
 </body>
 

@@ -1,0 +1,27 @@
+# Prosecutor Now
+
+> File a legal case online in India, track it with a Progress ID, learn your rights, and find a criminal, family or corporate lawyer within your budget.
+
+Filing a case and recruiting a lawyer require a free account. Checking a case's public status needs only its Progress ID (format PG-XXXXXX).
+
+## Pages
+
+- [Home](https://ptr-prosecutor-now.web.app/): file a case, track its status, and recruit a lawyer
+- [Know your rights](https://ptr-prosecutor-now.web.app/rights.html): Plain-language guide to your legal rights in India: self defence, free speech, protest, arrest, harassment and cyber crime, with the law that applies and what to do.
+
+## How lawyer matching works
+
+- Criminal, Crime and Missing Person cases show criminal lawyers
+- Domestic Law and Civil Dispute cases show family, divorce and civil lawyers
+- Corporate cases show business and corporate lawyers
+- Accident cases show accident lawyers when any are listed
+- Other cases show all lawyers
+
+## Rights guide topics
+
+- [Self Defence](https://ptr-prosecutor-now.web.app/rights.html#rights-self): Someone physically attacked me; Someone is threatening to attack me; Someone illegally entered my property; I protected another person from an attack
+- [Freedom of Speech](https://ptr-prosecutor-now.web.app/rights.html#rights-speech): Someone is threatening me for expressing my opinion; Someone is spreading false statements about me; Someone is posting abusive content online
+- [Protests & Assembly](https://ptr-prosecutor-now.web.app/rights.html#rights-protest): Police stopped my peaceful protest; My protest was declared unlawful; Protestors damaged public property
+- [Arrest & Detention](https://ptr-prosecutor-now.web.app/rights.html#rights-arrest): Police arrested me without telling me why; Police are keeping me for more than 24 hours; Police are refusing to let me contact a lawyer
+- [Harassment & Assault](https://ptr-prosecutor-now.web.app/rights.html#rights-harassment): Someone physically assaulted me; Someone is stalking me; Someone is threatening to harm me
+- [Cyber Crimes](https://ptr-prosecutor-now.web.app/rights.html#rights-cyber): Someone cheated me online; Someone hacked my account; Someone is impersonating me online

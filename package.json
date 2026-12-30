@@ -1,19 +1,18 @@
 {
-  "name": "judicial_system",
+  "name": "prosecutor-now",
   "version": "1.0.0",
-  "description": "",
+  "private": true,
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "engines": {
+    "node": "22"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  },
   "dependencies": {
-    "body-parser": "^2.2.2",
-    "cors": "^2.8.6",
     "express": "^5.2.1",
-    "oracledb": "^6.10.0"
+    "firebase-admin": "^14.7.0",
+    "firebase-functions": "^7.4.1"
   }
 }
