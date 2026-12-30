@@ -43,9 +43,9 @@ function localStore() {
         }
         const lawyers = path.join(__dirname, 'lawyers.json');
         if (fs.existsSync(lawyers)) JSON.parse(fs.readFileSync(lawyers, 'utf8')).forEach(p => { data.prosecutors[p.id] = p; });
-        [['p1', 'Criminal'], ['p2', 'Family & Divorce'], ['p3', 'Business & Corporate'], ['p4', 'Civil Dispute'], ['p5', 'Accident']].forEach(([id, specialty]) => {
+        ['p1', 'p2', 'p3', 'p4', 'p5'].forEach(id => {
             data.users[id] = { userid: id, aadhar_number: 'N/A', password: lawyerPassword, is_prosecutor: true };
-            data.prosecutors[id] = { id, name: id, specialty, profile_complete: false };
+            data.prosecutors[id] ??= { id, name: id, profile_complete: false };
         });
         data.cases['IND-1001'] = { case_id: 'IND-1001', progress_id: 'PG-001X', status: 'Beginning', category: 'Other', date_filed: '2026-03-01T10:00:00.000Z', description: 'Public interest litigation against alleged illegal construction. Waiting for the first bench assignation.', owner_userid: 'user1', prosecutor_id: null };
         data.cases['IND-1002'] = { case_id: 'IND-1002', progress_id: 'PG-002Y', status: 'Hearing', category: 'Civil Dispute', date_filed: '2026-03-02T14:30:00.000Z', description: 'Second hearing regarding the civil contract dispute. Both parties have submitted their evidence.', owner_userid: 'user2', prosecutor_id: null };
